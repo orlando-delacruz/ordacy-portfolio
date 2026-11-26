@@ -1,57 +1,48 @@
-import { Trash2, X } from 'lucide-react'
-import { useState } from 'react'
-import { Lightbox } from '@/components/ui/Lightbox'
-import * as S from './styles/admin-ui.styled'
+import { useEffect, useRef } from 'react'
+import Swal from 'sweetalert2'
+import { useAppTheme } from '@/app/theme-context'
+import { swalTheme } from './swal'
 
 type ConfirmDialogProps = {
   title: string
   message: string
   confirmLabel?: string
-  /** Resolve true to close; false keeps the dialog open (e.g. on error). */
+  /** Resolve true when the action succeeded. */
   onConfirm: () => Promise<boolean>
   onClose: () => void
-  returnFocusTo: HTMLButtonElement | null
+  returnFocusTo?: HTMLElement | null
 }
 
-/** Destructive-action confirmation built on the shared native dialog. */
+/** Destructive-action confirmation in a SweetAlert2 modal. */
 export function ConfirmDialog({
   title,
   message,
   confirmLabel = 'Delete permanently',
   onConfirm,
   onClose,
-  returnFocusTo,
 }: ConfirmDialogProps) {
-  const [busy, setBusy] = useState(false)
+  const { theme } = useAppTheme()
+  const started = useRef(false)
 
-  const confirm = async () => {
-    setBusy(true)
-    const done = await onConfirm()
-    setBusy(false)
-    if (done) onClose()
-  }
+  useEffect(() => {
+    if (started.current) return
+    started.current = true
+    void (async () => {
+      const result = await Swal.fire({
+        ...swalTheme(theme),
+        title,
+        text: message,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: confirmLabel,
+        cancelButtonText: 'Cancel',
+        focusCancel: true,
+        reverseButtons: true,
+      })
+      if (result.isConfirmed) await onConfirm()
+      onClose()
+    })()
+  }, [confirmLabel, message, onClose, onConfirm, theme, title])
 
-  return (
-    <Lightbox
-      title={title}
-      closeLabel="Cancel"
-      onClose={onClose}
-      returnFocusTo={returnFocusTo}
-      size="sm"
-    >
-      <S.DialogBody>
-        <S.PanelText>{message}</S.PanelText>
-        <S.DialogActions>
-          <S.SecondaryAction type="button" onClick={onClose} disabled={busy}>
-            <X size={16} strokeWidth={2} aria-hidden="true" />
-            Cancel
-          </S.SecondaryAction>
-          <S.DangerAction type="button" onClick={confirm} disabled={busy}>
-            <Trash2 size={16} strokeWidth={2} aria-hidden="true" />
-            {busy ? 'Deleting…' : confirmLabel}
-          </S.DangerAction>
-        </S.DialogActions>
-      </S.DialogBody>
-    </Lightbox>
-  )
+  return null
 }

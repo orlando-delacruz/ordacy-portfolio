@@ -5,6 +5,7 @@ import type { FormEvent } from 'react'
 import type { SettingsRecord, SiteRecord } from '@/data'
 import { settingsService, siteService } from '@/services'
 import { AdminPage } from '../components/AdminPage'
+import { Dropdown } from '../components/Dropdown'
 import type { FieldErrors } from '../components/FormDialog'
 import { ErrorState, LoadingState } from '../components/States'
 import * as F from '../components/styles/form.styled'
@@ -101,8 +102,9 @@ export function SettingsAdminPage() {
 
 function SiteForm({ site, onSave }: { site: SiteRecord; onSave: (next: SiteRecord) => Promise<boolean> }) {
   const [errors, setErrors] = useState<FieldErrors>({})
+  const [dirty, setDirty] = useState(false)
 
-  const submit = (event: FormEvent<HTMLFormElement>) => {
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const data = new FormData(event.currentTarget)
     const found: FieldErrors = {}
@@ -110,7 +112,7 @@ function SiteForm({ site, onSave }: { site: SiteRecord; onSave: (next: SiteRecor
     if (!isHttpsUrl(text(data, 'siteUrl'))) found.siteUrl = 'Enter the full site address (https://…).'
     setErrors(found)
     if (Object.keys(found).length > 0) return
-    void onSave({
+    const saved = await onSave({
       ...site,
       name: text(data, 'name'),
       tagline: text(data, 'tagline'),
@@ -118,6 +120,7 @@ function SiteForm({ site, onSave }: { site: SiteRecord; onSave: (next: SiteRecor
       siteUrl: text(data, 'siteUrl'),
       siteUrlPending: data.get('siteUrlConfirmed') !== 'on',
     })
+    if (saved) setDirty(false)
   }
 
   return (
@@ -125,7 +128,12 @@ function SiteForm({ site, onSave }: { site: SiteRecord; onSave: (next: SiteRecor
       <U.PanelHeader>
         <U.PanelTitle id="settings-site">Site details</U.PanelTitle>
       </U.PanelHeader>
-      <F.Form onSubmit={submit} noValidate>
+      <F.Form
+        onSubmit={submit}
+        noValidate
+        onInput={() => setDirty(true)}
+        onChange={() => setDirty(true)}
+      >
         <F.Grid>
           <TextField idPrefix="site" name="name" label="Business name" defaultValue={site.name} error={errors.name} />
           <TextField idPrefix="site" name="tagline" label="Tagline" defaultValue={site.tagline} />
@@ -148,7 +156,7 @@ function SiteForm({ site, onSave }: { site: SiteRecord; onSave: (next: SiteRecor
           </F.Field>
         </F.Grid>
         <F.Actions>
-          <U.PrimaryAction type="submit">
+          <U.PrimaryAction type="submit" disabled={!dirty}>
             <Save size={16} strokeWidth={2} aria-hidden="true" />
             Save site details
           </U.PrimaryAction>
@@ -160,19 +168,22 @@ function SiteForm({ site, onSave }: { site: SiteRecord; onSave: (next: SiteRecor
 
 function ProfileStatsForm({ site, onSave }: { site: SiteRecord; onSave: (next: SiteRecord) => Promise<boolean> }) {
   const [busy, setBusy] = useState(false)
+  const [dirty, setDirty] = useState(false)
 
-  const submit = (event: FormEvent<HTMLFormElement>) => {
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const data = new FormData(event.currentTarget)
     setBusy(true)
-    void onSave({
+    const saved = await onSave({
       ...site,
       profileStats: {
         views: text(data, 'profileViews').trim(),
         projects: text(data, 'profileProjects').trim(),
         likes: text(data, 'profileLikes').trim(),
       },
-    }).finally(() => setBusy(false))
+    })
+    setBusy(false)
+    if (saved) setDirty(false)
   }
 
   return (
@@ -184,14 +195,19 @@ function ProfileStatsForm({ site, onSave }: { site: SiteRecord; onSave: (next: S
         The three figures in the homepage hero. Keep them short; leave a
         field blank to hide it.
       </U.PanelText>
-      <F.Form onSubmit={submit} noValidate>
+      <F.Form
+        onSubmit={submit}
+        noValidate
+        onInput={() => setDirty(true)}
+        onChange={() => setDirty(true)}
+      >
         <F.Grid>
           <TextField idPrefix="sitestats" name="profileViews" label="Views" defaultValue={site.profileStats.views} />
           <TextField idPrefix="sitestats" name="profileProjects" label="Projects" defaultValue={site.profileStats.projects} />
           <TextField idPrefix="sitestats" name="profileLikes" label="Likes" defaultValue={site.profileStats.likes} />
         </F.Grid>
         <F.Actions>
-          <U.PrimaryAction type="submit" disabled={busy}>
+          <U.PrimaryAction type="submit" disabled={busy || !dirty}>
             <Save size={16} strokeWidth={2} aria-hidden="true" />
             {busy ? 'Saving…' : 'Save profile stats'}
           </U.PrimaryAction>
@@ -213,10 +229,16 @@ function PreferencesForm({
     ? standardSizes
     : [...standardSizes, settings.inquiriesPageSize].sort((a, b) => a - b)
 
-  const submit = (event: FormEvent<HTMLFormElement>) => {
+  const [dirty, setDirty] = useState(false)
+
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const data = new FormData(event.currentTarget)
-    void onSave({ ...settings, inquiriesPageSize: Number(text(data, 'inquiriesPageSize')) || 10 })
+    const saved = await onSave({
+      ...settings,
+      inquiriesPageSize: Number(text(data, 'inquiriesPageSize')) || 10,
+    })
+    if (saved) setDirty(false)
   }
 
   return (
@@ -227,16 +249,19 @@ function PreferencesForm({
       <F.Form onSubmit={submit}>
         <F.Field>
           <F.Label htmlFor="prefs-page-size">Inquiries per page</F.Label>
-          <F.Select id="prefs-page-size" name="inquiriesPageSize" defaultValue={String(settings.inquiriesPageSize)}>
-            {pageSizes.map((size) => (
-              <option key={size} value={size}>
-                {size}
-              </option>
-            ))}
-          </F.Select>
+          <Dropdown
+            id="prefs-page-size"
+            name="inquiriesPageSize"
+            defaultValue={String(settings.inquiriesPageSize)}
+            onChange={() => setDirty(true)}
+            options={pageSizes.map((size) => ({
+              value: String(size),
+              label: String(size),
+            }))}
+          />
         </F.Field>
         <F.Actions>
-          <U.PrimaryAction type="submit">
+          <U.PrimaryAction type="submit" disabled={!dirty}>
             <Save size={16} strokeWidth={2} aria-hidden="true" />
             Save preferences
           </U.PrimaryAction>

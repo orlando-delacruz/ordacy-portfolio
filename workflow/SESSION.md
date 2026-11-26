@@ -1,113 +1,121 @@
 # Session Context
 
 ## Last Updated
-2026-11-20T17:58:01+08:00
+2026-11-26T16:14:00+08:00
 
 ## Project Overview
-Ordacy portfolio / lead-gen SPA plus an authenticated CMS, now full-stack: React 19 + Vite 8 + React Router 7 + TypeScript 6 + styled-components 6 front end; Node ESM Vercel functions in `api/`; Supabase Postgres for content and Supabase Auth (password + TOTP) for the owner; EmailJS for inquiry notifications. Public pages read one cached payload from `GET /api/content`; the admin writes through `/api/admin`; the contact form posts to `/api/inquiries`. `data/database/*.json` is the dev seed and static-content source. Conventions in `AGENTS.md` (wins on conflict). Implementation docs live in `docs/implementation/` (design decisions plus phases 00–05). Branch `develop`, HEAD `e6185de`, up to date with `origin/develop`.
+Ordacy portfolio / lead-gen SPA plus an authenticated CMS, now full-stack: React 19 + Vite 8 + React Router 7 + TypeScript 6 + styled-components 6 front end; Node ESM Vercel functions in `api/`; Supabase Postgres for content and Supabase Auth (password + TOTP) for the owner; EmailJS for inquiry notifications. Public pages read one cached payload from `GET /api/content`; the admin writes through `/api/admin`; the contact form posts to `/api/inquiries`. `data/database/*.json` is the dev seed and static-content source. Conventions in `AGENTS.md` (wins on conflict). Implementation docs live in `docs/implementation/` (design decisions plus phases 00–05). Branch `develop`, HEAD `05958f3` (the prior SESSION.md docs commit); all phase 00–05 commits are pushed, and a large **uncommitted admin UI redesign** now sits on the working tree.
 
 ## Current Objective
-No implementation is in progress. The backend integration (phases 00–05) is complete, independently reviewed, committed, and pushed. What remains is owner deployment and verification: Vercel environment variables, a deploy, a production smoke test, and cron/backup confirmation.
+Admin panel UI redesign, reference-image driven, across the admin pages, plus the requested behavior changes (SweetAlert2 feedback/confirmations, clickable rows, single ⋯ action menus, change-aware saves, money formatting, session loader). Implementation is complete locally and verified; **nothing is committed**. After this batch the previous objective returns: owner deployment and production verification.
 
 ## Requirements and Constraints
-- Free tiers only, no payment method: Supabase Free (pauses after ~7 days without database activity; a daily keepalive prevents it), Vercel Hobby (personal, non-commercial only — a client's business site needs Pro or a commercial-friendly host such as Cloudflare Pages/Netlify), EmailJS Free (200 emails/month). Neon was runner-up (auto-wake, but no built-in auth/storage); Firebase was rejected (NoSQL restructure plus Blaze-only storage).
-- Security invariants: `SUPABASE_SERVICE_ROLE_KEY`, `EMAILJS_PRIVATE_KEY`, `CRON_SECRET`, `INQUIRY_IP_SALT`, `ADMIN_USER_ID`, `ADMIN_TOTP_FACTOR_ID` are server-only, never behind a `VITE_` name. Every admin request verifies the bearer token, the owner id, the pinned TOTP factor (which must be the only verified factor), and AAL2; all fail closed when unset. Supabase sign-ups are disabled. RLS is deny-all with explicit service-role grants.
-- Inquiries: save-first (a failed EmailJS send never loses a lead and never fails the visitor), honeypot before validation/throttle/insert, salted-IP throttle (3 per 15 minutes), idempotent retries by draft id. The database is the record; email is the notification.
-- Deletes use `remove(id)`; moves use one `update(id, { displayOrder })` per changed record. `replaceAll` (HTTP `PUT`) is import-only so a stale device cannot overwrite another device's edits.
-- `supabase/schema.sql` is drop/create (fresh installs only) and `scripts/seed-supabase.mjs` wipes every table including real inquiries. Export first; never run either casually against live data.
-- Content integrity: no sample or placeholder records; only real client feedback and permissioned client projects; concept demos clearly labeled; empty states are the honest fallback. Never claim an integration is connected before a real send or upload proves it.
-- Public UI decisions from earlier sessions remain: no active sidebar rails, Menu/Pages groups, custom scrollbars, eye icon before View Profile, name above role, About breakpoints, FAQ `All` label, one icon per control, 44px public / 40px admin controls, global 1.5 line-height, one `ClosingCta` plus global footer per public page, print rules, scroll contract, reduced motion.
+- Free tiers only, no payment method: Supabase Free (daily keepalive prevents the pause), Vercel Hobby (personal, non-commercial only — a client's business site needs Pro or a commercial-friendly host), EmailJS Free (200 emails/month).
+- Security invariants: `SUPABASE_SERVICE_ROLE_KEY`, `EMAILJS_PRIVATE_KEY`, `CRON_SECRET`, `INQUIRY_IP_SALT`, `ADMIN_USER_ID`, `ADMIN_TOTP_FACTOR_ID` are server-only, never behind a `VITE_` name. Every admin request verifies the bearer token, the owner id, the pinned TOTP factor (the only verified factor), and AAL2; all fail closed when unset. Supabase sign-ups are disabled. RLS is deny-all with explicit service-role grants.
+- Inquiries: save-first (a failed EmailJS send never loses a lead or fails the visitor), honeypot before validation/throttle/insert, salted-IP throttle (3 per 15 minutes), idempotent retries by draft id. The database is the record; email is the notification.
+- Deletes use `remove(id)`; moves use one `update(id, { displayOrder })` per changed record. `replaceAll` (HTTP `PUT`) is import-only.
+- `supabase/schema.sql` is drop/create and `scripts/seed-supabase.mjs` wipes every table including real inquiries. Export first; never run either casually against live data.
+- Content integrity: no sample or placeholder records; only real client feedback and permissioned projects; empty states are the honest fallback; never claim a service is connected before a real send/upload proves it.
+- Public UI decisions remain: no active sidebar rails, Menu/Pages groups, custom scrollbars, eye icon before View Profile, name above role, About breakpoints, FAQ `All` label, one icon per control, 44px public / 40px admin controls (44px coarse), global 1.5 line-height, one `ClosingCta` plus global footer per public page, print rules, scroll contract, reduced motion.
+- Admin UI decisions this session (owner mandates): follow the supplied reference images; Quiet Authority tokens only, both themes; every button carries an icon and bold text; **save/reset buttons must be disabled and visibly dimmed when there are no changes**; money output is formatted with thousands separators; SweetAlert2 is the feedback/confirmation mechanism; no invented data in the UI (no fake trends); list rows are clickable to their full view where requested; secondary copy (FAQ answers, service descriptions) appears only in the full view; row actions live in a single ⋯ menu where requested.
 - `/save` may write only `workflow/SESSION.md`; Git is read-only for it.
 
 ## Decisions Made
-- Stack: Supabase Postgres + Supabase Auth + Storage (later uploads); Vercel functions plus one daily cron; EmailJS server-side REST. Public reads come from one edge-cached endpoint (`s-maxage=60`, `stale-while-revalidate=86400`) with a last-good browser cache; `RouteLoading` during bootstrap; `RouteErrorPage` only when no cache exists.
-- API handlers are plain Node ESM `.mjs`, so Vercel and the Vite dev plugin (`scripts/api-dev.mjs`, loading `.env.local`) share one implementation. `npm run dev` serves the real API; `npm run preview` does not.
-- Auth: owner allowlist plus pinned TOTP factor that must be the sole verified factor; AAL2 on every admin request. The login page handles enrollment and challenge. A 403 no longer clears the session (only 401 does) so a misconfiguration shows an error instead of a fake logout.
-- Seed policy: all `isSample` records and the six concept-demo projects were removed; sample machinery deleted; profile stats initialize at "0" (blank hides a stat).
-- Docs: `docs/implementation/README.md` plus phases 00–05, each with checkpoint, commit, and review criteria. AGENTS/CLAUDE/README updated to the full-stack truth.
-- The serverless throttle read-then-write can undercount concurrent requests by one; documented shortcut, acceptable for contact spam.
-- Email template: English, full structured fields, subject `New inquiry from {{name}} — {{service}}`, Reply-To the client; the endpoint sends empty strings for missing optional fields.
-- State system (earlier this session): page-specific skeletons, shared `PageState`/`StatePanel`/`Spinner`, dev-only `?state=` preview, action-only success (contact), pulsing skeletons with reduced-motion static.
+- Keep the prior stack/backend decisions: Supabase Postgres + Auth + Storage (later uploads); Vercel functions plus crons; EmailJS server-side REST; edge-cached `/api/content` with a last-good browser cache; API handlers are plain Node ESM `.mjs` shared by Vercel and the Vite dev plugin; owner allowlist + pinned sole TOTP factor + AAL2; seed policy (no samples, profile stats start at "0"); documented throttle shortcut; EmailJS template details; public state system.
+- **SweetAlert2** (owner-mandated) replaced the custom toast UI and the native delete dialog: `ToastProvider` fires themed Swal toasts (success 3s, error 6s, bottom-right), `ConfirmDialog` is a Swal confirm; theme options live in `src/features/admin/components/swal.ts`. `styles/toast.styled.ts` was deleted.
+- **Reusable `Dropdown`** (new): the native select's option list can't be styled, so it is a custom listbox with focus/arrow/Home/End/Escape/Tab handling, fixed positioning with flip, portaled to body or the open dialog, a chevron/selected check, hidden input for FormData, and a bubbling `change` event so surrounding forms can track dirty state.
+- **Change-aware saves admin-wide**: `FormDialog` marks dirty via native form listeners (covers text, switches, and the custom dropdown); Website Content and Settings forms track input/change; Reset remounts forms. Disabled action buttons render at 45% opacity with `pointer-events: none` via the shared admin action wrappers.
+- **Shared pagination** redesigned: "Showing X–Y of Z" + optional `noun`, numbered pages with a window/ellipsis, page-size dropdown; the admin count paragraph on Inquiries was removed.
+- **Row actions/menus**: one ⋯ button per row on Team, FAQs, Pricing, and Services (Services keeps the visibility switch visible); menu items carry edit/order actions with boundary-disable; Team/FAQs/Inquiries/Services rows are clickable to their full view and action cells stop propagation.
+- **Inquiries** redesigned to its reference: 4 accent stat cards, toolbar filter, avatar/type-icon/status-pill table, fixed column grid, reply/⋯ actions; the Email column and toolbar count were removed (email/budget remain in the details dialog).
+- **FAQs** redesigned: gradient banner, search/category/status filters, list/grid toggle, bulk selection with publish/unpublish/delete, 10 rows per page, category pills (Homepage replaces the pricing pill when featured), answers only in the details dialog.
+- **Website Content** redesigned: "Managed separately" banner with manager chips, sticky Pages rail, section cards with per-card Reset/Save (dirty-aware), CTA icon pickers; the Public page bar with View page.
+- **Pricing** redesigned: read-only plan cards with prices/definition list + Add/Edit/Delete via dialogs; three fixed categories plus "Custom category" with a text input; quoted-per-project toggle; money display formatter (display-only; stored strings unchanged); the amber approval notice was removed at the owner's request.
+- **Team**: reference table (member/role/published/updated/actions), slug removed from rows, circular theme toggle (global), single ⋯ menu, clickable rows; **Services**: compact list, 16px titles, hover, clickable rows, ⋯ menu, no description in the list; page titles across admin are now 32px; the sidebar collapses to a 5rem icon rail from the top bar.
+- **Session gate**: centered branded "Checking your session…" loader (ring + logo + hint) in a dedicated full-screen container; the shell's sidebar grid previously misplaced it.
+- **Dashboard** recomposed: hero summary card + 4 section cards, Inquiries panel with a dashed empty slot, Recent inquiries table, Website content links, Quick actions, "How pricing works" notes panel (Pricing page).
+- Money formatting is display-only; stored values stay exactly as typed.
 
 ## Completed Work
-- Public state system, commit `c12a5bf`: loading/empty/error/success across every public route, route `HydrateFallback`/`errorElement`, `PublicThemeProvider`.
-- Phase 00, `5a05023`: all sample/concept content and machinery removed, stale copy corrected, honest empty states.
-- Phase 01, `007ff22`: 13-table Supabase schema (RLS deny-all plus explicit service-role grants), destructive seed script, 50 rows seeded.
-- Phase 02, `d9069a9`: `/api/content`, live-binding hydration before app import, edge cache, last-good browser cache, dev API plugin, `/api` rewrite exclusion.
-- Phase 03, `1bd1d92`: password + TOTP login, owner allowlist, sole-factor pin, AAL2 gate, authenticated admin CRUD, per-record moves/deletes, validation hardening, 16 tests. Security review closed open sign-ups, any-AAL2-user access, and the extra-factor AAL2 path.
-- Phase 04, `30c5ff5`: `/api/inquiries` with validation, honeypot, salted-IP throttle, save-first EmailJS, draft drain, truthful success copy. 13 more tests.
-- Phase 05, `d128a99` + `e6185de`: daily keepalive (service-role table read), weekly private backups with 8-file retention, icon fallback, final QA, docs truth, 38 total tests.
-- EmailJS verified after the owner enabled non-browser API access: direct REST send `200 OK`; real submission through the API `201` with no email-failure log; Settings shows `Connected (EmailJS)`. Verification inquiries and throttle rows were deleted.
-- Profile stats sweep, `e8ef379` + `96a2a1e`: fabricated hero numbers removed, clearing works, zeros initialized.
+- All admin redesign work above, uncommitted on the working tree (33 modified files + 8 untracked; `git diff --stat` = 3,597 insertions, 994 deletions).
+- Areas touched: admin shared components (`Dropdown`, `swal`, `FormDialog`, `ConfirmDialog`, `ToastProvider`, `Pagination`, `TextField`, `RecordControls`, `AdminPage` and styles), layout (session gate, top bar, nav, sidebar collapse, styles), pages and page styles for Dashboard, Inquiries (+styles), Website Content (+styles), Team (+styles), Services (+styles), FAQs (+styles), Pricing (+styles), Projects, Testimonials, Settings, SEO, plus `format.ts` (`formatTime`), `Lightbox` focus type.
+- `package.json`/`package-lock.json`: added `sweetalert2`.
+- Deleted `src/features/admin/components/styles/toast.styled.ts`.
+- One real page save was submitted on Website Content (Hero heading, value unchanged) to verify the SweetAlert2 toast; content is unchanged.
+- Prior completed phases/commits (all pushed): `c12a5bf` state system; `6984cb8` docs; `5a05023` phase 00; `007ff22` phase 01; `d9069a9` phase 02; `1bd1d92` phase 03; `30c5ff5` phase 04; `d128a99`+`e6185de` phase 05; `e8ef379`+`96a2a1e` profile stats; `05958f3` prior session snapshot.
 
 ## Current Implementation State
-- Locally the full system works: public content from Supabase, admin auth with TOTP, real contact saves plus email, secret-gated keepalive/backup, private `backups` bucket holding one 34,887-byte dump (an earlier QA snapshot).
-- Database: pages 9, services 6, plans 3, faqs 18, projects 0, testimonials 0, team 2, gallery 0, inquiries 0, seo 10 (48 collection rows) plus `site` and `settings`. Throttle table empty. Auth: one owner user with one verified TOTP factor; sign-ups disabled.
-- `.env.local` holds all 13 variables including a generated 64-character `CRON_SECRET`; it is ignored (`*.local`) and must never be committed. Vercel environment variables are not yet confirmed by the owner.
-- The dev server on 5173 may predate recent config/env changes; restart before trusting a mismatch.
+- Locally the admin redesign works and was exercised in the owner's authenticated browser tab across the redesigned pages; static gates are green.
+- The dev server (5173) repeatedly served stale/intermediate module transforms during this session (page reloads and file nudges resolved each); restart before trusting a mismatch.
+- Database state is unchanged by the redesign. The Inquiries list shows one real inquiry ("Orlando Arcangel Dela Cruz") that appeared during the session (owner-entered), not created by the agent.
+- `.env.local` still holds the 13 variables (ignored); Vercel environment variables remain unconfirmed.
+- All admin redesign work is uncommitted on `develop`.
 
 ## Git Changes
-- Repository `C:/Users/SSD-ORLANDO/Documents/Project/ordacy-portfolio`; branch `develop`; HEAD `e6185de`; up to date with `origin/develop` (0 ahead, 0 behind).
-- Working tree clean at the start of this save: no staged, unstaged, untracked, deleted, or renamed files. `.env.local` is ignored.
-- Session commits: `c12a5bf` state system; `6984cb8` implementation docs; `5a05023` phase 00; `007ff22` phase 01; `d9069a9` phase 02; `1bd1d92` phase 03; `30c5ff5` phase 04; `d128a99` + `e6185de` phase 05; `e8ef379` + `96a2a1e` profile stats. All are pushed.
-- This save modifies only `workflow/SESSION.md`; afterward it is the sole modified file. No commits, staging, resets, or branch operations were performed.
+- Repository `C:/Users/SSD-ORLANDO/Documents/Project/ordacy-portfolio`; branch `develop`; HEAD `05958f3`; no commits this session.
+- Staged: none (`git diff --cached --stat` empty).
+- Unstaged modified (33): `package.json`, `package-lock.json`, `src/components/ui/Lightbox.tsx`, and under `src/features/admin/**`: `components/` (AdminPage, ConfirmDialog, FormDialog, Pagination, RecordControls, TextField, ToastProvider, styles/admin-page, styles/admin-ui, styles/form, styles/pagination), `components/styles/toast.styled.ts` (deleted), `content/ContentAdminPage.tsx` + styles, `dashboard/DashboardPage.tsx` + styles, `faqs/FaqsAdminPage.tsx`, `format.ts`, `inquiries/InquiriesPage.tsx` + `InquiryDetails.tsx`, `layout/AdminLayout.tsx` + `AdminNav.tsx` + `AdminTopBar.tsx` + styles, `pricing/PricingAdminPage.tsx`, `projects/ProjectsAdminPage.tsx`, `services/ServicesAdminPage.tsx`, `settings/SettingsAdminPage.tsx`, `team/TeamAdminPage.tsx`, `testimonials/TestimonialsAdminPage.tsx`.
+- Untracked (8): `components/Dropdown.tsx`, `components/styles/dropdown.styled.ts`, `components/swal.ts`, and style folders `faqs/styles/`, `inquiries/styles/`, `pricing/styles/`, `services/styles/`, `team/styles/`.
+- Git emitted CRLF-normalization warnings for several rewritten files (LF will become CRLF on the next Git touch); informational.
+- This save modifies only `workflow/SESSION.md`; no staging, commits, or branch operations were performed.
 
 ## Important Files
-- Backend: `api/content.mjs`, `api/admin.mjs`, `api/inquiries.mjs`, `api/keepalive.mjs`, `api/backup.mjs`, `api/_lib/*` (`auth`, `rules`, `map`, `http`, `inquiries`, `cron`, `backup`), `supabase/schema.sql`, `scripts/seed-supabase.mjs`, `scripts/auth-info.mjs`, `scripts/api-dev.mjs`, `vercel.json`, `.env.example`.
-- Data/services: `src/data/index.ts` (hydration and live bindings), `src/data/icon-fallback.mjs`, `src/services/index.ts`, `src/services/inquiries.ts`, `src/services/supabase.ts`, `data/database/*.json`, `data/icons.json`.
+- Backend: `api/content.mjs`, `api/admin.mjs`, `api/inquiries.mjs`, `api/keepalive.mjs`, `api/backup.mjs`, `api/_lib/*`, `supabase/schema.sql`, `scripts/seed-supabase.mjs`, `scripts/auth-info.mjs`, `scripts/api-dev.mjs`, `vercel.json`, `.env.example`.
+- Data/services: `src/data/index.ts`, `src/data/icon-fallback.mjs`, `src/services/index.ts`, `src/services/inquiries.ts`, `src/services/supabase.ts`, `data/database/*.json`, `data/icons.json`.
 - State system: `src/components/state/*`, `src/components/skeletons/*`, feature `skeletons/` folders, `src/app/RouteLoading.tsx`, `src/app/RouteErrorPage.tsx`, `src/app/router.tsx`, `src/main.tsx`.
-- Admin/contact: `src/features/admin/login/*`, `AdminLayout.tsx`, `AdminTopBar.tsx`, `src/features/admin/settings/SettingsAdminPage.tsx`, `src/features/admin/inquiries/*`, `src/features/contact/ContactForm.tsx`.
+- Admin (new/updated): `src/features/admin/components/{Dropdown,swal,FormDialog,ConfirmDialog,ToastProvider,Pagination,TextField,RecordControls,AdminPage}.tsx`, `layout/{AdminLayout,AdminNav,AdminTopBar}.tsx`, page folders `dashboard/`, `inquiries/`, `content/`, `team/`, `services/`, `faqs/`, `pricing/` with their `styles/` folders, and `src/features/admin/login/*`.
 - Docs/workflow: `docs/implementation/README.md` plus `00`–`05`, `AGENTS.md`, `CLAUDE.md`, `README.md`, `workflow/save-session.md`, `workflow/load-session.md`, `workflow/SESSION.md`.
 
 ## Issues and Blockers
-- Deployment is unverified: Vercel env vars (13 names), deploy, production smoke test, cron and backup confirmation are pending. This is the only backend launch blocker.
-- Vercel Hobby is personal, non-commercial; a client's business site needs Pro or a commercial-friendly host.
-- EmailJS free tier is 200/month and deliverability rides on the connected Gmail; the database is the record either way.
-- Keepalive depends on the Vercel cron firing; Supabase's warning email is the backstop, and the caches keep the site serving content during a pause.
-- Legal pages are not lawyer-reviewed; no OG image; hero PNGs remain large (home 1.84MB, wave 1.52MB) — all pre-existing.
-- Phase 05 review: no re-review was run after the two-line `NoSuchBucket` discriminator change; it is covered by inspection and the passing backup tests. The live 9-file retention deletion and the “existing public bucket” path were not exercised.
-- The backup snapshot still contains the earlier QA inquiry (private bucket); the next backup reflects the clean state.
-- The admin browser session was signed out by the QA sweep; the owner must sign in again.
-- No CI; tests cover API rules, backup planning, and icon fallback only; there is no UI test framework.
+- **All admin work is uncommitted** — the primary risk; nothing is staged.
+- Dev-server stale transforms recurred throughout (fixed per file by touching/nudging; recommend a restart).
+- Row-menu pattern and menu styles are duplicated across Inquiries, Team, FAQs, Pricing, and Services — a candidate shared component.
+- Deployment is unverified: Vercel env vars (13 names), deploy, production smoke test, cron and backup confirmation are pending.
+- Vercel Hobby is personal, non-commercial; EmailJS free tier is 200/month; legal pages are not lawyer-reviewed; no OG image; hero PNGs remain large.
+- Phase 05 review: the `NoSuchBucket` discriminator change had no re-review; live retention deletion and the "existing public bucket" path were not exercised. The backup snapshot still contains the earlier QA inquiry.
+- No CI; tests cover API rules, backup planning, icon fallback, and map round-trips only; there is no UI test framework.
+- `npm install sweetalert2` reported 9 moderate audit advisories (tree-level, not investigated).
 
 ## Testing and Verification
-- `npm test` 38/38 pass; `npm run typecheck`, `npm run lint`, `npm run check:grid`, `npm run build` all pass (latest build 6,873 modules).
-- Live evidence: `/api/content` returns `200` with correct counts; `/api/admin` returns `401` without a token and with the publishable bearer, `403` for the wrong owner and the wrong factor, `200` only for the matching owner + sole verified factor (temporary user, deleted); direct anon PostgREST reads `401`.
-- EmailJS: direct REST `200 OK` after enabling non-browser API access; real submission `201` with the row saved and no email-failure log; Settings `Connected (EmailJS)`.
-- Keepalive: `401` without the secret, `204` with it, `405` on POST; the service-role table read succeeded. Backup: `401` without the secret, `405` on POST, `200` with the secret; private bucket and one object confirmed; retention covered by tests.
-- Browser QA: all 11 public routes at 320/380/768/1440, admin CRUD, two-browser persistence, light/dark themes, reduced motion, keyboard focus, secrets scan of `dist/` (no server secrets), controlled failure (cached vs error page).
-- Not performed: production deployment verification, real-device or screen-reader audit, actual print dialog, live retention deletion, Vercel cron dashboard confirmation, a fresh dark-mode sweep after the final docs-only changes.
+- This session: `npm test` 38/38 pass (run after the Dropdown adoption; no API changes since). `npm run typecheck`, `npm run lint`, `npm run check:grid`, and `npm run build` all pass after the final changes (latest build 6,879 modules).
+- Live browser checks in the owner's authenticated tab: sidebar collapse/expand, theme toggle circle, dropdown keyboard/selection and custom category, pagination pages, table column alignment, clickable rows and dialog opens, ⋯ menus and boundary states, bulk selection enablement, change-aware save buttons (Content, Settings, FormDialog via native listeners), hover states, Session gate centering (controlled capture, temporary delay removed), SweetAlert2 toast/confirm, and the removed notices/captions.
+- Not performed: real create/update/delete round-trips (only one identical-value Website Content save), exhaustive mobile-width sweeps for every page, screen-reader audit, production checks.
 
 ## Pending Tasks
-- Owner deployment: add the 13 environment variables to Vercel (Production, Preview, Development), deploy (commits are pushed), then verify the public site, admin login, and one real inquiry.
+- Commit the admin redesign in coherent batches (owner action; Git stays read-only unless asked).
+- Optional cleanup: extract the shared row-menu component; review the duplicated modal/menu styles; re-run a responsive and both-theme sweep of every redesigned page; verify real saves/deletes (and clean up any test records).
+- Update `AGENTS.md`/`CLAUDE.md`/`README.md` admin sections for the new patterns (SweetAlert2, change-aware saves, Dropdown, 32px titles, row menus, FAQs page, pagination, session gate); optionally add an implementation-phase doc.
+- Owner deployment: add the 13 environment variables to Vercel (Production, Preview, Development), deploy, then verify the public site, admin login, and one real inquiry.
 - Confirm both crons in the Vercel dashboard and one fresh file in the private `backups` bucket.
 - Optional launch polish: optimize the hero PNGs, confirm client permissions/assets, lawyer review of legal copy, add an OG image.
-- Keep `workflow/SESSION.md` uncommitted unless the owner asks.
+- Keep `workflow/SESSION.md` uncommitted unless the owner asks (it was committed once before as `05958f3`).
 
 ## Next Recommended Steps
-1. Deploy with the Vercel env vars and run the production smoke test (public site on two devices, admin login, one inquiry → row + email, then delete it).
-2. Confirm the two cron jobs and one backup object in the Vercel/Supabase dashboards.
-3. Then optional launch polish (images, legal review, OG image).
+1. Restart `npm run dev`, review `git diff`, and commit the admin redesign in coherent batches.
+2. Update the admin docs to the new behavior; run the responsive/theme sweep and one real create/update/delete pass, cleaning up test records.
+3. Proceed with the owner deployment and cron/backup confirmation.
 4. Keep Git read-only until the owner asks for commits.
 
 ## Important Warnings
 - Never expose `SUPABASE_SERVICE_ROLE_KEY`, `EMAILJS_PRIVATE_KEY`, `CRON_SECRET`, `INQUIRY_IP_SALT`, or `ADMIN_*` to the client; only `VITE_SUPABASE_URL`/`VITE_SUPABASE_ANON_KEY` are public. Do not re-enable Supabase sign-ups; keep the owner allowlist, the sole verified TOTP factor pin, and the AAL2 gate.
-- Changing `.env.local` requires a dev-server restart; changing Vercel values requires a redeploy.
-- `schema.sql` is drop/create and `seed-supabase.mjs` wipes tables including real inquiries. Export first; never run them against live data casually.
+- Do not lose the uncommitted admin redesign; commit it before other work.
+- The dev server can serve stale transforms; restart or touch the file before trusting a mismatch.
+- Change-aware saves depend on dirty tracking: keep the FormDialog native form listeners and the Dropdown's bubbling `change` dispatch in step.
+- Money formatting is display-only; stored values remain exactly as typed.
 - Preserve per-record deletes and moves; do not reintroduce `replaceAll` for single records.
+- `schema.sql` is drop/create and `seed-supabase.mjs` wipes tables including real inquiries. Export first.
 - Keep the inquiry flow order (honeypot → validation → idempotency → throttle → insert → email) and the salted-IP hashing.
 - Keep the public UI decisions and the state system; the `?state=` preview must stay dev-only and production must never add artificial latency.
 - `npm run preview` has no API; use `npm run dev` or a Vercel preview for end-to-end checks.
-- The dev server can serve stale transforms; restart before trusting a mismatch.
 - `/save` writes only `workflow/SESSION.md`.
 
 ## Execution Recommendation
-- Phase: Build complete / QA complete; deployment pending
+- Phase: Admin UI redesign complete locally; uncommitted; deployment pending
 - Current mode: not verified
-- Recommended next mode: owner deployment and production verification
+- Recommended next mode: owner review, commits, then deployment
 - Current model: DeepSeek V4.1 Flash 1017
-- Recommended model: keep the current setup; no escalation needed for configuration
+- Recommended model: keep the current setup; no escalation needed for review/commits
 - Effort: low to medium
 - Ultracode: OFF
-- Token optimization: follow the deployment checklist; return only if a production check fails
-- Reason: all code, docs, and local verification are complete and pushed; the remaining work is environment configuration and owner sign-off.
+- Token optimization: follow the commit and deployment checklists; return only if a check fails
+- Reason: implementation and local verification are complete; the remaining work is review/commit and owner environment configuration.

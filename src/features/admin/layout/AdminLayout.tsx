@@ -4,7 +4,6 @@ import { BrandLogo, Wordmark } from '@/components/navigation/Wordmark'
 import { usePageScrollRestoration } from '@/hooks/usePageScrollRestoration'
 import { getSupabase } from '@/services/supabase'
 import { ToastProvider } from '../components/ToastProvider'
-import { LoadingState } from '../components/States'
 import { AdminDrawer } from './AdminDrawer'
 import { AdminNav } from './AdminNav'
 import { AdminTopBar } from './AdminTopBar'
@@ -17,6 +16,7 @@ import * as S from './styles/admin-layout.styled'
  * same rule on every API call; this guard is the UX half.
  */
 export function AdminLayout() {
+  const [collapsed, setCollapsed] = useState(false)
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [menuButton, setMenuButton] = useState<HTMLButtonElement | null>(null)
   const [status, setStatus] = useState<'checking' | 'ready'>('checking')
@@ -75,30 +75,50 @@ export function AdminLayout() {
 
   if (status === 'checking') {
     return (
-      <S.Shell>
-        <S.Main id="admin-main" tabIndex={-1}>
-          <LoadingState label="Checking your session…" />
-        </S.Main>
-      </S.Shell>
+      <S.SessionScreen>
+        <S.SessionGate>
+          <S.SessionRing aria-hidden="true">
+            <svg viewBox="0 0 72 72" focusable="false">
+              <circle className="track" cx="36" cy="36" r="33" />
+              <circle className="arc" cx="36" cy="36" r="33" />
+            </svg>
+            <S.SessionMark>
+              <BrandLogo />
+            </S.SessionMark>
+          </S.SessionRing>
+          <S.SessionLabel role="status">Checking your session…</S.SessionLabel>
+          <S.SessionHint>Verifying your admin access.</S.SessionHint>
+        </S.SessionGate>
+      </S.SessionScreen>
     )
   }
 
   return (
     <ToastProvider>
-      <S.Shell>
+      <S.Shell $collapsed={collapsed}>
         <S.SkipLink href="#admin-main">Skip to content</S.SkipLink>
 
         <S.Sidebar>
-          <S.Brand to="/admin" aria-label="Ordacy Admin dashboard">
+          <S.Brand
+            to="/admin"
+            aria-label="Ordacy Admin dashboard"
+            $collapsed={collapsed}
+          >
             <BrandLogo />
-            <Wordmark />
-            <S.BrandTag>Admin</S.BrandTag>
+            {!collapsed && (
+              <>
+                <Wordmark />
+                <S.BrandTag>Admin</S.BrandTag>
+              </>
+            )}
           </S.Brand>
-          <AdminNav />
+          <AdminNav collapsed={collapsed} id="admin-desktop-navigation" />
         </S.Sidebar>
 
         <S.Content>
           <AdminTopBar
+            collapsed={collapsed}
+            onToggleSidebar={() => setCollapsed((value) => !value)}
             onOpenMenu={(button) => {
               setMenuButton(button)
               setDrawerOpen(true)

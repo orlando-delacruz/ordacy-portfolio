@@ -16,8 +16,18 @@ const dense = css`
   font-size: ${({ theme }) => theme.typography.fontSizes.sm};
 `
 
+// Change-aware actions must look unmistakably disabled, not just be inert.
+const disabledStyles = css`
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+    pointer-events: none;
+  }
+`
+
 export const PrimaryAction = styled(BasePrimaryAction)`
   ${dense}
+  ${disabledStyles}
 `
 
 export const PrimaryAnchor = styled(BasePrimaryAnchor)`
@@ -26,14 +36,17 @@ export const PrimaryAnchor = styled(BasePrimaryAnchor)`
 
 export const PrimaryButton = styled(BasePrimaryButton)`
   ${dense}
+  ${disabledStyles}
 `
 
 export const SecondaryAction = styled(BaseSecondaryAction)`
   ${dense}
+  ${disabledStyles}
 `
 
 export const SecondaryButton = styled(BaseSecondaryButton)`
   ${dense}
+  ${disabledStyles}
 `
 
 /* ---------- Panels ---------- */
@@ -184,8 +197,9 @@ export const DangerAction = styled.button`
   }
 
   &:disabled {
-    cursor: progress;
-    opacity: 0.7;
+    cursor: not-allowed;
+    opacity: 0.45;
+    pointer-events: none;
   }
 
   &:focus-visible {

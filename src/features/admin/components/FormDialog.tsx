@@ -1,5 +1,5 @@
 import { CircleAlert, Save, X } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
 import { Lightbox } from '@/components/ui/Lightbox'
 import * as F from './styles/form.styled'
@@ -31,6 +31,21 @@ export function FormDialog({
 }: FormDialogProps) {
   const [errors, setErrors] = useState<FieldErrors>({})
   const [busy, setBusy] = useState(false)
+  const [dirty, setDirty] = useState(false)
+  const formRef = useRef<HTMLFormElement>(null)
+
+  // Native listeners also catch the change the custom Dropdown dispatches.
+  useEffect(() => {
+    const form = formRef.current
+    if (!form) return
+    const mark = () => setDirty(true)
+    form.addEventListener('input', mark)
+    form.addEventListener('change', mark)
+    return () => {
+      form.removeEventListener('input', mark)
+      form.removeEventListener('change', mark)
+    }
+  }, [])
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -63,7 +78,7 @@ export function FormDialog({
       returnFocusTo={returnFocusTo}
     >
       <U.DialogBody>
-        <F.Form onSubmit={submit} noValidate>
+        <F.Form ref={formRef} onSubmit={submit} noValidate>
           {errorCount > 0 && (
             <F.ErrorText role="alert">
               <CircleAlert size={14} strokeWidth={2.25} aria-hidden="true" />
@@ -76,7 +91,7 @@ export function FormDialog({
               <X size={16} strokeWidth={2} aria-hidden="true" />
               Cancel
             </U.SecondaryAction>
-            <U.PrimaryAction type="submit" disabled={busy}>
+            <U.PrimaryAction type="submit" disabled={busy || !dirty}>
               <Save size={16} strokeWidth={2} aria-hidden="true" />
               {busy ? 'Saving…' : submitLabel}
             </U.PrimaryAction>

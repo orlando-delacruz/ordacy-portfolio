@@ -11,6 +11,8 @@ type TextFieldProps = {
   error?: string
   hint?: string
   optional?: boolean
+  /** Shows a required marker next to the label. */
+  required?: boolean
   multiline?: boolean
   rows?: number
   type?: 'text' | 'url' | 'email'
@@ -34,6 +36,7 @@ export function TextField({
   error,
   hint,
   optional,
+  required,
   multiline,
   rows = 4,
   type = 'text',
@@ -69,8 +72,15 @@ export function TextField({
   return (
     <F.Field data-wide={wide || undefined}>
       <F.Label htmlFor={id}>
-        {label}
-        {badge ? <F.Optional>{badge}</F.Optional> : optional && <F.Optional>Optional</F.Optional>}
+        <span>
+          {label}
+          {required && <F.Optional aria-hidden="true"> *</F.Optional>}
+        </span>
+        {badge ? (
+          <F.Optional>{badge}</F.Optional>
+        ) : (
+          optional && <F.Optional>Optional</F.Optional>
+        )}
       </F.Label>
       {multiline ? (
         <F.Textarea {...shared} rows={rows} />

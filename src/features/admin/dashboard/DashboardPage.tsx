@@ -1,13 +1,23 @@
 import {
+  ArrowRight,
+  ChevronRight,
+  CircleHelp,
   FilePenLine,
+  FileText,
+  FolderKanban,
   FolderPlus,
   Inbox,
+  Layers,
+  LayoutGrid,
+  List,
+  Mail,
+  MessageSquareQuote,
   RotateCw,
   Search,
+  Zap,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
 import {
   faqsService,
   galleryService,
@@ -20,12 +30,18 @@ import {
 import { AdminPage } from '../components/AdminPage'
 import { ErrorState, LoadingState } from '../components/States'
 import * as U from '../components/styles/admin-ui.styled'
-import { formatDateTime } from '../format'
+import { formatDate } from '../format'
 import type { LoadStatus } from '../hooks/useCollection'
 import { inquiryStatusMeta } from '../inquiries/inquiryStatus'
 import * as S from './styles/dashboard.styled'
 
-type ContentSummary = { label: string; value: string; to: string }[]
+type ContentRow = {
+  label: string
+  part: number
+  /** Omitted for collections with no publish state (gallery). */
+  all?: number
+  to: string
+}
 
 async function loadDashboard() {
   const [stats, projects, testimonials, services, faqs, gallery] =
@@ -38,37 +54,41 @@ async function loadDashboard() {
       galleryService.list(),
     ])
 
-  const of = (part: number, all: number) => `${part} of ${all}`
-  const content: ContentSummary = [
-    {
+  const content: Record<
+    'projects' | 'testimonials' | 'services' | 'faqs' | 'gallery',
+    ContentRow
+  > = {
+    projects: {
       label: 'Published projects',
-      value: of(projects.filter((p) => p.isPublished).length, projects.length),
+      part: projects.filter((project) => project.isPublished).length,
+      all: projects.length,
       to: '/admin/projects',
     },
-    {
+    testimonials: {
       label: 'Approved testimonials',
-      value: of(
-        testimonials.filter((t) => t.status === 'approved').length,
-        testimonials.length,
-      ),
+      part: testimonials.filter((item) => item.status === 'approved').length,
+      all: testimonials.length,
       to: '/admin/testimonials',
     },
-    {
+    services: {
       label: 'Visible services',
-      value: of(services.filter((s) => s.isPublished).length, services.length),
+      part: services.filter((service) => service.isPublished).length,
+      all: services.length,
       to: '/admin/services',
     },
-    {
+    faqs: {
       label: 'Published FAQs',
-      value: of(faqs.filter((f) => f.isPublished).length, faqs.length),
+      part: faqs.filter((faq) => faq.isPublished).length,
+      all: faqs.length,
       to: '/admin/faqs',
     },
-    {
+    gallery: {
       label: 'Gallery images',
-      value: String(gallery.length),
+      part: gallery.length,
       to: '/admin/gallery',
     },
-  ]
+  }
+
   return { stats, content }
 }
 
@@ -109,11 +129,12 @@ export function DashboardPage() {
   return (
     <AdminPage
       navId="dashboard"
+      icon={LayoutGrid}
       actions={
-        <U.SecondaryAction type="button" onClick={refresh}>
+        <U.PrimaryAction type="button" onClick={refresh}>
           <RotateCw size={16} strokeWidth={2} aria-hidden="true" />
           Refresh
-        </U.SecondaryAction>
+        </U.PrimaryAction>
       }
     >
       {status === 'loading' && <LoadingState label="Loading dashboard…" />}
@@ -126,86 +147,236 @@ export function DashboardPage() {
 function Dashboard({ data }: { data: DashboardData }) {
   const { stats, content } = data
 
+  const cards: {
+    label: string
+    value: number
+    status: string
+    icon: LucideIcon
+    to: string
+  }[] = [
+    {
+      label: 'Projects',
+      value: content.projects.part,
+      status: 'Published',
+      icon: FolderKanban,
+      to: content.projects.to,
+    },
+    {
+      label: 'Testimonials',
+      value: content.testimonials.part,
+      status: 'Approved',
+      icon: MessageSquareQuote,
+      to: content.testimonials.to,
+    },
+    {
+      label: 'Services',
+      value: content.services.part,
+      status: 'Visible',
+      icon: Layers,
+      to: content.services.to,
+    },
+    {
+      label: 'FAQs',
+      value: content.faqs.part,
+      status: 'Published',
+      icon: CircleHelp,
+      to: content.faqs.to,
+    },
+  ]
+
   return (
     <>
-      <S.Columns>
-        <U.Panel aria-labelledby="dash-inbox">
-          <U.PanelHeader>
-            <U.PanelTitle id="dash-inbox">Inbox</U.PanelTitle>
-            <S.PanelLink to="/admin/inquiries">Review inquiries</S.PanelLink>
-          </U.PanelHeader>
-          <S.InboxHead>
-            <S.InboxTotal>{stats.total}</S.InboxTotal>
-            <S.InboxLabel>
-              {stats.total === 1 ? 'inquiry' : 'inquiries'} total
-              {stats.new > 0 ? ` · ${stats.new} new` : ' · all caught up'}
-            </S.InboxLabel>
-          </S.InboxHead>
-          {stats.total === 0 ? (
-            <U.PanelText>
-              No inquiries yet. Submissions from the contact form will appear
-              here.
-            </U.PanelText>
-          ) : (
-            <>
-              <S.Bar role="img" aria-label={inquiryStatuses.map((s) => `${inquiryStatusMeta[s].label}: ${stats[s]}`).join(', ')}>
-                {inquiryStatuses.map((s) =>
-                  stats[s] > 0 ? (
-                    <S.BarSegment
-                      key={s}
-                      $tone={inquiryStatusMeta[s].tone}
-                      $weight={stats[s]}
-                    />
-                  ) : null,
-                )}
-              </S.Bar>
-              <S.Legend>
-                {inquiryStatuses.map((s) => (
-                  <li key={s}>
-                    <S.Swatch $tone={inquiryStatusMeta[s].tone} aria-hidden="true" />
-                    <span>{inquiryStatusMeta[s].label}</span>
-                    <strong>
-                      {stats[s]} ({Math.round((stats[s] / stats.total) * 100)}%)
-                    </strong>
-                  </li>
-                ))}
-              </S.Legend>
-            </>
-          )}
-          {stats.recent.length > 0 && (
-            <>
-              <S.RecentHeading>Latest</S.RecentHeading>
-              <S.RecentList>
-                {stats.recent.map((inquiry) => {
-                  const meta = inquiryStatusMeta[inquiry.status]
-                  return (
-                    <li key={inquiry.id}>
-                      <U.CellStrong>
-                        <strong>{inquiry.fullName}</strong>
-                        <span>
-                          {inquiry.projectType ?? 'Project type not given'} ·{' '}
-                          {formatDateTime(inquiry.submittedAt)}
-                        </span>
-                      </U.CellStrong>
-                      <U.Badge $tone={meta.tone}>{meta.label}</U.Badge>
-                    </li>
-                  )
-                })}
-              </S.RecentList>
-            </>
-          )}
-        </U.Panel>
+      <S.Stats>
+        <S.FeaturedCard to="/admin/inquiries">
+          <S.StatIcon $onHero>
+            <Mail size={20} strokeWidth={2} aria-hidden="true" />
+          </S.StatIcon>
+          <S.StatBody>
+            <S.StatLabel>Inquiries</S.StatLabel>
+            <S.StatValue>{stats.total}</S.StatValue>
+            <S.StatMeta>
+              {stats.new === 0 ? 'No new inquiries' : `${stats.new} new`}
+            </S.StatMeta>
+          </S.StatBody>
+          <S.HeroWave aria-hidden="true">
+            <svg viewBox="0 0 320 48" preserveAspectRatio="none">
+              <path
+                d="M0 28C48 10 112 44 176 26S288 34 320 16v32H0Z"
+                fill="currentColor"
+                opacity="0.12"
+              />
+              <path
+                d="M0 40C64 24 128 46 196 32s96 6 124-8v24H0Z"
+                fill="currentColor"
+                opacity="0.08"
+              />
+            </svg>
+          </S.HeroWave>
+        </S.FeaturedCard>
 
-        <S.SideStack>
+        {cards.map(({ label, value, status, icon: Icon, to }) => (
+          <S.StatCard key={label} to={to}>
+            <S.StatIcon>
+              <Icon size={20} strokeWidth={2} aria-hidden="true" />
+            </S.StatIcon>
+            <S.StatBody>
+              <S.StatLabel>{label}</S.StatLabel>
+              <S.StatValue>{value}</S.StatValue>
+              <S.StatStatus>{status}</S.StatStatus>
+            </S.StatBody>
+          </S.StatCard>
+        ))}
+      </S.Stats>
+
+      <S.Columns>
+        <S.Stack>
+          <U.Panel aria-labelledby="dash-inquiries">
+            <U.PanelHeader>
+              <U.PanelTitle id="dash-inquiries">
+                <S.PanelGlyph>
+                  <Mail size={18} strokeWidth={2} aria-hidden="true" />
+                </S.PanelGlyph>
+                Inquiries
+              </U.PanelTitle>
+              <S.PanelLink to="/admin/inquiries">
+                Review inquiries
+                <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+              </S.PanelLink>
+            </U.PanelHeader>
+            <S.InboxHead>
+              <S.InboxTotal>{stats.total}</S.InboxTotal>
+              <S.InboxLabel>
+                {stats.total === 1 ? 'inquiry' : 'inquiries'}
+              </S.InboxLabel>
+              <U.Badge $tone={stats.new > 0 ? 'info' : 'success'}>
+                {stats.new > 0 ? `${stats.new} new` : 'All caught up'}
+              </U.Badge>
+            </S.InboxHead>
+            {stats.total === 0 ? (
+              <S.EmptySlot>
+                <S.EmptyIcon aria-hidden="true">
+                  <Inbox size={40} strokeWidth={1.75} />
+                </S.EmptyIcon>
+                <S.EmptyTitle>No inquiries yet.</S.EmptyTitle>
+                <S.EmptyText>
+                  Submissions from the contact form will appear here.
+                </S.EmptyText>
+              </S.EmptySlot>
+            ) : (
+              <>
+                <S.Bar
+                  role="img"
+                  aria-label={inquiryStatuses
+                    .map(
+                      (status) =>
+                        `${inquiryStatusMeta[status].label}: ${stats[status]}`,
+                    )
+                    .join(', ')}
+                >
+                  {inquiryStatuses.map((status) =>
+                    stats[status] > 0 ? (
+                      <S.BarSegment
+                        key={status}
+                        $tone={inquiryStatusMeta[status].tone}
+                        $weight={stats[status]}
+                      />
+                    ) : null,
+                  )}
+                </S.Bar>
+                <S.Legend>
+                  {inquiryStatuses.map((status) => (
+                    <li key={status}>
+                      <S.Swatch
+                        $tone={inquiryStatusMeta[status].tone}
+                        aria-hidden="true"
+                      />
+                      <span>{inquiryStatusMeta[status].label}</span>
+                      <strong>
+                        {stats[status]} (
+                        {Math.round((stats[status] / stats.total) * 100)}%)
+                      </strong>
+                    </li>
+                  ))}
+                </S.Legend>
+              </>
+            )}
+          </U.Panel>
+
+          <U.Panel aria-labelledby="dash-recent">
+            <U.PanelHeader>
+              <U.PanelTitle id="dash-recent">
+                <S.PanelGlyph>
+                  <List size={18} strokeWidth={2} aria-hidden="true" />
+                </S.PanelGlyph>
+                Recent inquiries
+              </U.PanelTitle>
+              <S.PanelLink to="/admin/inquiries">
+                View all
+                <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+              </S.PanelLink>
+            </U.PanelHeader>
+            {stats.recent.length === 0 ? (
+              <S.EmptySlot>
+                <S.EmptyIcon aria-hidden="true">
+                  <Inbox size={40} strokeWidth={1.75} />
+                </S.EmptyIcon>
+                <S.EmptyTitle>No inquiries yet.</S.EmptyTitle>
+                <S.EmptyText>
+                  New inquiries will appear here once submitted.
+                </S.EmptyText>
+              </S.EmptySlot>
+            ) : (
+              <S.RecentTableWrap>
+                <S.RecentTable>
+                  <thead>
+                    <tr>
+                      <th scope="col">Name</th>
+                      <th scope="col">Project type</th>
+                      <th scope="col">Date</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {stats.recent.map((inquiry) => (
+                      <tr key={inquiry.id}>
+                        <td>{inquiry.fullName}</td>
+                        <td>{inquiry.projectType ?? 'Not given'}</td>
+                        <td>
+                          <time dateTime={inquiry.submittedAt}>
+                            {formatDate(inquiry.submittedAt)}
+                          </time>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </S.RecentTable>
+              </S.RecentTableWrap>
+            )}
+          </U.Panel>
+        </S.Stack>
+
+        <S.Stack>
           <U.Panel aria-labelledby="dash-content">
             <U.PanelHeader>
-              <U.PanelTitle id="dash-content">Website content</U.PanelTitle>
+              <U.PanelTitle id="dash-content">
+                <S.PanelGlyph>
+                  <FileText size={18} strokeWidth={2} aria-hidden="true" />
+                </S.PanelGlyph>
+                Website content
+              </U.PanelTitle>
             </U.PanelHeader>
             <S.ContentList>
-              {content.map((item) => (
+              {Object.values(content).map((item) => (
                 <li key={item.label}>
-                  <Link to={item.to}>{item.label}</Link>
-                  <strong>{item.value}</strong>
+                  <S.ContentRow to={item.to}>
+                    <span>{item.label}</span>
+                    <S.ContentValue>
+                      {item.part}
+                      {item.all != null ? ` of ${item.all}` : ''}
+                      <S.Chevron aria-hidden="true">
+                        <ChevronRight size={14} strokeWidth={2} />
+                      </S.Chevron>
+                    </S.ContentValue>
+                  </S.ContentRow>
                 </li>
               ))}
             </S.ContentList>
@@ -213,7 +384,12 @@ function Dashboard({ data }: { data: DashboardData }) {
 
           <U.Panel aria-labelledby="dash-actions">
             <U.PanelHeader>
-              <U.PanelTitle id="dash-actions">Quick actions</U.PanelTitle>
+              <U.PanelTitle id="dash-actions">
+                <S.PanelGlyph>
+                  <Zap size={18} strokeWidth={2} aria-hidden="true" />
+                </S.PanelGlyph>
+                Quick actions
+              </U.PanelTitle>
             </U.PanelHeader>
             <S.Actions>
               {quickActions.map(({ label, to, icon: Icon }) => (
@@ -224,7 +400,7 @@ function Dashboard({ data }: { data: DashboardData }) {
               ))}
             </S.Actions>
           </U.Panel>
-        </S.SideStack>
+        </S.Stack>
       </S.Columns>
     </>
   )

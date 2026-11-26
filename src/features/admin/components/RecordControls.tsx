@@ -1,8 +1,8 @@
 import { ArrowDown, ArrowUp, Pencil, Trash2 } from 'lucide-react'
-import { createElement } from 'react'
+import { createElement, useState } from 'react'
 import type { MouseEvent } from 'react'
 import { iconNames, resolveIcon } from '@/data'
-import * as F from './styles/form.styled'
+import { Dropdown } from './Dropdown'
 import * as S from './styles/admin-ui.styled'
 
 type OrderButtonsProps = {
@@ -72,18 +72,29 @@ type IconSelectProps = {
   id: string
   name: string
   defaultValue: string
+  onChange?: (value: string) => void
 }
 
-/** Picks one of the icons the data layer can resolve. */
-export function IconSelect({ id, name, defaultValue }: IconSelectProps) {
+/** Picks one of the icons the data layer can resolve; the control previews the pick. */
+export function IconSelect({
+  id,
+  name,
+  defaultValue,
+  onChange,
+}: IconSelectProps) {
+  const [current, setCurrent] = useState(defaultValue)
   return (
-    <F.Select id={id} name={name} defaultValue={defaultValue}>
-      {iconNames.map((icon) => (
-        <option key={icon} value={icon}>
-          {icon}
-        </option>
-      ))}
-    </F.Select>
+    <Dropdown
+      id={id}
+      name={name}
+      defaultValue={defaultValue}
+      icon={resolveIcon(current)}
+      onChange={(next) => {
+        setCurrent(next)
+        onChange?.(next)
+      }}
+      options={iconNames.map((icon) => ({ value: icon, label: icon }))}
+    />
   )
 }
 

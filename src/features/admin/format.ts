@@ -5,9 +5,13 @@ const dateTime = new Intl.DateTimeFormat('en-PH', {
 
 const dateOnly = new Intl.DateTimeFormat('en-PH', { dateStyle: 'medium' })
 
+const timeOnly = new Intl.DateTimeFormat('en-PH', { timeStyle: 'short' })
+
 export const formatDateTime = (iso: string) => dateTime.format(new Date(iso))
 
 export const formatDate = (iso: string) => dateOnly.format(new Date(iso))
+
+export const formatTime = (iso: string) => timeOnly.format(new Date(iso))
 
 /** Lowercase, hyphenated id from free text. */
 export const slugify = (text: string) =>

@@ -1,4 +1,4 @@
-import { Braces, Info, Search } from 'lucide-react'
+import { Globe, Pencil, Search } from 'lucide-react'
 import { useState } from 'react'
 import { site } from '@/data'
 import type { SeoRecord } from '@/data'
@@ -6,19 +6,44 @@ import { seoService } from '@/services'
 import { AdminPage } from '../components/AdminPage'
 import { FormDialog } from '../components/FormDialog'
 import type { FieldErrors } from '../components/FormDialog'
-import { EditDeleteButtons } from '../components/RecordControls'
 import { EmptyState, ErrorState, LoadingState } from '../components/States'
 import * as F from '../components/styles/form.styled'
 import * as U from '../components/styles/admin-ui.styled'
 import { TextField } from '../components/TextField'
 import { isHttpUrl, text } from '../format'
 import { useCollection } from '../hooks/useCollection'
-import { organizationJsonLd } from '@/hooks/usePageMeta'
+import * as S from './styles/seo.styled'
 
 type Editing = { record: SeoRecord; trigger: HTMLButtonElement } | null
 
+const TITLE_LIMIT = 60
+const DESCRIPTION_LIMIT = 160
+
 const autoCanonical = (path: string) =>
   path === '*' ? 'None (not indexed)' : new URL(path, site.siteUrl).toString()
+
+const PAGE_TITLES: Record<string, string> = {
+  home: 'Home',
+  projects: 'Projects',
+  testimonials: 'Testimonials',
+  pricing: 'Pricing',
+  contact: 'Contact',
+  about: 'About',
+  faqs: 'FAQs',
+  privacy: 'Privacy',
+  terms: 'Terms',
+  notFound: '404',
+}
+
+const pageTitle = (id: string) => PAGE_TITLES[id] ?? id
+
+const siteHost = site.siteUrl.replace(/^https?:\/\//, '').replace(/\/+$/, '')
+
+const previewUrl = (path: string) => {
+  if (path === '*') return 'Not indexed'
+  const segments = path.split('/').filter(Boolean)
+  return [siteHost, ...segments].join(' › ')
+}
 
 const validate = (data: FormData): FieldErrors => {
   const errors: FieldErrors = {}
@@ -33,87 +58,204 @@ const validate = (data: FormData): FieldErrors => {
 
 const orNull = (data: FormData, key: string) => text(data, key) || null
 
+type MetaRowProps = {
+  label: string
+  value: string
+  hint?: string
+  mono?: boolean
+}
+
+/** One term and value in a metadata card; the hint stays part of the value. */
+function MetaRow({ label, value, hint, mono }: MetaRowProps) {
+  return (
+    <S.MetaRow>
+      <S.MetaLabel>{label}</S.MetaLabel>
+      <S.MetaValue $mono={mono}>
+        {value}
+        {hint && <S.MetaHint>{hint}</S.MetaHint>}
+      </S.MetaValue>
+    </S.MetaRow>
+  )
+}
+
+type MeterProps = {
+  label: string
+  value: number
+  limit: number
+}
+
+/** Live length against a soft limit; the count carries the meaning, the bar is visual. */
+function Meter({ label, value, limit }: MeterProps) {
+  const over = value > limit
+  return (
+    <S.Meter>
+      <S.MeterLabel>
+        <span>{label}</span>
+        <S.MeterCount $over={over}>
+          {value} / {limit}
+        </S.MeterCount>
+      </S.MeterLabel>
+      <S.MeterTrack aria-hidden="true">
+        <S.MeterFill $ratio={value / limit} $over={over} />
+      </S.MeterTrack>
+    </S.Meter>
+  )
+}
+
 export function SeoAdminPage() {
   const { items, status, refresh, mutate } = useCollection(seoService)
   const [editing, setEditing] = useState<Editing>(null)
+  const [selectedId, setSelectedId] = useState<string | null>(null)
+  const active = items.find((page) => page.id === selectedId) ?? items[0]
 
   return (
     <AdminPage navId="seo">
-      <U.Notice>
-        <Info size={16} strokeWidth={2} aria-hidden="true" />
-        <span>
-          Canonical URLs default to {site.siteUrl} plus the page path
-          {site.siteUrlPending ? ' (domain to be confirmed in Settings)' : ''}.
-          Set one below only to override.
-        </span>
-      </U.Notice>
-
       {status === 'loading' && <LoadingState label="Loading SEO settings…" />}
       {status === 'error' && <ErrorState onRetry={refresh} />}
       {status === 'ready' && items.length === 0 && (
         <EmptyState icon={Search} title="No pages." text="Public pages appear here once they exist in the data layer." />
       )}
-      {status === 'ready' && items.length > 0 && (
-        <U.TableWrap>
-          <U.Table>
-            <thead>
-              <tr>
-                <th scope="col">Page</th>
-                <th scope="col">SEO title</th>
-                <th scope="col">Description</th>
-                <th scope="col">Indexing</th>
-                <th scope="col">
-                  <span>Actions</span>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {items.map((page) => (
-                <tr key={page.id}>
-                  <td>
-                    <U.CellStrong>
-                      <strong>{page.path === '*' ? 'Not found (404)' : page.path}</strong>
-                      <span>{page.id}</span>
-                    </U.CellStrong>
-                  </td>
-                  <td data-label="Title">{page.title}</td>
-                  <td data-label="Description">
-                    <U.Muted>{page.description}</U.Muted>
-                  </td>
-                  <td data-label="Indexing">
-                    <U.Badge $tone={page.noindex ? 'neutral' : 'success'}>
-                      {page.noindex ? 'noindex' : 'Indexed'}
-                    </U.Badge>
-                  </td>
-                  <td>
-                    <U.RowActions>
-                      <EditDeleteButtons
-                        label={`SEO for ${page.path}`}
-                        onEdit={(event) => setEditing({ record: page, trigger: event.currentTarget })}
-                      />
-                    </U.RowActions>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </U.Table>
-        </U.TableWrap>
-      )}
+      {status === 'ready' && active && (
+        <>
+          <S.Layout>
+            <S.IndexColumn>
+              <S.IndexHeader>
+                <S.IndexTitle>Pages</S.IndexTitle>
+              </S.IndexHeader>
+              <S.PageIndex aria-label="Public pages">
+                {items.map((page) => (
+                  <S.PageButton
+                    key={page.id}
+                    type="button"
+                    $active={page.id === active.id}
+                    aria-current={page.id === active.id ? 'page' : undefined}
+                    onClick={() => setSelectedId(page.id)}
+                  >
+                    <Globe size={16} strokeWidth={2} aria-hidden="true" />
+                    {pageTitle(page.id)}
+                  </S.PageButton>
+                ))}
+              </S.PageIndex>
+            </S.IndexColumn>
 
-      <U.Panel aria-labelledby="seo-structured-data">
-        <U.PanelHeader>
-          <U.PanelTitle id="seo-structured-data">
-            <Braces size={16} strokeWidth={2} aria-hidden="true" /> Structured data
-          </U.PanelTitle>
-          <U.Badge $tone="info">Homepage</U.Badge>
-        </U.PanelHeader>
-        <U.PanelText>
-          Organization data added to the homepage for search engines. It is
-          generated from Site details and the published services, and includes
-          the site URL and email only once they are confirmed.
-        </U.PanelText>
-        <U.Code>{JSON.stringify(organizationJsonLd(), null, 2)}</U.Code>
-      </U.Panel>
+            <S.Detail>
+              <S.DetailHeader>
+                <S.DetailIdentity>
+                  <S.PageHeading>{active.title}</S.PageHeading>
+                  <U.Badge $tone={active.noindex ? 'neutral' : 'success'}>
+                    {active.noindex ? 'Noindex' : 'Indexable'}
+                  </U.Badge>
+                </S.DetailIdentity>
+                <U.PrimaryAction
+                  type="button"
+                  onClick={(event) =>
+                    setEditing({ record: active, trigger: event.currentTarget })
+                  }
+                >
+                  <Pencil size={16} strokeWidth={2} aria-hidden="true" />
+                  Edit page SEO
+                </U.PrimaryAction>
+              </S.DetailHeader>
+
+              <U.Panel aria-labelledby="seo-preview-heading">
+                <U.PanelHeader>
+                  <U.PanelTitle as="h3" id="seo-preview-heading">
+                    Search appearance
+                  </U.PanelTitle>
+                </U.PanelHeader>
+                <S.Preview>
+                  <S.PreviewUrl>
+                    {active.noindex ? 'Not indexed' : previewUrl(active.path)}
+                  </S.PreviewUrl>
+                  <S.PreviewTitle>{active.title}</S.PreviewTitle>
+                  <S.PreviewDescription>{active.description}</S.PreviewDescription>
+                </S.Preview>
+                <S.Meters>
+                  <Meter label="Title" value={active.title.length} limit={TITLE_LIMIT} />
+                  <Meter
+                    label="Description"
+                    value={active.description.length}
+                    limit={DESCRIPTION_LIMIT}
+                  />
+                </S.Meters>
+                <U.Caption>
+                  {active.noindex
+                    ? 'This page is hidden from search engines, so this preview will not appear in results.'
+                    : 'Search engines may rewrite titles and descriptions.'}
+                </U.Caption>
+              </U.Panel>
+
+              <U.Panel aria-labelledby="seo-canonical-heading">
+                <U.PanelHeader>
+                  <U.PanelTitle as="h3" id="seo-canonical-heading">
+                    Canonical URL
+                  </U.PanelTitle>
+                </U.PanelHeader>
+                <S.MetaList>
+                  <MetaRow
+                    label={
+                      active.path === '*'
+                        ? 'Status'
+                        : active.canonical
+                          ? 'Custom canonical'
+                          : 'Default canonical'
+                    }
+                    value={
+                      active.path === '*'
+                        ? 'Not used'
+                        : active.canonical || autoCanonical(active.path)
+                    }
+                    mono={active.path !== '*'}
+                  />
+                </S.MetaList>
+                <U.Caption>
+                  {active.path === '*'
+                    ? 'The 404 page is hidden from search engines, so no canonical URL is used.'
+                    : active.canonical
+                      ? 'This overrides the URL derived from the site address and page path.'
+                      : site.siteUrlPending
+                        ? 'Derived from the site address plus the page path. The site address is still pending confirmation in Settings.'
+                        : 'Derived from the site address plus the page path.'}
+                </U.Caption>
+              </U.Panel>
+
+              <U.Panel aria-labelledby="seo-social-heading">
+                <U.PanelHeader>
+                  <U.PanelTitle as="h3" id="seo-social-heading">
+                    Social sharing
+                  </U.PanelTitle>
+                </U.PanelHeader>
+                <S.MetaList>
+                  <MetaRow
+                    label="Open Graph title"
+                    value={active.ogTitle ?? active.title}
+                    hint={active.ogTitle ? 'Custom title' : 'Using the SEO title'}
+                  />
+                  <MetaRow
+                    label="Open Graph description"
+                    value={active.ogDescription ?? active.description}
+                    hint={
+                      active.ogDescription
+                        ? 'Custom description'
+                        : 'Using the meta description'
+                    }
+                  />
+                  <MetaRow
+                    label="Open Graph image"
+                    value={active.ogImage ?? 'No image set'}
+                    hint={
+                      active.ogImage
+                        ? '1200 × 630 recommended.'
+                        : 'Add a 1200 × 630 image URL when one is available.'
+                    }
+                    mono={!!active.ogImage}
+                  />
+                </S.MetaList>
+              </U.Panel>
+            </S.Detail>
+          </S.Layout>
+        </>
+      )}
 
       {editing && (
         <FormDialog
@@ -154,16 +296,18 @@ export function SeoAdminPage() {
                     defaultValue={r.description}
                     error={errors.description}
                   />
-                  <TextField
-                    idPrefix="seo"
-                    name="canonical"
-                    label="Canonical URL"
-                    type="url"
-                    optional
-                    hint={`Default: ${autoCanonical(r.path)}`}
-                    defaultValue={r.canonical}
-                    error={errors.canonical}
-                  />
+                  {r.path !== '*' && (
+                    <TextField
+                      idPrefix="seo"
+                      name="canonical"
+                      label="Canonical URL"
+                      type="url"
+                      optional
+                      hint={`Default: ${autoCanonical(r.path)}`}
+                      defaultValue={r.canonical}
+                      error={errors.canonical}
+                    />
+                  )}
                   <F.Switch>
                     <input type="checkbox" name="noindex" defaultChecked={!!r.noindex} />
                     Hide from search engines (noindex)
@@ -188,7 +332,11 @@ export function SeoAdminPage() {
                     label="Open Graph image URL"
                     type="url"
                     optional
-                    hint="1200 × 630 px recommended. None is set yet."
+                    hint={
+                      r.ogImage
+                        ? '1200 × 630 px recommended.'
+                        : '1200 × 630 px recommended. None is set yet.'
+                    }
                     defaultValue={r.ogImage}
                     error={errors.ogImage}
                   />

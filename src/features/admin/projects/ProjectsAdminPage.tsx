@@ -4,6 +4,7 @@ import type { ProjectRecord, ProjectShot, ProjectType } from '@/data'
 import { projectsService, saveOrder } from '@/services'
 import { AdminPage } from '../components/AdminPage'
 import { ConfirmDialog } from '../components/ConfirmDialog'
+import { Dropdown } from '../components/Dropdown'
 import { FormDialog } from '../components/FormDialog'
 import type { FieldErrors } from '../components/FormDialog'
 import { EditDeleteButtons, IconSelect, OrderButtons } from '../components/RecordControls'
@@ -23,6 +24,11 @@ const projectTypeLabels: Record<ProjectType, string> = {
   'client-project': 'Client project',
   'concept-demo': 'Concept demo',
 }
+
+const projectTypeOptions = [
+  { value: 'client-project', label: 'Client project (shown with permission)' },
+  { value: 'concept-demo', label: 'Concept demo (labeled as concept work)' },
+]
 
 /** "url | alt text" per line. */
 const parseShots = (value: string): ProjectShot[] =>
@@ -262,10 +268,12 @@ function ProjectFields({ record, errors, categories }: ProjectFieldsProps) {
           />
           <F.Field>
             <F.Label htmlFor="project-type">Type</F.Label>
-            <F.Select id="project-type" name="type" defaultValue={record?.type ?? 'client-project'}>
-              <option value="client-project">Client project (shown with permission)</option>
-              <option value="concept-demo">Concept demo (labeled as concept work)</option>
-            </F.Select>
+            <Dropdown
+              id="project-type"
+              name="type"
+              defaultValue={record?.type ?? 'client-project'}
+              options={projectTypeOptions}
+            />
           </F.Field>
           <F.Field>
             <TextField

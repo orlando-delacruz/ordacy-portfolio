@@ -1,19 +1,120 @@
-import { Layers } from 'lucide-react'
-import { useState } from 'react'
+import { ArrowDown, ArrowUp, Ellipsis, Layers, Pencil } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 import type { ServiceRecord } from '@/data'
 import { saveOrder, servicesService } from '@/services'
 import { AdminPage } from '../components/AdminPage'
 import { FormDialog } from '../components/FormDialog'
 import type { FieldErrors } from '../components/FormDialog'
-import { DataIcon, EditDeleteButtons, IconSelect, OrderButtons } from '../components/RecordControls'
+import { DataIcon, IconSelect } from '../components/RecordControls'
 import { EmptyState, ErrorState, LoadingState } from '../components/States'
 import * as F from '../components/styles/form.styled'
 import * as U from '../components/styles/admin-ui.styled'
 import { TextField } from '../components/TextField'
 import { byOrder, lines, move, text } from '../format'
 import { useCollection } from '../hooks/useCollection'
+import * as S from './styles/services.styled'
 
 type Editing = { record: ServiceRecord; trigger: HTMLButtonElement } | null
+
+type RowMenuProps = {
+  label: string
+  canUp: boolean
+  canDown: boolean
+  onEdit: (trigger: HTMLButtonElement) => void
+  onUp: () => void
+  onDown: () => void
+}
+
+/** The row's single action button; the popup carries edit and ordering. */
+function RowMenu({ label, canUp, canDown, onEdit, onUp, onDown }: RowMenuProps) {
+  const [position, setPosition] = useState<{ top: number; left: number } | null>(
+    null,
+  )
+  const open = position !== null
+  const rootRef = useRef<HTMLSpanElement>(null)
+  const buttonRef = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (!open) return
+    const close = () => setPosition(null)
+    const onPointer = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) close()
+    }
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        close()
+        buttonRef.current?.focus()
+      }
+    }
+    document.addEventListener('pointerdown', onPointer)
+    document.addEventListener('keydown', onKey)
+    window.addEventListener('resize', close)
+    return () => {
+      document.removeEventListener('pointerdown', onPointer)
+      document.removeEventListener('keydown', onKey)
+      window.removeEventListener('resize', close)
+    }
+  }, [open])
+
+  const toggle = () => {
+    if (open) {
+      setPosition(null)
+      return
+    }
+    const rect = buttonRef.current?.getBoundingClientRect()
+    if (!rect) return
+    // Right-align under the trigger, flipping above near the viewport bottom.
+    const MENU_WIDTH = 176
+    const MENU_HEIGHT = 128
+    const top =
+      rect.bottom + 4 + MENU_HEIGHT > window.innerHeight
+        ? rect.top - MENU_HEIGHT - 4
+        : rect.bottom + 4
+    setPosition({ top, left: Math.max(8, rect.right - MENU_WIDTH) })
+  }
+
+  const run = (action: () => void) => () => {
+    setPosition(null)
+    action()
+  }
+
+  return (
+    <S.RowMenu ref={rootRef}>
+      <U.IconButton
+        ref={buttonRef}
+        type="button"
+        aria-label={`More actions for ${label}`}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        onClick={toggle}
+      >
+        <Ellipsis size={16} strokeWidth={2} aria-hidden="true" />
+      </U.IconButton>
+      {open && (
+        <S.MenuList $top={position.top} $left={position.left}>
+          <S.MenuItem
+            type="button"
+            onClick={() => {
+              setPosition(null)
+              if (buttonRef.current) onEdit(buttonRef.current)
+            }}
+          >
+            <Pencil size={16} strokeWidth={2} aria-hidden="true" />
+            Edit service
+          </S.MenuItem>
+          <S.MenuItem type="button" disabled={!canUp} onClick={run(onUp)}>
+            <ArrowUp size={16} strokeWidth={2} aria-hidden="true" />
+            Move up
+          </S.MenuItem>
+          <S.MenuItem type="button" disabled={!canDown} onClick={run(onDown)}>
+            <ArrowDown size={16} strokeWidth={2} aria-hidden="true" />
+            Move down
+          </S.MenuItem>
+        </S.MenuList>
+      )}
+    </S.RowMenu>
+  )
+}
 
 const validate = (data: FormData): FieldErrors => {
   const errors: FieldErrors = {}
@@ -54,20 +155,32 @@ export function ServicesAdminPage() {
         <U.RecordList>
           {services.map((service, index) => {
             return (
-              <U.RecordItem key={service.id} $hidden={!service.isPublished}>
+              <S.Row
+                key={service.id}
+                $hidden={!service.isPublished}
+                onClick={(event) => {
+                  // Focus returns to the row menu after the dialog closes.
+                  const trigger =
+                    event.currentTarget.querySelector<HTMLButtonElement>(
+                      'button[aria-haspopup="menu"]',
+                    )
+                  if (trigger) {
+                    setEditing({ record: service, trigger })
+                  }
+                }}
+              >
                 <U.RecordIcon aria-hidden="true">
                   <DataIcon name={service.icon} />
                 </U.RecordIcon>
                 <U.RecordBody>
                   <h3>{service.title}</h3>
-                  <p>{service.description}</p>
                   {!service.isPublished && (
                     <U.Badges>
                       <U.Badge $tone="neutral">Hidden</U.Badge>
                     </U.Badges>
                   )}
                 </U.RecordBody>
-                <U.RowActions>
+                <S.Actions onClick={(event) => event.stopPropagation()}>
                   <F.Switch>
                     <input
                       type="checkbox"
@@ -77,20 +190,18 @@ export function ServicesAdminPage() {
                     />
                     <span aria-hidden="true">Visible</span>
                   </F.Switch>
-                  <OrderButtons
+                  <RowMenu
                     label={service.title}
-                    index={index}
-                    count={services.length}
-                    onMove={(delta) => reorder(index, delta)}
-                  />
-                  <EditDeleteButtons
-                    label={service.title}
-                    onEdit={(event) =>
-                      setEditing({ record: service, trigger: event.currentTarget })
+                    canUp={index > 0}
+                    canDown={index < services.length - 1}
+                    onEdit={(trigger) =>
+                      setEditing({ record: service, trigger })
                     }
+                    onUp={() => reorder(index, -1)}
+                    onDown={() => reorder(index, 1)}
                   />
-                </U.RowActions>
-              </U.RecordItem>
+                </S.Actions>
+              </S.Row>
             )
           })}
         </U.RecordList>

@@ -3,6 +3,8 @@ import {
   LogOut,
   Menu,
   Moon,
+  PanelLeftClose,
+  PanelLeftOpen,
   Settings,
   Sun,
   UserRound,
@@ -15,15 +17,23 @@ import { navItemForPath } from '../navigation'
 import * as S from './styles/admin-layout.styled'
 
 type AdminTopBarProps = {
+  collapsed: boolean
+  onToggleSidebar: () => void
   onOpenMenu: (button: HTMLButtonElement) => void
 }
 
-export function AdminTopBar({ onOpenMenu }: AdminTopBarProps) {
+export function AdminTopBar({
+  collapsed,
+  onToggleSidebar,
+  onOpenMenu,
+}: AdminTopBarProps) {
   const { theme, toggleTheme } = useAppTheme()
   const { pathname } = useLocation()
   const current = navItemForPath(pathname)
   const ThemeIcon = theme === 'dark' ? Sun : Moon
   const themeLabel = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+  const SidebarIcon = collapsed ? PanelLeftOpen : PanelLeftClose
+  const sidebarLabel = collapsed ? 'Expand sidebar' : 'Collapse sidebar'
 
   return (
     <S.TopBar>
@@ -35,6 +45,19 @@ export function AdminTopBar({ onOpenMenu }: AdminTopBarProps) {
         onClick={(event) => onOpenMenu(event.currentTarget)}
       >
         <Menu size={20} strokeWidth={2} aria-hidden="true" />
+      </S.TopIconButton>
+
+      {/* Same collapse control and labels as the public shell. */}
+      <S.TopIconButton
+        type="button"
+        $desktopOnly
+        aria-label={sidebarLabel}
+        aria-expanded={!collapsed}
+        aria-controls="admin-desktop-navigation"
+        title={sidebarLabel}
+        onClick={onToggleSidebar}
+      >
+        <SidebarIcon size={20} strokeWidth={2} aria-hidden="true" />
       </S.TopIconButton>
 
       <S.Breadcrumb aria-label="Breadcrumb">
@@ -52,6 +75,7 @@ export function AdminTopBar({ onOpenMenu }: AdminTopBarProps) {
       <S.TopActions>
         <S.TopIconButton
           type="button"
+          $round
           aria-label={themeLabel}
           title={themeLabel}
           onClick={toggleTheme}
@@ -153,3 +177,4 @@ function ProfileMenu() {
     </S.Profile>
   )
 }
+

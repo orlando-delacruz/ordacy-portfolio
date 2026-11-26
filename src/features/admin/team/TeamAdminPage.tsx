@@ -1,5 +1,5 @@
-import { Plus, Users } from 'lucide-react'
-import { useState } from 'react'
+import { Ellipsis, Pencil, Plus, Trash2, Users } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 import type {
   TeamCertificationRecord,
   TeamEducationRecord,
@@ -13,13 +13,14 @@ import { AdminPage } from '../components/AdminPage'
 import { ConfirmDialog } from '../components/ConfirmDialog'
 import { FormDialog } from '../components/FormDialog'
 import type { FieldErrors } from '../components/FormDialog'
-import { EditDeleteButtons, OrderButtons } from '../components/RecordControls'
+import { OrderButtons } from '../components/RecordControls'
 import { EmptyState, ErrorState, LoadingState } from '../components/States'
 import * as F from '../components/styles/form.styled'
 import * as U from '../components/styles/admin-ui.styled'
 import { TextField } from '../components/TextField'
 import { byOrder, formatDate, isHttpUrl, lines, move, nextOrder, slugify, text } from '../format'
 import { useCollection } from '../hooks/useCollection'
+import * as S from './styles/team.styled'
 
 type Dialog =
   | { kind: 'edit'; record: TeamMemberRecord | null; trigger: HTMLButtonElement }
@@ -230,11 +231,6 @@ export function TeamAdminPage() {
         </U.PrimaryAction>
       }
     >
-      <U.Caption>
-        Circles on the homepage and profile pages link to each member below.
-        Empty resume sections stay hidden on the public site.
-      </U.Caption>
-
       {status === 'loading' && <LoadingState label="Loading team…" />}
       {status === 'error' && <ErrorState onRetry={refresh} />}
       {status === 'ready' && members.length === 0 && (
@@ -246,7 +242,7 @@ export function TeamAdminPage() {
       )}
       {status === 'ready' && members.length > 0 && (
         <U.TableWrap>
-          <U.Table>
+          <S.Table>
             <thead>
               <tr>
                 <th scope="col">Member</th>
@@ -260,38 +256,56 @@ export function TeamAdminPage() {
             </thead>
             <tbody>
               {members.map((member, index) => (
-                <tr key={member.id}>
+                <S.Row
+                  key={member.id}
+                  onClick={(event) => {
+                    // Focus returns to the row menu after the dialog closes.
+                    const trigger =
+                      event.currentTarget.querySelector<HTMLButtonElement>(
+                        'button[aria-haspopup="menu"]',
+                      )
+                    if (trigger) {
+                      setDialog({ kind: 'edit', record: member, trigger })
+                    }
+                  }}
+                >
                   <td>
                     <U.CellStrong>
                       <strong>{member.name}</strong>
-                      <span>/team/{member.slug}</span>
                     </U.CellStrong>
                   </td>
                   <td data-label="Role">{member.role}</td>
-                  <td data-label="Published">
-                    <F.Switch>
-                      <input
-                        type="checkbox"
-                        checked={member.isPublished}
-                        aria-label={`Publish ${member.name}`}
-                        onChange={() =>
-                          mutate(
-                            () =>
-                              teamService.update(member.id, {
-                                isPublished: !member.isPublished,
-                                updatedAt: new Date().toISOString(),
-                              }),
-                            member.isPublished ? `${member.name} unpublished.` : `${member.name} published.`,
-                          )
-                        }
-                      />
-                      <span aria-hidden="true">
-                        {member.isPublished ? 'Live' : 'Draft'}
-                      </span>
-                    </F.Switch>
+                  <td
+                    data-label="Published"
+                    onClick={(event) => event.stopPropagation()}
+                  >
+                    <S.Toggle>
+                      <F.Switch>
+                        <input
+                          type="checkbox"
+                          checked={member.isPublished}
+                          aria-label={`Publish ${member.name}`}
+                          onChange={() =>
+                            mutate(
+                              () =>
+                                teamService.update(member.id, {
+                                  isPublished: !member.isPublished,
+                                  updatedAt: new Date().toISOString(),
+                                }),
+                              member.isPublished
+                                ? `${member.name} unpublished.`
+                                : `${member.name} published.`,
+                            )
+                          }
+                        />
+                        <span aria-hidden="true">
+                          {member.isPublished ? 'Live' : 'Draft'}
+                        </span>
+                      </F.Switch>
+                    </S.Toggle>
                   </td>
                   <td data-label="Updated">{formatDate(member.updatedAt)}</td>
-                  <td>
+                  <td onClick={(event) => event.stopPropagation()}>
                     <U.RowActions>
                       <OrderButtons
                         label={member.name}
@@ -304,17 +318,21 @@ export function TeamAdminPage() {
                           )
                         }
                       />
-                      <EditDeleteButtons
-                        label={member.name}
-                        onEdit={(event) => setDialog({ kind: 'edit', record: member, trigger: event.currentTarget })}
-                        onDelete={(event) => setDialog({ kind: 'delete', record: member, trigger: event.currentTarget })}
+                      <RowMenu
+                        name={member.name}
+                        onEdit={(trigger) =>
+                          setDialog({ kind: 'edit', record: member, trigger })
+                        }
+                        onDelete={(trigger) =>
+                          setDialog({ kind: 'delete', record: member, trigger })
+                        }
                       />
                     </U.RowActions>
                   </td>
-                </tr>
+                </S.Row>
               ))}
             </tbody>
-          </U.Table>
+          </S.Table>
         </U.TableWrap>
       )}
 
@@ -350,6 +368,101 @@ export function TeamAdminPage() {
         />
       )}
     </AdminPage>
+  )
+}
+
+type RowMenuProps = {
+  name: string
+  onEdit: (trigger: HTMLButtonElement) => void
+  onDelete: (trigger: HTMLButtonElement) => void
+}
+
+/** The row's overflow actions; the trigger stays the focus target. */
+function RowMenu({ name, onEdit, onDelete }: RowMenuProps) {
+  const [position, setPosition] = useState<{ top: number; left: number } | null>(
+    null,
+  )
+  const open = position !== null
+  const rootRef = useRef<HTMLSpanElement>(null)
+  const buttonRef = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (!open) return
+    const close = () => setPosition(null)
+    const onPointer = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) close()
+    }
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        close()
+        buttonRef.current?.focus()
+      }
+    }
+    document.addEventListener('pointerdown', onPointer)
+    document.addEventListener('keydown', onKey)
+    window.addEventListener('resize', close)
+    return () => {
+      document.removeEventListener('pointerdown', onPointer)
+      document.removeEventListener('keydown', onKey)
+      window.removeEventListener('resize', close)
+    }
+  }, [open])
+
+  const toggle = () => {
+    if (open) {
+      setPosition(null)
+      return
+    }
+    const rect = buttonRef.current?.getBoundingClientRect()
+    if (!rect) return
+    // Right-align under the trigger, flipping above near the viewport bottom.
+    const MENU_WIDTH = 176
+    const MENU_HEIGHT = 96
+    const top =
+      rect.bottom + 4 + MENU_HEIGHT > window.innerHeight
+        ? rect.top - MENU_HEIGHT - 4
+        : rect.bottom + 4
+    setPosition({ top, left: Math.max(8, rect.right - MENU_WIDTH) })
+  }
+
+  return (
+    <S.RowMenu ref={rootRef}>
+      <U.IconButton
+        ref={buttonRef}
+        type="button"
+        aria-label={`More actions for ${name}`}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        onClick={toggle}
+      >
+        <Ellipsis size={16} strokeWidth={2} aria-hidden="true" />
+      </U.IconButton>
+      {open && (
+        <S.MenuList $top={position.top} $left={position.left}>
+          <S.MenuItem
+            type="button"
+            onClick={() => {
+              setPosition(null)
+              if (buttonRef.current) onEdit(buttonRef.current)
+            }}
+          >
+            <Pencil size={16} strokeWidth={2} aria-hidden="true" />
+            Edit member
+          </S.MenuItem>
+          <S.MenuItem
+            type="button"
+            $danger
+            onClick={() => {
+              setPosition(null)
+              if (buttonRef.current) onDelete(buttonRef.current)
+            }}
+          >
+            <Trash2 size={16} strokeWidth={2} aria-hidden="true" />
+            Delete member
+          </S.MenuItem>
+        </S.MenuList>
+      )}
+    </S.RowMenu>
   )
 }
 
@@ -549,3 +662,4 @@ function MemberFields({ record, errors }: MemberFieldsProps) {
     </>
   )
 }
+

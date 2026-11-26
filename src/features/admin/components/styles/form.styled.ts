@@ -86,11 +86,6 @@ export const Input = styled.input<{ $invalid?: boolean }>`
   ${control}
 `
 
-export const Select = styled.select<{ $invalid?: boolean }>`
-  ${control}
-  cursor: pointer;
-`
-
 export const Textarea = styled.textarea<{ $invalid?: boolean }>`
   ${control}
   min-height: 7rem;
@@ -145,7 +140,7 @@ export const Switch = styled.label`
 
     &::after {
       position: absolute;
-      top: 2px;
+      top: 1px;
       left: 2px;
       width: 1.25rem;
       height: 1.25rem;
@@ -161,7 +156,7 @@ export const Switch = styled.label`
 
       &::after {
         background: ${({ theme }) => theme.colors.background.default};
-        transform: translateX(1rem);
+        transform: translateX(0.875rem);
       }
     }
 

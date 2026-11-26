@@ -2,15 +2,28 @@ import { Link, NavLink as RouterNavLink } from 'react-router-dom'
 import styled, { css, keyframes } from 'styled-components'
 
 const SIDEBAR_WIDTH = '16rem'
+const SIDEBAR_COLLAPSED_WIDTH = '5rem'
 
-export const Shell = styled.div`
+const sessionSpin = keyframes`
+  from {
+    transform: rotate(-90deg);
+  }
+  to {
+    transform: rotate(270deg);
+  }
+`
+
+export const Shell = styled.div<{ $collapsed?: boolean }>`
   min-height: 100vh;
   min-height: 100dvh;
   background: ${({ theme }) => theme.colors.background.default};
 
   @media (min-width: ${({ theme }) => theme.breakpoints.lg}) {
     display: grid;
-    grid-template-columns: ${SIDEBAR_WIDTH} minmax(0, 1fr);
+    grid-template-columns:
+      ${({ $collapsed }) => ($collapsed ? SIDEBAR_COLLAPSED_WIDTH : SIDEBAR_WIDTH)}
+      minmax(0, 1fr);
+    transition: grid-template-columns ${({ theme }) => theme.transitions.slow};
   }
 `
 
@@ -33,6 +46,85 @@ export const SkipLink = styled.a`
   }
 `
 
+/* ---------- Session check ---------- */
+
+// The checking state renders before the shell, so it gets its own screen.
+export const SessionScreen = styled.main`
+  display: grid;
+  place-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: ${({ theme }) => theme.spacing.xl};
+  background: ${({ theme }) => theme.colors.background.default};
+`
+
+export const SessionGate = styled.div`
+  display: grid;
+  justify-items: center;
+  gap: ${({ theme }) => theme.spacing.xs};
+  text-align: center;
+`
+
+export const SessionRing = styled.span`
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin-bottom: ${({ theme }) => theme.spacing.sm};
+
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: ${sessionSpin} 1.4s linear infinite;
+    }
+  }
+
+  .track {
+    fill: none;
+    stroke: ${({ theme }) => theme.colors.border.default};
+    stroke-width: 2;
+  }
+
+  .arc {
+    fill: none;
+    stroke: ${({ theme }) => theme.colors.text.accent};
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 48 160;
+  }
+`
+
+export const SessionMark = styled.span`
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+
+  img {
+    width: 100%;
+    height: 100%;
+  }
+`
+
+export const SessionLabel = styled.p`
+  margin: 0;
+  color: ${({ theme }) => theme.colors.text.primary};
+  font-size: ${({ theme }) => theme.typography.fontSizes.md};
+  font-weight: ${({ theme }) => theme.typography.fontWeights.semibold};
+`
+
+export const SessionHint = styled.p`
+  margin: 0;
+  color: ${({ theme }) => theme.colors.text.secondary};
+  font-size: ${({ theme }) => theme.typography.fontSizes.sm};
+`
+
 /* ---------- Sidebar ---------- */
 
 export const Sidebar = styled.aside`
@@ -53,9 +145,11 @@ export const Sidebar = styled.aside`
   }
 `
 
-export const Brand = styled(Link)`
+export const Brand = styled(Link)<{ $collapsed?: boolean }>`
   display: flex;
   align-items: center;
+  justify-content: ${({ $collapsed }) =>
+    $collapsed ? 'center' : 'flex-start'};
   gap: ${({ theme }) => theme.spacing.sm};
   padding-inline: ${({ theme }) => theme.spacing.sm};
   color: inherit;
@@ -93,7 +187,7 @@ export const NavGroup = styled.div`
   gap: ${({ theme }) => theme.spacing.xs};
 `
 
-export const NavGroupLabel = styled.h2`
+export const NavGroupLabel = styled.h2<{ $collapsed?: boolean }>`
   margin: 0;
   padding-inline: ${({ theme }) => theme.spacing.sm};
   color: ${({ theme }) => theme.colors.text.secondary};
@@ -101,6 +195,20 @@ export const NavGroupLabel = styled.h2`
   font-weight: ${({ theme }) => theme.typography.fontWeights.bold};
   letter-spacing: 0.08em;
   text-transform: uppercase;
+
+  /* Collapsed: keep the label for screen readers, not for the icon rail. */
+  ${({ $collapsed }) =>
+    $collapsed &&
+    css`
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      clip-path: inset(50%);
+    `}
 `
 
 export const NavList = styled.ul`
@@ -111,9 +219,11 @@ export const NavList = styled.ul`
   list-style: none;
 `
 
-export const NavLink = styled(RouterNavLink)`
+export const NavLink = styled(RouterNavLink)<{ $collapsed?: boolean }>`
   display: flex;
   align-items: center;
+  justify-content: ${({ $collapsed }) =>
+    $collapsed ? 'center' : 'flex-start'};
   gap: ${({ theme }) => theme.spacing.sm};
   min-height: 2.5rem;
   padding: ${({ theme }) => theme.spacing.xs} ${({ theme }) => theme.spacing.sm};
@@ -142,6 +252,10 @@ export const NavLink = styled(RouterNavLink)`
     outline: 2px solid ${({ theme }) => theme.colors.border.focus};
     outline-offset: 2px;
   }
+`
+
+export const NavLabel = styled.span<{ $collapsed?: boolean }>`
+  display: ${({ $collapsed }) => ($collapsed ? 'none' : 'inline')};
 `
 
 /* ---------- Content ---------- */
@@ -226,7 +340,11 @@ export const TopActions = styled.div`
   gap: ${({ theme }) => theme.spacing.sm};
 `
 
-export const TopIconButton = styled.button<{ $mobileOnly?: boolean }>`
+export const TopIconButton = styled.button<{
+  $mobileOnly?: boolean
+  $desktopOnly?: boolean
+  $round?: boolean
+}>`
   display: inline-grid;
   flex: none;
   place-items: center;
@@ -255,6 +373,22 @@ export const TopIconButton = styled.button<{ $mobileOnly?: boolean }>`
       @media (min-width: ${({ theme }) => theme.breakpoints.lg}) {
         display: none;
       }
+    `}
+
+  ${({ $desktopOnly }) =>
+    $desktopOnly &&
+    css`
+      display: none;
+
+      @media (min-width: ${({ theme }) => theme.breakpoints.lg}) {
+        display: inline-grid;
+      }
+    `}
+
+  ${({ $round }) =>
+    $round &&
+    css`
+      border-radius: ${({ theme }) => theme.radii.round};
     `}
 `
 

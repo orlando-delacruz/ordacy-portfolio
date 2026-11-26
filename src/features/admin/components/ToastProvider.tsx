@@ -1,55 +1,33 @@
-import { CircleAlert, CircleCheck, X } from 'lucide-react'
-import { useCallback, useMemo, useRef, useState } from 'react'
+import { useCallback, useMemo } from 'react'
 import type { ReactNode } from 'react'
+import Swal from 'sweetalert2'
+import { useAppTheme } from '@/app/theme-context'
+import { swalTheme } from './swal'
 import { ToastContext } from './toast-context'
 import type { ToastTone } from './toast-context'
-import * as S from './styles/toast.styled'
 
-type Toast = { id: number; message: string; tone: ToastTone }
-
-/** Success and error feedback for admin actions, announced politely. */
+/** Success and error feedback for admin actions, as SweetAlert2 toasts. */
 export function ToastProvider({ children }: { children: ReactNode }) {
-  const [toasts, setToasts] = useState<Toast[]>([])
-  const nextId = useRef(0)
-
-  const dismiss = useCallback((id: number) => {
-    setToasts((current) => current.filter((toast) => toast.id !== id))
-  }, [])
+  const { theme } = useAppTheme()
 
   const show = useCallback(
     (message: string, tone: ToastTone = 'success') => {
-      const id = nextId.current++
-      setToasts((current) => [...current.slice(-2), { id, message, tone }])
-      // Errors linger; success confirmations clear quickly.
-      window.setTimeout(() => dismiss(id), tone === 'error' ? 6000 : 3000)
+      void Swal.fire({
+        ...swalTheme(theme),
+        toast: true,
+        position: 'bottom-end',
+        icon: tone === 'success' ? 'success' : 'error',
+        titleText: message,
+        showConfirmButton: false,
+        // Errors linger; success confirmations clear quickly.
+        timer: tone === 'error' ? 6000 : 3000,
+        timerProgressBar: true,
+      })
     },
-    [dismiss],
+    [theme],
   )
 
   const api = useMemo(() => ({ show }), [show])
 
-  return (
-    <ToastContext.Provider value={api}>
-      {children}
-      <S.Region role="status" aria-live="polite">
-        {toasts.map((toast) => (
-          <S.Toast key={toast.id} $tone={toast.tone}>
-            {toast.tone === 'success' ? (
-              <CircleCheck size={18} strokeWidth={2} aria-hidden="true" />
-            ) : (
-              <CircleAlert size={18} strokeWidth={2} aria-hidden="true" />
-            )}
-            <span>{toast.message}</span>
-            <S.Dismiss
-              type="button"
-              aria-label="Dismiss message"
-              onClick={() => dismiss(toast.id)}
-            >
-              <X size={16} strokeWidth={2} aria-hidden="true" />
-            </S.Dismiss>
-          </S.Toast>
-        ))}
-      </S.Region>
-    </ToastContext.Provider>
-  )
+  return <ToastContext.Provider value={api}>{children}</ToastContext.Provider>
 }

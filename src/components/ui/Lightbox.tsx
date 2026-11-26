@@ -8,7 +8,7 @@ import * as S from './styles/lightbox.styled'
 type LightboxProps = {
   title: string
   onClose: () => void
-  returnFocusTo: HTMLButtonElement | null
+  returnFocusTo: HTMLElement | null
   children: ReactNode
   closeLabel?: string
   /** Image-only view: no card, just the image with a slim bar and caption. */

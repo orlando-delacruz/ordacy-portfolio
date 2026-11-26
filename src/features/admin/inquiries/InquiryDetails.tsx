@@ -2,6 +2,7 @@ import { Mail } from 'lucide-react'
 import { Lightbox } from '@/components/ui/Lightbox'
 import type { InquiryRecord, InquiryStatus } from '@/data'
 import { inquiryStatuses } from '@/services'
+import { Dropdown } from '../components/Dropdown'
 import * as F from '../components/styles/form.styled'
 import * as U from '../components/styles/admin-ui.styled'
 import { formatDate, formatDateTime } from '../format'
@@ -9,7 +10,7 @@ import { inquiryStatusMeta } from './inquiryStatus'
 
 type InquiryDetailsProps = {
   inquiry: InquiryRecord
-  returnFocusTo: HTMLButtonElement | null
+  returnFocusTo: HTMLElement | null
   onClose: () => void
   onStatusChange: (status: InquiryStatus) => void
 }
@@ -77,19 +78,15 @@ export function InquiryDetails({
         <F.Actions>
           <F.Field>
             <F.Label htmlFor="inquiry-detail-status">Status</F.Label>
-            <F.Select
+            <Dropdown
               id="inquiry-detail-status"
               value={inquiry.status}
-              onChange={(event) =>
-                onStatusChange(event.target.value as InquiryStatus)
-              }
-            >
-              {inquiryStatuses.map((value) => (
-                <option key={value} value={value}>
-                  {inquiryStatusMeta[value].label}
-                </option>
-              ))}
-            </F.Select>
+              onChange={(next) => onStatusChange(next as InquiryStatus)}
+              options={inquiryStatuses.map((value) => ({
+                value,
+                label: inquiryStatusMeta[value].label,
+              }))}
+            />
           </F.Field>
           <U.ToolbarSpacer />
           <U.PrimaryAnchor href={`mailto:${inquiry.email}`}>

@@ -1,9 +1,10 @@
-import { MessagesSquare, Plus, ShieldCheck } from 'lucide-react'
+import { MessagesSquare, Plus } from 'lucide-react'
 import { useState } from 'react'
 import type { TestimonialRecord, TestimonialStatus } from '@/data'
 import { createId, saveOrder, testimonialsService } from '@/services'
 import { AdminPage } from '../components/AdminPage'
 import { ConfirmDialog } from '../components/ConfirmDialog'
+import { Dropdown } from '../components/Dropdown'
 import { FormDialog } from '../components/FormDialog'
 import type { FieldErrors } from '../components/FormDialog'
 import { EditDeleteButtons, OrderButtons } from '../components/RecordControls'
@@ -23,6 +24,19 @@ const statusMeta: Record<TestimonialStatus, { label: string; tone: U.Tone }> = {
   pending: { label: 'Pending', tone: 'warning' },
   approved: { label: 'Approved', tone: 'success' },
 }
+
+const ratingOptions = [
+  { value: '', label: 'No rating' },
+  ...[5, 4, 3, 2, 1].map((value) => ({
+    value: String(value),
+    label: `${value} of 5`,
+  })),
+]
+
+const statusOptions = [
+  { value: 'pending', label: 'Pending review' },
+  { value: 'approved', label: 'Approved by the client' },
+]
 
 const initialsOf = (name: string) =>
   name
@@ -45,7 +59,6 @@ export function TestimonialsAdminPage() {
   const { items, status, refresh, mutate } = useCollection(testimonialsService)
   const [dialog, setDialog] = useState<Dialog>(null)
   const testimonials = [...items].sort(byOrder)
-  const published = testimonials.filter((t) => t.status === 'approved' && t.isPublished).length
 
   const save = (record: TestimonialRecord | null, data: FormData) => {
     const name = text(data, 'name')
@@ -88,14 +101,6 @@ export function TestimonialsAdminPage() {
         </U.PrimaryAction>
       }
     >
-      <U.Notice>
-        <ShieldCheck size={16} strokeWidth={2} aria-hidden="true" />
-        <span>
-          Only add real feedback a client has agreed to share. Approved and
-          published testimonials appear on the site ({published} right now).
-        </span>
-      </U.Notice>
-
       {status === 'loading' && <LoadingState label="Loading testimonials…" />}
       {status === 'error' && <ErrorState onRetry={refresh} />}
 
@@ -206,29 +211,21 @@ export function TestimonialsAdminPage() {
                 />
                 <F.Field>
                   <F.Label htmlFor="testimonial-rating">Rating</F.Label>
-                  <F.Select
+                  <Dropdown
                     id="testimonial-rating"
                     name="rating"
                     defaultValue={String(dialog.record?.rating ?? '')}
-                  >
-                    <option value="">No rating</option>
-                    {[5, 4, 3, 2, 1].map((value) => (
-                      <option key={value} value={value}>
-                        {value} of 5
-                      </option>
-                    ))}
-                  </F.Select>
+                    options={ratingOptions}
+                  />
                 </F.Field>
                 <F.Field>
                   <F.Label htmlFor="testimonial-status">Status</F.Label>
-                  <F.Select
+                  <Dropdown
                     id="testimonial-status"
                     name="status"
                     defaultValue={dialog.record?.status ?? 'pending'}
-                  >
-                    <option value="pending">Pending review</option>
-                    <option value="approved">Approved by the client</option>
-                  </F.Select>
+                    options={statusOptions}
+                  />
                 </F.Field>
                 <F.Field data-wide>
                   <F.Switch>
