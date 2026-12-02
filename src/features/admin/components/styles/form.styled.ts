@@ -190,8 +190,6 @@ export const Actions = styled.div`
   border-top: 1px solid ${({ theme }) => theme.colors.border.default};
 `
 
-/* ---------- Feature dialog shell ---------- */
-
 export const Search = styled.div`
   position: relative;
   flex: 1 1 16rem;

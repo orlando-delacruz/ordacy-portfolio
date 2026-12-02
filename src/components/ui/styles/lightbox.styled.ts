@@ -297,8 +297,8 @@ export const FeatureIcon = styled.span`
   display: grid;
   flex: none;
   place-items: center;
-  width: 3.5rem;
-  height: 3.5rem;
+  width: 3rem;
+  height: 3rem;
   border: 1px solid
     color-mix(
       in srgb,

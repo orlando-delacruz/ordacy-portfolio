@@ -297,7 +297,6 @@ export function ServicesAdminPage() {
                     idPrefix="service"
                     name="audience"
                     label="Who it is for"
-                    required
                     defaultValue={editing.record.audience}
                     wide
                   />

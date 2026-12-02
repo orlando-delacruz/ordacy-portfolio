@@ -143,13 +143,13 @@ function validate(data: FormData, others: TeamMemberRecord[]): FieldErrors {
   }
   const avatarDarkSrc = text(data, 'avatarDarkSrc')
   if (avatarDarkSrc && !avatarSrc) {
-    errors.avatarDarkSrc = 'Add the photo URL above before the dark-mode photo.'
+    errors.avatarDarkSrc = 'Upload the main photo before the dark-mode photo.'
   } else if (avatarDarkSrc && !isAssetRef(avatarDarkSrc)) {
     errors.avatarDarkSrc = 'Upload a dark-mode photo, or leave it empty.'
   }
   const resumeUrl = text(data, 'resumeUrl')
   if (resumeUrl && !isAssetRef(resumeUrl)) {
-    errors.resumeUrl = 'Enter a full URL (https://…) or a /path, or leave it empty.'
+    errors.resumeUrl = 'Upload a PDF, or leave it empty.'
   }
   if (parseFacts(text(data, 'facts')).some((fact) => !fact.label || !fact.value)) {
     errors.facts = 'Each line needs "Label | Value".'

@@ -563,8 +563,6 @@ export const StateBox = styled.div`
 
 /* ---------- Dialog body ---------- */
 
-// Lightbox already pads and centers its body; fill its width instead.
-
 export const DialogActions = styled.div`
   display: flex;
   flex-wrap: wrap;

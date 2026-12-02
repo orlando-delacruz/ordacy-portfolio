@@ -95,14 +95,26 @@ const MEDIA_KEY_PATTERN =
 export const isMediaKey = (value) =>
   typeof value === 'string' && MEDIA_KEY_PATTERN.test(value)
 
-/** The object key when the URL points at this app's public media bucket. */
-export function parseMediaUrl(value) {
+/**
+ * The object key when the URL points at this app's public media bucket.
+ * Pass the Supabase URL so a same-shaped URL on another host never counts.
+ */
+export function parseMediaUrl(value, supabaseUrl) {
   if (typeof value !== 'string') return null
   let url
   try {
     url = new URL(value)
   } catch {
     return null
+  }
+  if (supabaseUrl) {
+    let origin
+    try {
+      origin = new URL(supabaseUrl).origin
+    } catch {
+      return null
+    }
+    if (url.origin !== origin) return null
   }
   const prefix = '/storage/v1/object/public/media/'
   if (!url.pathname.startsWith(prefix)) return null
@@ -135,12 +147,12 @@ export function fileUrls(resource, record) {
 }
 
 /** Keys present before a save and gone after it (never external URLs). */
-export function removedMediaKeys(resource, before, after) {
+export function removedMediaKeys(resource, before, after, supabaseUrl) {
   const next = new Set(fileUrls(resource, after))
   const keys = new Set()
   for (const url of fileUrls(resource, before)) {
     if (next.has(url)) continue
-    const key = parseMediaUrl(url)
+    const key = parseMediaUrl(url, supabaseUrl)
     if (key) keys.add(key)
   }
   return [...keys]

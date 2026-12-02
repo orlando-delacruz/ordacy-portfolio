@@ -445,7 +445,6 @@ function PlanFields({ record, errors }: PlanFieldsProps) {
           idPrefix="plan"
           name="fits"
           label="Good fit for"
-          required
           multiline
           hint="One item per line. List only approved inclusions."
           defaultValue={record?.fits.join('\n')}

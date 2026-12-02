@@ -38,8 +38,9 @@ const SAMPLES = {
 }
 
 const uuid = '123e4567-e89b-42d3-a456-426614174000'
+const SUPABASE_URL = 'https://demo.supabase.co'
 const mediaUrl = (folder, ext = 'png') =>
-  `https://demo.supabase.co/storage/v1/object/public/media/${folder}/${uuid}.${ext}`
+  `${SUPABASE_URL}/storage/v1/object/public/media/${folder}/${uuid}.${ext}`
 
 test('the folder allowlist and the media bucket stay fixed', () => {
   assert.deepEqual([...MEDIA_FOLDERS], [
@@ -107,16 +108,25 @@ test('media URLs round-trip and external URLs are not ours', () => {
     const ext = folder === 'resumes' ? 'pdf' : 'png'
     const url = mediaUrl(folder, ext)
     assert.equal(parseMediaUrl(url), `${folder}/${uuid}.${ext}`)
+    assert.equal(parseMediaUrl(url, SUPABASE_URL), `${folder}/${uuid}.${ext}`)
   }
-  assert.equal(parseMediaUrl('https://example.com/a.png'), null)
+  assert.equal(parseMediaUrl('https://example.com/a.png', SUPABASE_URL), null)
   assert.equal(
     parseMediaUrl(
-      `https://demo.supabase.co/storage/v1/object/public/backups/${uuid}.png`,
+      `https://other.supabase.co/storage/v1/object/public/media/gallery/${uuid}.png`,
+      SUPABASE_URL,
     ),
     null,
   )
-  assert.equal(parseMediaUrl('/media/gallery/a.png'), null)
-  assert.equal(parseMediaUrl(''), null)
+  assert.equal(
+    parseMediaUrl(
+      `${SUPABASE_URL}/storage/v1/object/public/backups/${uuid}.png`,
+      SUPABASE_URL,
+    ),
+    null,
+  )
+  assert.equal(parseMediaUrl('/media/gallery/a.png', SUPABASE_URL), null)
+  assert.equal(parseMediaUrl('', SUPABASE_URL), null)
 
   assert.equal(
     publicMediaUrl('https://demo.supabase.co/', `gallery/${uuid}.png`),
@@ -175,12 +185,21 @@ test('cleanup keeps retained and external files, drops replaced media', () => {
       { src: external, alt: 'Now used' },
     ],
   }
-  assert.deepEqual(removedMediaKeys('projects', before, after), [
+  assert.deepEqual(removedMediaKeys('projects', before, after, SUPABASE_URL), [
     `projects/${uuid}.webp`,
   ])
-  assert.deepEqual(removedMediaKeys('projects', before, null), [
+  assert.deepEqual(removedMediaKeys('projects', before, null, SUPABASE_URL), [
     `projects/${uuid}.png`,
     `projects/${uuid}.webp`,
   ])
-  assert.deepEqual(removedMediaKeys('team', { avatar: null }, null), [])
+  assert.deepEqual(
+    removedMediaKeys('team', { avatar: null }, null, SUPABASE_URL),
+    [],
+  )
+})
+
+test('a declared image type must match the magic bytes', () => {
+  const pdf = SAMPLES['application/pdf']
+  assert.equal(validateUpload('projects', 'image/png', pdf.length).ok, true)
+  assert.notEqual(sniffFileType(pdf), 'image/png')
 })

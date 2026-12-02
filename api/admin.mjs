@@ -67,12 +67,12 @@ function methodNotAllowed(res, allow) {
  * failure is logged and never fails the write.
  */
 async function cleanupMedia(resource, before, after) {
-  const keys = removedMediaKeys(resource, before, after)
-  if (keys.length === 0) return
-
   const url = process.env.SUPABASE_URL?.trim().replace(/\/+$/, '')
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim()
   if (!url || !serviceRoleKey) return
+
+  const keys = removedMediaKeys(resource, before, after, url)
+  if (keys.length === 0) return
 
   for (const key of keys) {
     try {
