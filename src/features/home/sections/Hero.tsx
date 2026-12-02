@@ -6,6 +6,7 @@ import lightAvatar from '@/assets/images/ordacy-avatar.png'
 import { VisuallyHidden } from '@/components/state/VisuallyHidden'
 import { Lightbox } from '@/components/ui/Lightbox'
 import { TeamStrip } from '@/features/team/components/TeamStrip'
+import { useCountUp } from '@/hooks/useCountUp'
 import { getLikes, setLiked as saveLike } from '@/services/likes'
 import { recordView } from '@/services/views'
 import * as S from './styles/hero.styled'
@@ -29,6 +30,21 @@ function writeLiked(liked: boolean) {
   }
 }
 
+/** A whole-number fallback such as "0" or "1,234"; other text stays as-is. */
+function parseCount(value: string): number | null {
+  const normalized = value.replace(/,/g, '').trim()
+  return /^\d+$/.test(normalized) ? Number(normalized) : null
+}
+
+function statText(
+  live: number | null,
+  fallback: string,
+  animated: number | null,
+): string {
+  if (live !== null) return (animated ?? live).toLocaleString()
+  return animated === null ? fallback : animated.toLocaleString()
+}
+
 type LightboxContent = 'cover' | 'avatar' | null
 
 export function Hero() {
@@ -45,6 +61,11 @@ export function Hero() {
   const [likePulse, setLikePulse] = useState(0)
 
   const avatar = theme === 'dark' ? darkAvatar : lightAvatar
+  const viewFallback = site.profileStats.views.trim()
+  const likeFallback = site.profileStats.likes.trim()
+  const animatedViews = useCountUp(viewCount ?? parseCount(viewFallback))
+  const animatedProjects = useCountUp(projects.length)
+  const animatedLikes = useCountUp(likeCount ?? parseCount(likeFallback))
 
   useEffect(() => {
     let active = true
@@ -109,24 +130,34 @@ export function Hero() {
   }
 
   const stats = [
+    ...(viewFallback
+      ? [
+          {
+            label: 'Views',
+            value:
+              viewCount === null
+                ? viewFallback
+                : viewCount.toLocaleString(),
+            display: statText(viewCount, viewFallback, animatedViews),
+          },
+        ]
+      : []),
     {
-      label: 'Views',
-      value:
-        viewCount === null
-          ? site.profileStats.views
-          : viewCount.toLocaleString(),
+      label: 'Projects',
+      value: projects.length.toLocaleString(),
+      display: (animatedProjects ?? projects.length).toLocaleString(),
     },
-    { label: 'Projects', value: projects.length.toLocaleString() },
-    {
-      label: 'Likes',
-      value:
-        site.profileStats.likes.trim() === ''
-          ? ''
-          : likeCount === null
-            ? site.profileStats.likes
-            : likeCount.toLocaleString(),
-    },
-  ].filter((stat) => stat.value.trim() !== '')
+    ...(likeFallback
+      ? [
+          {
+            label: 'Likes',
+            value:
+              likeCount === null ? likeFallback : likeCount.toLocaleString(),
+            display: statText(likeCount, likeFallback, animatedLikes),
+          },
+        ]
+      : []),
+  ]
 
   const openLightbox =
     (content: Exclude<LightboxContent, null>) =>
@@ -174,7 +205,8 @@ export function Hero() {
                   <S.StatCount
                     aria-live={stat.label === 'Likes' ? 'polite' : undefined}
                   >
-                    {stat.value}
+                    <span aria-hidden="true">{stat.display}</span>
+                    <VisuallyHidden>{stat.value}</VisuallyHidden>
                   </S.StatCount>
                 </S.Stat>
               ))}
