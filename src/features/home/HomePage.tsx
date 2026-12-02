@@ -9,6 +9,7 @@ import { Pricing } from './sections/Pricing'
 import { Process } from './sections/Process'
 import { Projects } from './sections/Projects'
 import { Testimonials } from './sections/Testimonials'
+import { TrustedBy } from './sections/TrustedBy'
 import { HomeSkeleton } from './skeletons/HomeSkeleton'
 
 const structuredData = organizationJsonLd()
@@ -29,6 +30,7 @@ export function HomePage() {
     >
       <Projects />
       {plans.length > 0 && <Pricing />}
+      <TrustedBy />
       {hasTestimonials && <Testimonials />}
       {steps.length > 0 && <Process />}
       {faqs.length > 0 && <Faq />}

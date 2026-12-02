@@ -1,6 +1,7 @@
 import {
   Award,
   Briefcase,
+  Building2,
   CircleHelp,
   ClipboardCheck,
   Compass,
@@ -81,6 +82,7 @@ const sectionIcons: Record<string, LucideIcon> = {
   process: Workflow,
   pricing: Wallet,
   plans: Wallet,
+  trusted: Building2,
   testimonials: MessageSquareQuote,
   feedback: MessageSquareQuote,
   faqs: CircleHelp,

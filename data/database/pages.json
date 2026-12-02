@@ -38,6 +38,14 @@
         "items": null
       },
       {
+        "id": "trusted",
+        "label": "Trusted by",
+        "eyebrow": null,
+        "title": "Trusted by Businesses.",
+        "description": "A few of the teams we've built systems with.",
+        "items": null
+      },
+      {
         "id": "testimonials",
         "label": "Testimonials",
         "eyebrow": null,

@@ -19,16 +19,18 @@ import * as TestimonialCard from '@/features/testimonials/styles/testimonial-car
 import * as Faq from '../sections/styles/faq.styled'
 import * as Process from '../sections/styles/process.styled'
 import * as Testimonials from '../sections/styles/testimonials.styled'
+import * as Trusted from '../sections/styles/trusted-by.styled'
 
 const marqueeCards = ['one', 'two', 'three', 'four']
 const processSteps = ['one', 'two', 'three', 'four']
 const faqRows = ['one', 'two', 'three', 'four', 'five']
+const logoSlots = ['one', 'two', 'three', 'four', 'five', 'six', 'seven']
 
 /**
- * Home page skeleton: profile hero, project carousel, plans, the testimonial
- * marquee when testimonials exist, process rail, FAQ list and closing CTA. The
- * section compositions reuse the real section styles so the placeholder keeps
- * the page rhythm.
+ * Home page skeleton: profile hero, project carousel, plans, trusted logos,
+ * the testimonial marquee when testimonials exist, process rail, FAQ list and
+ * closing CTA. The section compositions reuse the real section styles so the
+ * placeholder keeps the page rhythm.
  */
 export function HomeSkeleton() {
   return (
@@ -36,6 +38,17 @@ export function HomeSkeleton() {
       <SkeletonHomeHero />
       <SkeletonProjectCarousel />
       <SkeletonPlanCards />
+
+      <Section.Wrapper>
+        <SkeletonSectionHead />
+        <Trusted.Row as="div" data-revealed>
+          {logoSlots.map((slot, index) => (
+            <Trusted.Item as="div" key={slot} $index={index}>
+              <SkeletonBlock $w="7rem" $h="3.5rem" />
+            </Trusted.Item>
+          ))}
+        </Trusted.Row>
+      </Section.Wrapper>
 
       {testimonials.length > 0 && (
         <Section.Wrapper>
