@@ -40,27 +40,29 @@ export function ProjectDetails({
             />
           </S.DetailMedia>
 
-          <S.DetailThumbs role="group" aria-label="Project images">
-            {gallery.map((shot, index) => (
-              <S.DetailThumb
-                key={shot.src}
-                type="button"
-                $active={index === selectedShot}
-                aria-pressed={index === selectedShot}
-                aria-label={`View image ${index + 1}: ${shot.alt}`}
-                onClick={() => setSelectedShot(index)}
-              >
-                <S.Image
-                  src={shot.src}
-                  alt=""
-                  width={400}
-                  height={250}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </S.DetailThumb>
-            ))}
-          </S.DetailThumbs>
+          {gallery.length > 1 && (
+            <S.DetailThumbs role="group" aria-label="Project images">
+              {gallery.map((shot, index) => (
+                <S.DetailThumb
+                  key={shot.src}
+                  type="button"
+                  $active={index === selectedShot}
+                  aria-pressed={index === selectedShot}
+                  aria-label={`View image ${index + 1}: ${shot.alt}`}
+                  onClick={() => setSelectedShot(index)}
+                >
+                  <S.Image
+                    src={shot.src}
+                    alt=""
+                    width={400}
+                    height={250}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </S.DetailThumb>
+              ))}
+            </S.DetailThumbs>
+          )}
         </S.DetailGallery>
 
         <S.DetailContent>

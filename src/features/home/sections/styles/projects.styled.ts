@@ -703,16 +703,17 @@ export const DetailGallery = styled.div`
 `
 
 export const DetailThumbs = styled.div`
-  display: flex;
-  flex-wrap: nowrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: ${({ theme }) => theme.spacing.sm};
-  overflow-x: auto;
-  padding-bottom: ${({ theme }) => theme.spacing.xs};
+
+  @media (min-width: ${({ theme }) => theme.breakpoints.md}) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 `
 
 export const DetailThumb = styled.button<{ $active: boolean }>`
-  flex: 0 0 auto;
-  width: 6rem;
+  width: 100%;
   min-width: 0;
   padding: 0;
   overflow: hidden;

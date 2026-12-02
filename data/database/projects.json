@@ -20,12 +20,33 @@
       "alt": "AFHomes Platform homepage",
       "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/74330313-cbea-4f78-a800-50f605793fb1.jpg"
     },
-    "screenshots": [],
+    "screenshots": [
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/b1d03154-5b2b-41c9-93ca-fddf6a80db77.jpg",
+        "alt": "AFHomes Platform — About page"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/2553596b-b1dd-4fe8-88ec-631dc9148ebe.jpg",
+        "alt": "AFHomes Platform — VIP Privilege page"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/ab461cbc-6029-41e8-9f18-020582be1b45.jpg",
+        "alt": "AFHomes Platform — Hotspring & Ecofarm experience"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/b2f9f9ac-f7bf-4ec0-94fb-d0b2b62ba79b.jpg",
+        "alt": "AFHomes Platform — FAQ page"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/fb203210-46a6-4412-ac0b-8f8ce8ff6b39.jpg",
+        "alt": "AFHomes Platform — Contact page"
+      }
+    ],
     "url": "https://afhomes-platform.vercel.app",
     "isPublished": true,
     "displayOrder": 1,
     "createdAt": "2026-12-02T00:00:00.000Z",
-    "updatedAt": "2026-12-02T00:00:00.000Z"
+    "updatedAt": "2026-12-02T13:04:38.648Z"
   },
   {
     "id": "zaf-one",
@@ -48,12 +69,33 @@
       "alt": "ZAF ONE sign-in screen",
       "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/0789ae27-88f6-4592-b043-0539eba3c805.jpg"
     },
-    "screenshots": [],
+    "screenshots": [
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/741925b3-ac4e-4747-ae5f-ef13b11b6ade.jpg",
+        "alt": "ZAF ONE — Admin dashboard"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/fd807e68-a24d-4896-b415-7c040d8c48a4.jpg",
+        "alt": "ZAF ONE — Sales list"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/54e9922c-1cd8-41f8-8bb7-a99edfc20768.jpg",
+        "alt": "ZAF ONE — Inventory"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/6d1615ef-2646-4a65-a272-fc8bc1637d3e.jpg",
+        "alt": "ZAF ONE — Reports"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/267b1203-a555-4881-b3b7-138829632dc8.jpg",
+        "alt": "ZAF ONE — Staff accounts"
+      }
+    ],
     "url": "https://zafone.vercel.app",
     "isPublished": true,
     "displayOrder": 2,
     "createdAt": "2026-12-02T00:00:00.000Z",
-    "updatedAt": "2026-12-02T00:00:00.000Z"
+    "updatedAt": "2026-12-02T13:05:27.928Z"
   },
   {
     "id": "jad-realty",
@@ -76,12 +118,33 @@
       "alt": "JA&D Realty homepage",
       "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/52e17d39-ec1d-4b67-ac76-fbafecbb8548.jpg"
     },
-    "screenshots": [],
+    "screenshots": [
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/31990acb-e5c6-400a-a2f1-ec73eabaa4bf.jpg",
+        "alt": "JA&D Realty — Properties page"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/e3e2cd0a-9270-4089-a95b-12c862164736.jpg",
+        "alt": "JA&D Realty — Property listings"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/c76d3548-4e0c-4c9f-b5cc-b40e6fafb503.jpg",
+        "alt": "JA&D Realty — About page"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/63967dfe-bde6-49bc-9082-17aaba6d01d3.jpg",
+        "alt": "JA&D Realty — FAQ page"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/1ddd9242-a14e-420e-b0c2-63bde36c86fb.jpg",
+        "alt": "JA&D Realty — Contact page"
+      }
+    ],
     "url": "https://jadrealty.vercel.app",
     "isPublished": true,
     "displayOrder": 3,
     "createdAt": "2026-12-02T00:00:00.000Z",
-    "updatedAt": "2026-12-02T00:00:00.000Z"
+    "updatedAt": "2026-12-02T13:04:41.172Z"
   },
   {
     "id": "cleanmyface",
@@ -104,12 +167,33 @@
       "alt": "CleanMyFace homepage",
       "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/8f44d881-24d2-4853-87ef-fe9b5973d59f.jpg"
     },
-    "screenshots": [],
+    "screenshots": [
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/364ddc82-ae04-4b8d-8ac6-a07488a6dcda.jpg",
+        "alt": "CleanMyFace — Plump It Up product page"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/6bc49a4e-ddea-441a-87c7-faebedaada86.jpg",
+        "alt": "CleanMyFace — Stay Clear product page"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/d7786acb-44a7-4a2b-b7d3-59980cf8d268.jpg",
+        "alt": "CleanMyFace — Expertise section"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/aa4fd8df-a9c4-4094-b088-be9d0f75c43d.jpg",
+        "alt": "CleanMyFace — Solutions section"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/577d5756-b459-401c-8eab-d7bb81b23b4b.jpg",
+        "alt": "CleanMyFace — Contact section"
+      }
+    ],
     "url": "https://cleanmyface.vercel.app",
     "isPublished": true,
     "displayOrder": 4,
     "createdAt": "2026-12-02T00:00:00.000Z",
-    "updatedAt": "2026-12-02T00:00:00.000Z"
+    "updatedAt": "2026-12-02T13:04:43.255Z"
   },
   {
     "id": "leidi-bud-dentals",
@@ -132,12 +216,33 @@
       "alt": "Leidi Bud Dentals homepage",
       "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/6f8d42f1-59b9-4bc4-af4f-1dd5e0024256.jpg"
     },
-    "screenshots": [],
+    "screenshots": [
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/e76f2033-9d1d-455c-ba74-ebff3643c67f.jpg",
+        "alt": "Leidi Bud Dentals — Services section"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/9b695e3f-b36f-46b1-8007-caf535fb07c2.jpg",
+        "alt": "Leidi Bud Dentals — About section"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/8369a61f-c391-42e6-a462-f91ff91ee17c.jpg",
+        "alt": "Leidi Bud Dentals — Branches section"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/eaf08a59-7fe1-4ac4-a377-251ed801026d.jpg",
+        "alt": "Leidi Bud Dentals — Gallery section"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/fa06320c-afdf-4554-8a61-6cefc5f20d30.jpg",
+        "alt": "Leidi Bud Dentals — Testimonials section"
+      }
+    ],
     "url": "https://leidibuddentals.vercel.app",
     "isPublished": true,
     "displayOrder": 5,
     "createdAt": "2026-12-02T00:00:00.000Z",
-    "updatedAt": "2026-12-02T00:00:00.000Z"
+    "updatedAt": "2026-12-02T13:04:45.661Z"
   },
   {
     "id": "melbourne-photobooth",
@@ -160,12 +265,33 @@
       "alt": "Melbourne Photobooth Hire homepage",
       "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/03f15377-2bcb-4d4a-a7f9-f446339ecb82.jpg"
     },
-    "screenshots": [],
+    "screenshots": [
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/da680188-a8a8-46d3-8ade-0257cca745a8.jpg",
+        "alt": "Melbourne Photobooth Hire — Services page"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/ebc30ce1-cede-42da-88dc-409fb5257cc2.jpg",
+        "alt": "Melbourne Photobooth Hire — Packages page"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/6a150c8b-a4a1-4868-ba33-495b9dd766f6.jpg",
+        "alt": "Melbourne Photobooth Hire — Gallery page"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/6d0950fe-2477-47d2-a8b8-21a77aeb0193.jpg",
+        "alt": "Melbourne Photobooth Hire — FAQ page"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/5ff3a3db-41bd-4448-973f-8811ee3a0edf.jpg",
+        "alt": "Melbourne Photobooth Hire — Contact page"
+      }
+    ],
     "url": "https://www.melbournephotoboothhire.com.au",
     "isPublished": true,
     "displayOrder": 6,
     "createdAt": "2026-12-02T00:00:00.000Z",
-    "updatedAt": "2026-12-02T00:00:00.000Z"
+    "updatedAt": "2026-12-02T13:04:47.987Z"
   },
   {
     "id": "sydney-photobooth",
@@ -188,12 +314,33 @@
       "alt": "Sydney Photobooth Hire homepage",
       "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/c382cb59-9651-4263-9a41-5e06eaa13484.jpg"
     },
-    "screenshots": [],
+    "screenshots": [
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/e1a6b52e-3cf2-407d-a091-12e03a3b2f1f.jpg",
+        "alt": "Sydney Photobooth Hire — Services section"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/d5230295-84be-4c04-bf37-56ab7b8231aa.jpg",
+        "alt": "Sydney Photobooth Hire — Packages section"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/2594b178-c098-4f03-8475-6c5c4f6047c4.jpg",
+        "alt": "Sydney Photobooth Hire — Gallery section"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/24c4fd06-4d1a-4b5b-bc20-7200f19e6032.jpg",
+        "alt": "Sydney Photobooth Hire — How it works section"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/8e5ca458-2054-4c67-b43d-db320f99b159.jpg",
+        "alt": "Sydney Photobooth Hire — Enquiry form"
+      }
+    ],
     "url": "https://photoboothsydneyhire.com.au",
     "isPublished": true,
     "displayOrder": 7,
     "createdAt": "2026-12-02T00:00:00.000Z",
-    "updatedAt": "2026-12-02T00:00:00.000Z"
+    "updatedAt": "2026-12-02T13:04:50.229Z"
   },
   {
     "id": "shot-and-prints",
@@ -216,12 +363,33 @@
       "alt": "Shot and Prints homepage",
       "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/25f1001a-94a0-46cc-85f0-fc34cc4bf050.jpg"
     },
-    "screenshots": [],
+    "screenshots": [
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/cef96f28-8e61-457e-97b0-f4745405dd31.jpg",
+        "alt": "Shot and Prints — Services page"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/bee998f2-39dc-48af-84a8-43960c5def4b.jpg",
+        "alt": "Shot and Prints — Packages page"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/f1b3223a-523f-4ca6-979b-625a3ffdca99.jpg",
+        "alt": "Shot and Prints — Gallery page"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/266cc393-1f8f-47a6-8bff-951b6a56d1e2.jpg",
+        "alt": "Shot and Prints — About page"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/e243f071-1c76-4cf9-b8eb-3e9e8b3fc184.jpg",
+        "alt": "Shot and Prints — FAQ page"
+      }
+    ],
     "url": "https://shotandprints.com.au",
     "isPublished": true,
     "displayOrder": 8,
     "createdAt": "2026-12-02T00:00:00.000Z",
-    "updatedAt": "2026-12-02T00:00:00.000Z"
+    "updatedAt": "2026-12-02T13:04:52.679Z"
   },
   {
     "id": "moments-in-blooms",
@@ -244,12 +412,33 @@
       "alt": "Moments in Blooms homepage",
       "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/18a39dac-10a5-4fc5-b557-439b1e613ed8.jpg"
     },
-    "screenshots": [],
+    "screenshots": [
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/ada3f769-d6cb-4660-ba72-e696375a8368.jpg",
+        "alt": "Moments in Blooms — About page"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/2bd20091-abd0-45fa-a6cb-2820a5eb5fce.jpg",
+        "alt": "Moments in Blooms — Services page"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/046c69da-c7cc-4b2d-b529-f6196920c4a6.jpg",
+        "alt": "Moments in Blooms — Gallery page"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/a480bad9-496c-4930-8089-bb3a078a3422.jpg",
+        "alt": "Moments in Blooms — FAQ page"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/a6c8cfbb-6af5-4bd2-9c76-9f34f7fb3110.jpg",
+        "alt": "Moments in Blooms — Contact page"
+      }
+    ],
     "url": "https://momentsinblooms.com.au",
     "isPublished": true,
     "displayOrder": 9,
     "createdAt": "2026-12-02T00:00:00.000Z",
-    "updatedAt": "2026-12-02T00:00:00.000Z"
+    "updatedAt": "2026-12-02T13:04:55.559Z"
   },
   {
     "id": "sanhs-website",
@@ -272,12 +461,33 @@
       "alt": "San Antonio National High School homepage",
       "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/99b0fed0-5c58-41a7-98c9-643e94236ef7.jpg"
     },
-    "screenshots": [],
+    "screenshots": [
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/078944ec-ca6a-4380-89e4-1c3e47e92ab5.jpg",
+        "alt": "SANHS Website — School overview"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/5ce94a14-fcd0-4373-9f63-e91aa9cacdba.jpg",
+        "alt": "SANHS Website — School highlights"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/8ce8afc4-c287-406f-a057-f3010b1150a8.jpg",
+        "alt": "SANHS Website — Announcements"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/339eb46e-3ced-4509-ab7b-cf23b78e7acc.jpg",
+        "alt": "SANHS Website — Events"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/8283ace5-1c59-4553-b385-fdc1591b9862.jpg",
+        "alt": "SANHS Website — Contact section"
+      }
+    ],
     "url": "https://sanhs301385-edu.vercel.app",
     "isPublished": true,
     "displayOrder": 10,
     "createdAt": "2026-12-02T00:00:00.000Z",
-    "updatedAt": "2026-12-02T00:00:00.000Z"
+    "updatedAt": "2026-12-02T13:04:58.531Z"
   },
   {
     "id": "classic-english",
@@ -300,12 +510,33 @@
       "alt": "Classic English homepage",
       "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/0d29c91c-c2b3-44e6-a74c-b07cde04074c.jpg"
     },
-    "screenshots": [],
+    "screenshots": [
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/a53c01c2-d249-429d-8ec1-320650109748.jpg",
+        "alt": "Classic English — Other literary works"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/d938a7c7-41cf-4b96-b707-512be20ac0d7.jpg",
+        "alt": "Classic English — Authors page"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/b4619610-3a0b-48d4-8f7e-5261f0b38c45.jpg",
+        "alt": "Classic English — Romeo and Juliet story page"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/e9d0db14-5391-4bf7-98ee-0d0ebb198945.jpg",
+        "alt": "Classic English — About section"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/0919adcd-f6da-4c44-9c11-d313273ef988.jpg",
+        "alt": "Classic English — Contact section"
+      }
+    ],
     "url": "https://classic-english.vercel.app",
     "isPublished": true,
     "displayOrder": 11,
     "createdAt": "2026-12-02T00:00:00.000Z",
-    "updatedAt": "2026-12-02T00:00:00.000Z"
+    "updatedAt": "2026-12-02T13:05:00.946Z"
   },
   {
     "id": "church-attendance",
@@ -356,12 +587,33 @@
       "alt": "Azer and Aiza wedding invitation hero",
       "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/0dfb9c87-9a9f-4cfa-9b1d-5fa9b72bdcc3.jpg"
     },
-    "screenshots": [],
+    "screenshots": [
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/f2df1287-9fb8-4b11-b9fa-2ae1c8abc6c4.jpg",
+        "alt": "Azer & Aiza Wedding — Our Moments gallery"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/8fa84739-caee-40e3-8c62-1f7eb3909105.jpg",
+        "alt": "Azer & Aiza Wedding — Countdown and venue map"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/82027e9c-16c8-47a1-bf3a-a1dc35847cc2.jpg",
+        "alt": "Azer & Aiza Wedding — Wedding program"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/6bee8dbf-cf80-4dce-82bc-a1ef3dfb3ae2.jpg",
+        "alt": "Azer & Aiza Wedding — Entourage"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/0f3320af-838e-4d27-a7e4-55e474309803.jpg",
+        "alt": "Azer & Aiza Wedding — Formal attire"
+      }
+    ],
     "url": "https://azer-aiza-wedding.vercel.app",
     "isPublished": true,
     "displayOrder": 13,
     "createdAt": "2026-12-02T00:00:00.000Z",
-    "updatedAt": "2026-12-02T00:00:00.000Z"
+    "updatedAt": "2026-12-02T13:05:03.006Z"
   },
   {
     "id": "hk-wedding",
@@ -384,12 +636,33 @@
       "alt": "Harthwel and Khatrina wedding invitation hero",
       "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/5b447a94-ef2f-4b35-b09b-b88bf6f68049.jpg"
     },
-    "screenshots": [],
+    "screenshots": [
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/d1f32c25-ef46-4227-8795-83038b06e96e.jpg",
+        "alt": "Harthwel & Khatrina — Couple and countdown"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/aa21dca7-f0b6-4ebe-95cc-ae2b9bab71e1.jpg",
+        "alt": "Harthwel & Khatrina — Venue details"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/b3d37e3a-7bb4-45c5-abe5-db41d990ac05.jpg",
+        "alt": "Harthwel & Khatrina — Wedding programme"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/98a7dcf9-b797-4484-bc7a-278f6ea331b1.jpg",
+        "alt": "Harthwel & Khatrina — Entourage"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/c766ad05-08ff-4139-b4a6-3e09f809d49f.jpg",
+        "alt": "Harthwel & Khatrina — Wedding details"
+      }
+    ],
     "url": "https://harth-and-kath-wedding-invitation.vercel.app",
     "isPublished": true,
     "displayOrder": 14,
     "createdAt": "2026-12-02T00:00:00.000Z",
-    "updatedAt": "2026-12-02T00:00:00.000Z"
+    "updatedAt": "2026-12-02T13:05:05.016Z"
   },
   {
     "id": "dos-cuisine",
@@ -412,12 +685,33 @@
       "alt": "Dos Cuisine homepage",
       "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/d55ba43e-c3fb-4772-a0ef-10ec280b95b5.jpg"
     },
-    "screenshots": [],
+    "screenshots": [
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/10b530b1-db8a-4e6b-b737-b2bd586789f1.jpg",
+        "alt": "Dos Cuisine — Welcome section"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/aaf51df3-fa41-40e8-8479-68d19ec35a93.jpg",
+        "alt": "Dos Cuisine — Featured dishes"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/103ea16f-b393-4a64-9953-46666bc8e500.jpg",
+        "alt": "Dos Cuisine — About page"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/e3b1042c-89e6-4e49-a7b6-f9a1aacfa6f9.jpg",
+        "alt": "Dos Cuisine — Mission and cuisine"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/ad930b84-e95a-4bff-b30c-7789442fdb1d.jpg",
+        "alt": "Dos Cuisine — Contact page"
+      }
+    ],
     "url": "https://dos-cuisine.vercel.app",
     "isPublished": true,
     "displayOrder": 15,
     "createdAt": "2026-12-02T00:00:00.000Z",
-    "updatedAt": "2026-12-02T00:00:00.000Z"
+    "updatedAt": "2026-12-02T13:05:07.893Z"
   },
   {
     "id": "ordacy-portfolio",
@@ -440,12 +734,33 @@
       "alt": "Ordacy homepage hero",
       "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/928e6eec-beef-4401-93f4-897f48905d95.jpg"
     },
-    "screenshots": [],
+    "screenshots": [
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/28dcdbdf-1484-43cb-b18a-fcce504123a7.jpg",
+        "alt": "Ordacy Portfolio — Projects page"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/24d1c935-24e5-464d-8372-bbbd3e985bf2.jpg",
+        "alt": "Ordacy Portfolio — Pricing page"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/f9df8b02-f877-49ae-8471-65bb929d3620.jpg",
+        "alt": "Ordacy Portfolio — About page"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/23b7b0a8-ec2e-4776-8479-f0082143967e.jpg",
+        "alt": "Ordacy Portfolio — Contact page"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/4f996ca5-0d36-4f4d-9faf-92f1eca9d0d0.jpg",
+        "alt": "Ordacy Portfolio — FAQ page"
+      }
+    ],
     "url": "https://ordacy.vercel.app",
     "isPublished": true,
     "displayOrder": 16,
     "createdAt": "2026-12-02T00:00:00.000Z",
-    "updatedAt": "2026-12-02T10:37:07.998Z"
+    "updatedAt": "2026-12-02T13:05:10.395Z"
   },
   {
     "id": "zima-medical",
@@ -468,12 +783,33 @@
       "alt": "Zima Medical homepage",
       "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/40a97994-54ac-472c-b875-4aa0ead285a7.jpg"
     },
-    "screenshots": [],
+    "screenshots": [
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/e7be89ae-6db5-4692-994c-e39788cee60d.jpg",
+        "alt": "Zima Medical — About page"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/1a81258b-5517-4b36-9965-36d471a5564d.jpg",
+        "alt": "Zima Medical — Services page"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/95958c5d-6ae4-48f3-86f1-154e906ff779.jpg",
+        "alt": "Zima Medical — Procedures page"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/5c8df49e-f89c-4143-83e7-e8f9f06e5586.jpg",
+        "alt": "Zima Medical — Membership page"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/bf8fa739-6823-49ff-ad0c-762ae0ca0fba.jpg",
+        "alt": "Zima Medical — Contact section"
+      }
+    ],
     "url": "https://zimamedical.com/",
     "isPublished": true,
     "displayOrder": 17,
     "createdAt": "2026-12-02T00:00:00.000Z",
-    "updatedAt": "2026-12-02T00:00:00.000Z"
+    "updatedAt": "2026-12-02T13:05:12.926Z"
   },
   {
     "id": "easyconsult",
@@ -496,12 +832,33 @@
       "alt": "EasyConsult homepage",
       "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/f26bbb0a-34a4-4516-b1f0-e90454b8bb26.jpg"
     },
-    "screenshots": [],
+    "screenshots": [
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/7da1feff-a2e4-4dd8-b0b8-9d7a7c15bafa.jpg",
+        "alt": "EasyConsult — How it works"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/539b5d61-b412-45ee-8ca4-abb9896c7636.jpg",
+        "alt": "EasyConsult — Patient experience"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/0b72a59e-e846-466e-ba20-c21b3b612961.jpg",
+        "alt": "EasyConsult — Treatment catalogue"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/8acc5afd-846f-459e-92f2-0e26fd6b254b.jpg",
+        "alt": "EasyConsult — Patient reviews"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/5241bceb-a368-4a03-b56b-cb004c055218.jpg",
+        "alt": "EasyConsult — Medication refill page"
+      }
+    ],
     "url": "https://easyconsult.zimamedical.com/",
     "isPublished": true,
     "displayOrder": 18,
     "createdAt": "2026-12-02T00:00:00.000Z",
-    "updatedAt": "2026-12-02T00:00:00.000Z"
+    "updatedAt": "2026-12-02T13:05:15.552Z"
   },
   {
     "id": "ayos-negosyo",
@@ -524,12 +881,33 @@
       "alt": "AyosNegosyoPH homepage",
       "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/2856806e-ec04-4e60-86eb-006a3e6bdd5e.jpg"
     },
-    "screenshots": [],
+    "screenshots": [
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/b7ea5d0f-761a-47bf-83b0-2d114d35433b.jpg",
+        "alt": "AyosNegosyoPH — Negosyo partner section"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/73acd257-fab1-4b26-8c0d-3cc880727126.jpg",
+        "alt": "AyosNegosyoPH — Business dashboard"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/4681a350-c984-4f5b-a122-ac0e033c0ada.jpg",
+        "alt": "AyosNegosyoPH — POS hardware"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/4eb9c624-e656-4baf-a15d-e8205acd4ce3.jpg",
+        "alt": "AyosNegosyoPH — Pricing plans"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/891eef74-0abc-49b2-b42d-ac72ca5cbf86.jpg",
+        "alt": "AyosNegosyoPH — FAQ section"
+      }
+    ],
     "url": "https://ayosnegosyoph.com/",
     "isPublished": true,
     "displayOrder": 19,
     "createdAt": "2026-12-02T00:00:00.000Z",
-    "updatedAt": "2026-12-02T00:00:00.000Z"
+    "updatedAt": "2026-12-02T13:05:17.971Z"
   },
   {
     "id": "lazy-chimp",
@@ -552,12 +930,33 @@
       "alt": "LazyChimp homepage",
       "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/90fd4a8b-b319-4510-82d0-550eea763b48.jpg"
     },
-    "screenshots": [],
+    "screenshots": [
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/5477b076-7a09-4519-bb9b-993807781178.jpg",
+        "alt": "LazyChimp — How it works"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/f6e194e7-df19-471b-8837-a43884cfc0f3.jpg",
+        "alt": "LazyChimp — Selling flow"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/0eec35b7-d55e-4565-883b-d48927f94343.jpg",
+        "alt": "LazyChimp — Making it easy"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/c7260940-9891-421d-9f64-e682cb6e841b.jpg",
+        "alt": "LazyChimp — Cars for sale"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/2556b66a-df38-4728-bc54-d0f65146fdcd.jpg",
+        "alt": "LazyChimp — Dealer section"
+      }
+    ],
     "url": "https://lazychimp.com/",
     "isPublished": true,
     "displayOrder": 20,
     "createdAt": "2026-12-02T00:00:00.000Z",
-    "updatedAt": "2026-12-02T00:00:00.000Z"
+    "updatedAt": "2026-12-02T13:05:20.827Z"
   },
   {
     "id": "monte-carlo-south",
@@ -580,12 +979,33 @@
       "alt": "Monte Carlo South homepage",
       "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/d5d07c6d-1b55-499d-8acc-6c2228add8d1.jpg"
     },
-    "screenshots": [],
+    "screenshots": [
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/8cc63127-77d2-455d-a835-a61fc06161e7.jpg",
+        "alt": "Monte Carlo South — Auto services overview"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/1864a5d5-4529-446c-bf61-732c630a5143.jpg",
+        "alt": "Monte Carlo South — Why choose us"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/4ce38e19-6814-4032-b35b-b9c5e3bfd1fb.jpg",
+        "alt": "Monte Carlo South — Featured services"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/5933f609-c504-4071-9235-45cf9851e555.jpg",
+        "alt": "Monte Carlo South — Service process"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/b26b6e68-6afc-4aad-9d84-13c85a09fb78.jpg",
+        "alt": "Monte Carlo South — Projects page"
+      }
+    ],
     "url": "https://montecarlosouth.com/",
     "isPublished": true,
     "displayOrder": 21,
     "createdAt": "2026-12-02T00:00:00.000Z",
-    "updatedAt": "2026-12-02T00:00:00.000Z"
+    "updatedAt": "2026-12-02T13:05:23.396Z"
   },
   {
     "id": "tele-urgent-care",
@@ -608,12 +1028,33 @@
       "alt": "TeleUrgentCare homepage",
       "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/2af873ee-0492-4524-be33-ad012dafe7bf.jpg"
     },
-    "screenshots": [],
+    "screenshots": [
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/2f28e023-e877-4756-b4e5-48147276ce5b.jpg",
+        "alt": "TeleUrgentCare — How it works"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/a1759fca-10fc-406f-9d57-10e1562fb10c.jpg",
+        "alt": "TeleUrgentCare — Why choose TeleUrgentCare"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/ab86ccdf-39cf-4d99-956f-9002bfe243da.jpg",
+        "alt": "TeleUrgentCare — Conditions catalogue"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/1134b941-64e2-4ca2-98a0-2c7fa07429a1.jpg",
+        "alt": "TeleUrgentCare — About section"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/071ba420-8125-4a44-b5a0-c6a0196f9e8d.jpg",
+        "alt": "TeleUrgentCare — Acne condition page"
+      }
+    ],
     "url": "https://staging.teleurgentcare.com/",
     "isPublished": true,
     "displayOrder": 22,
     "createdAt": "2026-12-02T00:00:00.000Z",
-    "updatedAt": "2026-12-02T00:00:00.000Z"
+    "updatedAt": "2026-12-02T13:05:26.049Z"
   },
   {
     "id": "qc-system",
