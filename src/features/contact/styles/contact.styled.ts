@@ -559,6 +559,7 @@ const controlStyles = css`
 
   &::placeholder {
     color: ${({ theme }) => theme.colors.text.secondary};
+    opacity: 0.55;
     transition: color ${({ theme }) => theme.transitions.base};
   }
 

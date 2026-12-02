@@ -121,6 +121,7 @@ const controlStyles = css`
 
   &::placeholder {
     color: ${({ theme }) => theme.colors.text.secondary};
+    opacity: 0.55;
   }
 
   &:hover:not(:focus-visible) {
