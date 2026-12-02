@@ -67,7 +67,7 @@ export const Item = styled.li<{ $index: number }>`
   }
 `
 
-export const Tile = styled.div<{ $accent?: string }>`
+export const Tile = styled.button<{ $accent?: string; $touch?: boolean }>`
   --accent: ${({ $accent, theme }) =>
     $accent ?? theme.colors.brand.primary};
   display: inline-flex;
@@ -82,7 +82,10 @@ export const Tile = styled.div<{ $accent?: string }>`
   border-radius: ${({ theme }) => theme.radii.md};
   background: transparent;
   color: ${({ theme }) => theme.colors.text.secondary};
+  font: inherit;
   text-align: center;
+  cursor: ${({ $touch }) => ($touch ? 'pointer' : 'default')};
+  appearance: none;
   transition:
     background ${({ theme }) => theme.transitions.base},
     border-color ${({ theme }) => theme.transitions.base},
@@ -95,10 +98,24 @@ export const Tile = styled.div<{ $accent?: string }>`
     }
   }
 
+  &[aria-pressed='true'] {
+    ${hoverTile}
+  }
+
+  ${({ $touch }) =>
+    $touch &&
+    css`
+      &:focus-visible {
+        outline: 2px solid ${({ theme }) => theme.colors.border.focus};
+        outline-offset: 2px;
+      }
+    `}
+
   @media (prefers-reduced-motion: reduce) {
     transition: none;
 
-    &:hover {
+    &:hover,
+    &[aria-pressed='true'] {
       transform: none;
     }
   }
@@ -131,10 +148,19 @@ const logoBase = css`
     }
   }
 
+  ${Tile}[aria-pressed='true'] &,
+  ${Tile}:focus-visible & {
+    filter: none;
+    opacity: 1;
+    transform: translateY(-1px) scale(1.02);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     transition: none;
 
-    ${Tile}:hover & {
+    ${Tile}:hover &,
+    ${Tile}[aria-pressed='true'] &,
+    ${Tile}:focus-visible & {
       transform: none;
     }
   }
@@ -170,5 +196,10 @@ export const WordmarkAccent = styled.span`
     ${Tile}:hover & {
       color: var(--accent);
     }
+  }
+
+  ${Tile}[aria-pressed='true'] &,
+  ${Tile}:focus-visible & {
+    color: var(--accent);
   }
 `
