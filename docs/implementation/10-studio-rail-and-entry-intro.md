@@ -44,7 +44,10 @@ are the remaining checks.
   identity block, five 44px social links, 44px nav rows, active beacon, and the
   collapsed rail. Theme toggle stays in the Top Bar.
 - [x] **5. Intro.** Add `src/app/BootIntro.tsx`, `boot.ts`, the styled timeline,
-  the inline pre-hydration veil, and the `is-booting` reveal contract.
+  the inline pre-hydration veil, and the `is-booting` reveal contract. Mount the
+  intro in its own `#boot-root` before content loading; it holds its Ready frame
+  until `RootLayout` calls `markAppReady()`, so the intro covers the content
+  fetch instead of waiting behind the plain veil.
 - [x] **6. Responsive and accessibility.** Verify 320, 390, 1024, and 1440
   widths; reduced-motion bypass; Skip/Escape; focus returns to `#main-content`
   on skip; social labels and new-tab attributes.

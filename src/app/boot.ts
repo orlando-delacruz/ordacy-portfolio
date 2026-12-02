@@ -1,5 +1,23 @@
 const INTRO_SEEN_KEY = 'ordacy-intro-seen'
 
+let appReady = false
+let notifyAppReady: (() => void) | null = null
+
+/** Released by the app shell once the rail and page are mounted. */
+export function markAppReady() {
+  appReady = true
+  notifyAppReady?.()
+  notifyAppReady = null
+}
+
+/** The intro holds on its final frame until the shell can receive the mark. */
+export function whenAppReady(): Promise<void> {
+  if (appReady) return Promise.resolve()
+  return new Promise((resolve) => {
+    notifyAppReady = resolve
+  })
+}
+
 /**
  * The intro is a first-visit home experience: skip it for deep links, reduced
  * motion, background tabs, and repeat loads in the same tab. It runs at every

@@ -8,7 +8,7 @@ import {
   SkipForward,
 } from 'lucide-react'
 import { BrandLogo } from '@/components/navigation/Wordmark'
-import { hideBootVeil, markIntroSeen } from './boot'
+import { hideBootVeil, markIntroSeen, whenAppReady } from './boot'
 import * as S from './styles/boot-intro.styled'
 
 const EASE = 'cubic-bezier(0.2, 0, 0, 1)'
@@ -229,14 +229,18 @@ export function BootIntro({ onDone }: { onDone: () => void }) {
       await wait(420)
       if (cancelled) return
 
+      // Hold the finished frame until the rail/top bar exists to receive the
+      // mark; on a slow API this replaces the old blank pre-hydration wait.
+      // The cap prevents a broken app from holding the intro forever.
+      await Promise.race([whenAppReady(), wait(10000)])
+      if (cancelled) return
+
       const markRect = markRef.current?.getBoundingClientRect()
       const target = Array.from(
         document.querySelectorAll<HTMLElement>('[data-boot-target]'),
       ).find((element) => element.getClientRects().length > 0)
       const targetRect = target?.getBoundingClientRect()
       const fly = flyRef.current
-
-      document.documentElement.classList.remove('is-booting')
 
       if (skipButtonRef.current) {
         skipButtonRef.current.style.pointerEvents = 'none'
@@ -246,6 +250,19 @@ export function BootIntro({ onDone }: { onDone: () => void }) {
           { duration: 200, easing: 'linear' },
         )
       }
+
+      // Clear the intro stage while the backdrop still covers the page, then
+      // reveal the shell. This avoids the title and pipeline ghosting over the
+      // page during the handoff.
+      play(
+        stageRef.current,
+        [{ opacity: 1 }, { opacity: 0 }],
+        { duration: 240, easing: 'linear' },
+      )
+      await wait(240)
+      if (cancelled) return
+
+      document.documentElement.classList.remove('is-booting')
 
       if (markRect && targetRect && fly) {
         fly.style.left = `${markRect.left}px`
@@ -268,11 +285,6 @@ export function BootIntro({ onDone }: { onDone: () => void }) {
           { duration: 560, easing: EXIT_EASE },
         )
         play(
-          stageRef.current,
-          [{ opacity: 1 }, { opacity: 0 }],
-          { duration: 280, easing: 'linear' },
-        )
-        play(
           backdropRef.current,
           [{ opacity: 1 }, { opacity: 0 }],
           { duration: 380, easing: 'linear' },
@@ -287,11 +299,6 @@ export function BootIntro({ onDone }: { onDone: () => void }) {
         )
         await wait(160)
       } else {
-        play(
-          stageRef.current,
-          [{ opacity: 1 }, { opacity: 0 }],
-          { duration: 280, easing: 'linear' },
-        )
         play(
           backdropRef.current,
           [{ opacity: 1 }, { opacity: 0 }],

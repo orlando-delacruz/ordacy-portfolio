@@ -1,6 +1,11 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { hideBootVeil } from '@/app/boot'
+import { BootIntro } from '@/app/BootIntro'
+import {
+  hideBootVeil,
+  markAppReady,
+  shouldPlayIntro,
+} from '@/app/boot'
 import { AppThemeProvider } from '@/app/ThemeProvider'
 import { RouteErrorPage } from '@/app/RouteErrorPage'
 import { RouteLoading } from '@/app/RouteLoading'
@@ -17,6 +22,25 @@ try {
 }
 
 const root = createRoot(document.getElementById('root')!)
+
+/*
+ * The intro runs in its own root so it can cover content loading instead of
+ * waiting for the API and the lazy app import. It holds its final frame until
+ * RootLayout calls markAppReady(), then hands the mark to the rail.
+ */
+const bootContainer = document.getElementById('boot-root')
+const bootRoot =
+  bootContainer && shouldPlayIntro() ? createRoot(bootContainer) : null
+
+if (bootRoot) {
+  bootRoot.render(
+    <AppThemeProvider>
+      <BootIntro onDone={() => bootRoot.render(null)} />
+    </AppThemeProvider>,
+  )
+} else {
+  hideBootVeil()
+}
 
 /**
  * The admin bundle must load even when the public content API is down: the
@@ -50,6 +74,7 @@ async function bootstrap() {
     // first visit has no cached copy to fall back to.
     console.error('Failed to load site content.', error)
     hideBootVeil()
+    markAppReady()
     root.render(
       <AppThemeProvider>
         <GlobalStyles />
