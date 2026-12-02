@@ -17,8 +17,8 @@
       "Role-based admin"
     ],
     "image": {
-      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/74330313-cbea-4f78-a800-50f605793fb1.jpg",
-      "alt": "AFHomes Platform homepage"
+      "alt": "AFHomes Platform homepage",
+      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/74330313-cbea-4f78-a800-50f605793fb1.jpg"
     },
     "screenshots": [],
     "url": "https://afhomes-platform.vercel.app",
@@ -45,8 +45,8 @@
       "Business reporting"
     ],
     "image": {
-      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/0789ae27-88f6-4592-b043-0539eba3c805.jpg",
-      "alt": "ZAF ONE sign-in screen"
+      "alt": "ZAF ONE sign-in screen",
+      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/0789ae27-88f6-4592-b043-0539eba3c805.jpg"
     },
     "screenshots": [],
     "url": "https://zafone.vercel.app",
@@ -73,8 +73,8 @@
       "Email notifications"
     ],
     "image": {
-      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/52e17d39-ec1d-4b67-ac76-fbafecbb8548.jpg",
-      "alt": "JA&D Realty homepage"
+      "alt": "JA&D Realty homepage",
+      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/52e17d39-ec1d-4b67-ac76-fbafecbb8548.jpg"
     },
     "screenshots": [],
     "url": "https://jadrealty.vercel.app",
@@ -101,8 +101,8 @@
       "Responsive layout"
     ],
     "image": {
-      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/8f44d881-24d2-4853-87ef-fe9b5973d59f.jpg",
-      "alt": "CleanMyFace homepage"
+      "alt": "CleanMyFace homepage",
+      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/8f44d881-24d2-4853-87ef-fe9b5973d59f.jpg"
     },
     "screenshots": [],
     "url": "https://cleanmyface.vercel.app",
@@ -129,8 +129,8 @@
       "Responsive layout"
     ],
     "image": {
-      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/6f8d42f1-59b9-4bc4-af4f-1dd5e0024256.jpg",
-      "alt": "Leidi Bud Dentals homepage"
+      "alt": "Leidi Bud Dentals homepage",
+      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/6f8d42f1-59b9-4bc4-af4f-1dd5e0024256.jpg"
     },
     "screenshots": [],
     "url": "https://leidibuddentals.vercel.app",
@@ -157,8 +157,8 @@
       "Custom CMS"
     ],
     "image": {
-      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/03f15377-2bcb-4d4a-a7f9-f446339ecb82.jpg",
-      "alt": "Melbourne Photobooth Hire homepage"
+      "alt": "Melbourne Photobooth Hire homepage",
+      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/03f15377-2bcb-4d4a-a7f9-f446339ecb82.jpg"
     },
     "screenshots": [],
     "url": "https://www.melbournephotoboothhire.com.au",
@@ -185,8 +185,8 @@
       "SEO metadata"
     ],
     "image": {
-      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/c382cb59-9651-4263-9a41-5e06eaa13484.jpg",
-      "alt": "Sydney Photobooth Hire homepage"
+      "alt": "Sydney Photobooth Hire homepage",
+      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/c382cb59-9651-4263-9a41-5e06eaa13484.jpg"
     },
     "screenshots": [],
     "url": "https://photoboothsydneyhire.com.au",
@@ -213,8 +213,8 @@
       "Static Astro build"
     ],
     "image": {
-      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/25f1001a-94a0-46cc-85f0-fc34cc4bf050.jpg",
-      "alt": "Shot and Prints homepage"
+      "alt": "Shot and Prints homepage",
+      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/25f1001a-94a0-46cc-85f0-fc34cc4bf050.jpg"
     },
     "screenshots": [],
     "url": "https://shotandprints.com.au",
@@ -241,8 +241,8 @@
       "Responsive design"
     ],
     "image": {
-      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/18a39dac-10a5-4fc5-b557-439b1e613ed8.jpg",
-      "alt": "Moments in Blooms homepage"
+      "alt": "Moments in Blooms homepage",
+      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/18a39dac-10a5-4fc5-b557-439b1e613ed8.jpg"
     },
     "screenshots": [],
     "url": "https://momentsinblooms.com.au",
@@ -269,8 +269,8 @@
       "Responsive layout"
     ],
     "image": {
-      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/99b0fed0-5c58-41a7-98c9-643e94236ef7.jpg",
-      "alt": "San Antonio National High School homepage"
+      "alt": "San Antonio National High School homepage",
+      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/99b0fed0-5c58-41a7-98c9-643e94236ef7.jpg"
     },
     "screenshots": [],
     "url": "https://sanhs301385-edu.vercel.app",
@@ -297,8 +297,8 @@
       "Responsive design"
     ],
     "image": {
-      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/0d29c91c-c2b3-44e6-a74c-b07cde04074c.jpg",
-      "alt": "Classic English homepage"
+      "alt": "Classic English homepage",
+      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/0d29c91c-c2b3-44e6-a74c-b07cde04074c.jpg"
     },
     "screenshots": [],
     "url": "https://classic-english.vercel.app",
@@ -325,8 +325,8 @@
       "Responsive staff layout"
     ],
     "image": {
-      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/76f3d316-2ebf-4aa7-9cb9-24949db27b46.jpg",
-      "alt": "Sabbath School Attendance sign-in screen"
+      "alt": "Sabbath School Attendance sign-in screen",
+      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/76f3d316-2ebf-4aa7-9cb9-24949db27b46.jpg"
     },
     "screenshots": [],
     "url": "https://sabbath-school-attendance-sasda.vercel.app",
@@ -353,8 +353,8 @@
       "Attire and gift guides"
     ],
     "image": {
-      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/0dfb9c87-9a9f-4cfa-9b1d-5fa9b72bdcc3.jpg",
-      "alt": "Azer and Aiza wedding invitation hero"
+      "alt": "Azer and Aiza wedding invitation hero",
+      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/0dfb9c87-9a9f-4cfa-9b1d-5fa9b72bdcc3.jpg"
     },
     "screenshots": [],
     "url": "https://azer-aiza-wedding.vercel.app",
@@ -381,8 +381,8 @@
       "RSVP hand-off"
     ],
     "image": {
-      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/5b447a94-ef2f-4b35-b09b-b88bf6f68049.jpg",
-      "alt": "Harthwel and Khatrina wedding invitation hero"
+      "alt": "Harthwel and Khatrina wedding invitation hero",
+      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/5b447a94-ef2f-4b35-b09b-b88bf6f68049.jpg"
     },
     "screenshots": [],
     "url": "https://harth-and-kath-wedding-invitation.vercel.app",
@@ -409,8 +409,8 @@
       "Food-led photography"
     ],
     "image": {
-      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/d55ba43e-c3fb-4772-a0ef-10ec280b95b5.jpg",
-      "alt": "Dos Cuisine homepage"
+      "alt": "Dos Cuisine homepage",
+      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/d55ba43e-c3fb-4772-a0ef-10ec280b95b5.jpg"
     },
     "screenshots": [],
     "url": "https://dos-cuisine.vercel.app",
@@ -437,8 +437,8 @@
       "Admin CMS"
     ],
     "image": {
-      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/928e6eec-beef-4401-93f4-897f48905d95.jpg",
-      "alt": "Ordacy homepage hero"
+      "alt": "Ordacy homepage hero",
+      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/928e6eec-beef-4401-93f4-897f48905d95.jpg"
     },
     "screenshots": [],
     "url": "https://ordacy.vercel.app",
@@ -446,5 +446,202 @@
     "displayOrder": 16,
     "createdAt": "2026-12-02T00:00:00.000Z",
     "updatedAt": "2026-12-02T10:37:07.998Z"
+  },
+  {
+    "id": "zima-medical",
+    "slug": "zima-medical",
+    "title": "Zima Medical",
+    "icon": "ShieldCheck",
+    "category": "Healthcare",
+    "summary": "A healthcare group site with clinic services, membership plans, and online booking.",
+    "details": "The Zima Medical Group site presents integrative and preventive care, clinic services, membership plans, and online appointment booking across its San Antonio locations. Contributed as an intern/OJT with Monte Carlo Technologies.",
+    "challenge": "Patients needed a clear way to understand services, membership options, and book a visit.",
+    "solution": "A service-led site connects clinic information, membership details, and online booking in one place.",
+    "features": [
+      "Clinic service pages",
+      "Online appointment booking",
+      "Membership plans",
+      "Patient portal",
+      "Telemedicine information"
+    ],
+    "image": {
+      "alt": "Zima Medical homepage",
+      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/40a97994-54ac-472c-b875-4aa0ead285a7.jpg"
+    },
+    "screenshots": [],
+    "url": "https://zimamedical.com/",
+    "isPublished": true,
+    "displayOrder": 17,
+    "createdAt": "2026-12-02T00:00:00.000Z",
+    "updatedAt": "2026-12-02T00:00:00.000Z"
+  },
+  {
+    "id": "easyconsult",
+    "slug": "easyconsult",
+    "title": "EasyConsult",
+    "icon": "Smartphone",
+    "category": "Healthcare",
+    "summary": "A Texas telehealth site for $49 online consults, treatments, and refills.",
+    "details": "EasyConsult by Zima Medical provides asynchronous online medical consults for Texas adults. Patients search treatments, complete a health questionnaire, and request medication refills without audio, video, or insurance. Contributed as an intern/OJT with Monte Carlo Technologies.",
+    "challenge": "Texas adults needed fast access to routine care without video calls or insurance.",
+    "solution": "A simple online flow lets patients choose a treatment, submit a questionnaire, and get a clinician's response.",
+    "features": [
+      "Treatment search",
+      "Online health questionnaire",
+      "Medication refills",
+      "Account and sign-in",
+      "Asynchronous clinician review"
+    ],
+    "image": {
+      "alt": "EasyConsult homepage",
+      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/f26bbb0a-34a4-4516-b1f0-e90454b8bb26.jpg"
+    },
+    "screenshots": [],
+    "url": "https://easyconsult.zimamedical.com/",
+    "isPublished": true,
+    "displayOrder": 18,
+    "createdAt": "2026-12-02T00:00:00.000Z",
+    "updatedAt": "2026-12-02T00:00:00.000Z"
+  },
+  {
+    "id": "ayos-negosyo",
+    "slug": "ayos-negosyo",
+    "title": "AyosNegosyoPH",
+    "icon": "ShoppingCart",
+    "category": "Business platform",
+    "summary": "An all-in-one POS, inventory, payroll, and attendance system for Philippine MSMEs.",
+    "details": "AyosNegosyoPH is a business management suite for Filipino MSMEs, combining POS, sales, inventory, payroll, attendance, and daily email reports with optional POS hardware. Contributed as an intern/OJT with Monte Carlo Technologies.",
+    "challenge": "Small businesses were managing sales, stock, staff, and payroll in separate tools.",
+    "solution": "One system connects point-of-sale, inventory, payroll, attendance, and reporting for growing businesses.",
+    "features": [
+      "POS and sales tracking",
+      "Inventory management",
+      "Payroll and staff attendance",
+      "Daily email reports",
+      "POS hardware options"
+    ],
+    "image": {
+      "alt": "AyosNegosyoPH homepage",
+      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/2856806e-ec04-4e60-86eb-006a3e6bdd5e.jpg"
+    },
+    "screenshots": [],
+    "url": "https://ayosnegosyoph.com/",
+    "isPublished": true,
+    "displayOrder": 19,
+    "createdAt": "2026-12-02T00:00:00.000Z",
+    "updatedAt": "2026-12-02T00:00:00.000Z"
+  },
+  {
+    "id": "lazy-chimp",
+    "slug": "lazy-chimp",
+    "title": "LazyChimp",
+    "icon": "Workflow",
+    "category": "Automotive",
+    "summary": "An online car-selling marketplace that connects sellers with verified dealers.",
+    "details": "LazyChimp helps car owners list a vehicle, receive offers from verified dealers, and choose the best price. The site also offers a free for-sale sign and a dealer directory. Contributed as an intern/OJT with Monte Carlo Technologies.",
+    "challenge": "Private car sellers needed a simpler way to compare dealer offers without managing listings alone.",
+    "solution": "A guided marketplace collects vehicle details, routes them to verified dealers, and lets sellers choose an offer.",
+    "features": [
+      "Vehicle listing",
+      "Verified dealer offers",
+      "Offer selection",
+      "Free for-sale sign",
+      "Dealer directory"
+    ],
+    "image": {
+      "alt": "LazyChimp homepage",
+      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/90fd4a8b-b319-4510-82d0-550eea763b48.jpg"
+    },
+    "screenshots": [],
+    "url": "https://lazychimp.com/",
+    "isPublished": true,
+    "displayOrder": 20,
+    "createdAt": "2026-12-02T00:00:00.000Z",
+    "updatedAt": "2026-12-02T00:00:00.000Z"
+  },
+  {
+    "id": "monte-carlo-south",
+    "slug": "monte-carlo-south",
+    "title": "Monte Carlo South",
+    "icon": "Wrench",
+    "category": "Automotive",
+    "summary": "An auto services site for carwash, painting, mechanical, and body repair.",
+    "details": "Monte Carlo South presents complete auto care under one roof: carwash, auto painting, mechanical services, and body repair. The site includes service details, a quote request flow, and contact information. Contributed as an intern/OJT with Monte Carlo Technologies.",
+    "challenge": "Drivers needed one trusted place for cleaning, painting, mechanical, and body repair work.",
+    "solution": "A service-led site explains each offering and makes requesting a quote straightforward.",
+    "features": [
+      "Carwash and detailing",
+      "Auto painting",
+      "Mechanical services",
+      "Body repair",
+      "Quote requests"
+    ],
+    "image": {
+      "alt": "Monte Carlo South homepage",
+      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/d5d07c6d-1b55-499d-8acc-6c2228add8d1.jpg"
+    },
+    "screenshots": [],
+    "url": "https://montecarlosouth.com/",
+    "isPublished": true,
+    "displayOrder": 21,
+    "createdAt": "2026-12-02T00:00:00.000Z",
+    "updatedAt": "2026-12-02T00:00:00.000Z"
+  },
+  {
+    "id": "tele-urgent-care",
+    "slug": "tele-urgent-care",
+    "title": "TeleUrgentCare",
+    "icon": "Smartphone",
+    "category": "Healthcare",
+    "summary": "An asynchronous telemedicine platform for common conditions and refills.",
+    "details": "TeleUrgentCare provides asynchronous online medical care for common conditions, with a searchable condition catalog, $49 consultations, and medication refills. Contributed as an intern/OJT with Monte Carlo Technologies.",
+    "challenge": "Patients needed timely care for common conditions without waiting for an in-person visit.",
+    "solution": "A guided telehealth flow helps patients find their condition, submit details, and receive care from home.",
+    "features": [
+      "Condition catalog and search",
+      "Online medical consultation",
+      "Medication refills",
+      "Account and sign-in",
+      "Asynchronous care"
+    ],
+    "image": {
+      "alt": "TeleUrgentCare homepage",
+      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/2af873ee-0492-4524-be33-ad012dafe7bf.jpg"
+    },
+    "screenshots": [],
+    "url": "https://staging.teleurgentcare.com/",
+    "isPublished": true,
+    "displayOrder": 22,
+    "createdAt": "2026-12-02T00:00:00.000Z",
+    "updatedAt": "2026-12-02T00:00:00.000Z"
+  },
+  {
+    "id": "qc-system",
+    "slug": "qc-system",
+    "title": "SANHS QC System",
+    "icon": "ClipboardList",
+    "category": "Capstone",
+    "summary": "A capstone quality-control portal for San Antonio National High School equipment.",
+    "details": "A capstone project built for San Antonio National High School: a secure QC portal for monitoring equipment quality, tracking status and history, and generating reports.",
+    "challenge": "The school needed a central way to monitor equipment quality and keep its equipment history organized.",
+    "solution": "A secure portal brings equipment records, status tracking, history, and reports into one dashboard.",
+    "features": [
+      "Secure staff login",
+      "Equipment records",
+      "Status tracking",
+      "Equipment history",
+      "Quality-control reports",
+      "PDF report export"
+    ],
+    "image": {
+      "alt": "SANHS QC System login screen",
+      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/29e9e31b-c8f3-4982-b8d7-6f1430a61de1.jpg"
+    },
+    "screenshots": [],
+    "url": "https://qc-system.vercel.app/",
+    "isPublished": true,
+    "displayOrder": 23,
+    "createdAt": "2026-12-02T00:00:00.000Z",
+    "updatedAt": "2026-12-02T00:00:00.000Z"
   }
 ]
