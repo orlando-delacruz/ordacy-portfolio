@@ -454,7 +454,7 @@
     "icon": "ShieldCheck",
     "category": "Healthcare",
     "summary": "A healthcare group site with clinic services, membership plans, and online booking.",
-    "details": "The Zima Medical Group site presents integrative and preventive care, clinic services, membership plans, and online appointment booking across its San Antonio locations. Contributed as an intern/OJT with Monte Carlo Technologies.",
+    "details": "Orlando Dela Cruz was one of the collaborators on this project during his internship/OJT at Monte Carlo Technologies. The Zima Medical Group site presents integrative and preventive care, clinic services, membership plans, and online appointment booking across its San Antonio locations.",
     "challenge": "Patients needed a clear way to understand services, membership options, and book a visit.",
     "solution": "A service-led site connects clinic information, membership details, and online booking in one place.",
     "features": [
@@ -482,7 +482,7 @@
     "icon": "Smartphone",
     "category": "Healthcare",
     "summary": "A Texas telehealth site for $49 online consults, treatments, and refills.",
-    "details": "EasyConsult by Zima Medical provides asynchronous online medical consults for Texas adults. Patients search treatments, complete a health questionnaire, and request medication refills without audio, video, or insurance. Contributed as an intern/OJT with Monte Carlo Technologies.",
+    "details": "Orlando Dela Cruz was one of the collaborators on this project during his internship/OJT at Monte Carlo Technologies. EasyConsult by Zima Medical provides asynchronous online medical consults for Texas adults. Patients search treatments, complete a health questionnaire, and request medication refills without audio, video, or insurance.",
     "challenge": "Texas adults needed fast access to routine care without video calls or insurance.",
     "solution": "A simple online flow lets patients choose a treatment, submit a questionnaire, and get a clinician's response.",
     "features": [
@@ -510,7 +510,7 @@
     "icon": "ShoppingCart",
     "category": "Business platform",
     "summary": "An all-in-one POS, inventory, payroll, and attendance system for Philippine MSMEs.",
-    "details": "AyosNegosyoPH is a business management suite for Filipino MSMEs, combining POS, sales, inventory, payroll, attendance, and daily email reports with optional POS hardware. Contributed as an intern/OJT with Monte Carlo Technologies.",
+    "details": "Orlando Dela Cruz was one of the collaborators on this project during his internship/OJT at Monte Carlo Technologies. AyosNegosyoPH is a business management suite for Filipino MSMEs, combining POS, sales, inventory, payroll, attendance, and daily email reports with optional POS hardware.",
     "challenge": "Small businesses were managing sales, stock, staff, and payroll in separate tools.",
     "solution": "One system connects point-of-sale, inventory, payroll, attendance, and reporting for growing businesses.",
     "features": [
@@ -538,7 +538,7 @@
     "icon": "Workflow",
     "category": "Automotive",
     "summary": "An online car-selling marketplace that connects sellers with verified dealers.",
-    "details": "LazyChimp helps car owners list a vehicle, receive offers from verified dealers, and choose the best price. The site also offers a free for-sale sign and a dealer directory. Contributed as an intern/OJT with Monte Carlo Technologies.",
+    "details": "Orlando Dela Cruz was one of the collaborators on this project during his internship/OJT at Monte Carlo Technologies. LazyChimp helps car owners list a vehicle, receive offers from verified dealers, and choose the best price. The site also offers a free for-sale sign and a dealer directory.",
     "challenge": "Private car sellers needed a simpler way to compare dealer offers without managing listings alone.",
     "solution": "A guided marketplace collects vehicle details, routes them to verified dealers, and lets sellers choose an offer.",
     "features": [
@@ -566,7 +566,7 @@
     "icon": "Wrench",
     "category": "Automotive",
     "summary": "An auto services site for carwash, painting, mechanical, and body repair.",
-    "details": "Monte Carlo South presents complete auto care under one roof: carwash, auto painting, mechanical services, and body repair. The site includes service details, a quote request flow, and contact information. Contributed as an intern/OJT with Monte Carlo Technologies.",
+    "details": "Orlando Dela Cruz was one of the collaborators on this project during his internship/OJT at Monte Carlo Technologies. Monte Carlo South presents complete auto care under one roof: carwash, auto painting, mechanical services, and body repair. The site includes service details, a quote request flow, and contact information.",
     "challenge": "Drivers needed one trusted place for cleaning, painting, mechanical, and body repair work.",
     "solution": "A service-led site explains each offering and makes requesting a quote straightforward.",
     "features": [
@@ -594,7 +594,7 @@
     "icon": "Smartphone",
     "category": "Healthcare",
     "summary": "An asynchronous telemedicine platform for common conditions and refills.",
-    "details": "TeleUrgentCare provides asynchronous online medical care for common conditions, with a searchable condition catalog, $49 consultations, and medication refills. Contributed as an intern/OJT with Monte Carlo Technologies.",
+    "details": "Orlando Dela Cruz was one of the collaborators on this project during his internship/OJT at Monte Carlo Technologies. TeleUrgentCare provides asynchronous online medical care for common conditions, with a searchable condition catalog, $49 consultations, and medication refills.",
     "challenge": "Patients needed timely care for common conditions without waiting for an in-person visit.",
     "solution": "A guided telehealth flow helps patients find their condition, submit details, and receive care from home.",
     "features": [
@@ -622,7 +622,7 @@
     "icon": "ClipboardList",
     "category": "Capstone",
     "summary": "A capstone quality-control portal for San Antonio National High School equipment.",
-    "details": "A capstone project built for San Antonio National High School: a secure QC portal for monitoring equipment quality, tracking status and history, and generating reports.",
+    "details": "Orlando Dela Cruz was one of the collaborators on this capstone project. A secure QC portal built for San Antonio National High School, used to monitor equipment quality, track status and history, and generate reports.",
     "challenge": "The school needed a central way to monitor equipment quality and keep its equipment history organized.",
     "solution": "A secure portal brings equipment records, status tracking, history, and reports into one dashboard.",
     "features": [
