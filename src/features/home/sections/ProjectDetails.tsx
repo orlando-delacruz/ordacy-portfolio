@@ -30,6 +30,7 @@ export function ProjectDetails({
       returnFocusTo={returnFocusTo}
       size="lg"
       scrollBody
+      hideClose
       feature={{
         icon: <ProjectIcon size={24} strokeWidth={2} aria-hidden="true" />,
         subtitle: project.category,

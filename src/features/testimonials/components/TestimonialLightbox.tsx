@@ -56,7 +56,6 @@ export function TestimonialLightbox({
         icon: (
           <MessageSquareQuote size={24} strokeWidth={2} aria-hidden="true" />
         ),
-        subtitle: 'Shared with permission',
       }}
     >
       <S.Content>

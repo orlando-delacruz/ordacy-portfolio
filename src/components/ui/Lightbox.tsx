@@ -21,6 +21,8 @@ type LightboxProps = {
   feature?: { icon: ReactNode; subtitle?: string }
   /** Keep the feature header fixed and scroll the body instead of the dialog. */
   scrollBody?: boolean
+  /** Hide the close control; the dialog still closes on backdrop or Escape. */
+  hideClose?: boolean
 }
 
 export function Lightbox({
@@ -34,6 +36,7 @@ export function Lightbox({
   size = 'md',
   feature,
   scrollBody = false,
+  hideClose = false,
 }: LightboxProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
@@ -108,7 +111,7 @@ export function Lightbox({
     }
   }, [returnFocusTo])
 
-  const closeButton = (
+  const closeButton = hideClose ? null : (
     <S.CloseButton
       ref={closeButtonRef}
       type="button"
