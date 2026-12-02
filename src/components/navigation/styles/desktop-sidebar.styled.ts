@@ -1,7 +1,17 @@
 import { Link, NavLink } from 'react-router-dom'
-import styled from 'styled-components'
+import styled, { keyframes } from 'styled-components'
 import * as nav from './navigation.styled'
 import { sidebarWidths } from '../navigation'
+
+const hintBounce = keyframes`
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+`
 
 export const Sidebar = styled.aside<{ $collapsed: boolean }>`
   position: fixed;
@@ -118,16 +128,8 @@ export const BrandName = styled.span`
   }
 `
 
-export const Tagline = styled.span`
-  max-width: 12rem;
-  margin-top: ${({ theme }) => theme.spacing.xs};
-  color: ${({ theme }) => theme.colors.text.secondary};
-  font-size: ${({ theme }) => theme.typography.fontSizes.sm};
-  line-height: ${({ theme }) => theme.typography.lineHeights.relaxed};
-  text-align: center;
-`
-
 export const Markets = styled.span`
+  margin-top: ${({ theme }) => theme.spacing.xs};
   color: ${({ theme }) => theme.colors.text.secondary};
   font-size: ${({ theme }) => theme.typography.fontSizes.xs};
   letter-spacing: 0.02em;
@@ -195,6 +197,67 @@ export const NavScroll = styled.div`
   &::-webkit-scrollbar {
     display: none;
   }
+`
+
+export const HintRow = styled.div`
+  display: grid;
+  flex: none;
+  min-height: 3rem;
+  place-items: center;
+`
+
+export const ScrollHint = styled.button`
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid ${({ theme }) => theme.colors.border.default};
+  border-radius: ${({ theme }) => theme.radii.round};
+  background: ${({ theme }) => theme.colors.surface.default};
+  color: ${({ theme }) => theme.colors.text.accent};
+  cursor: pointer;
+  transition:
+    border-color ${({ theme }) => theme.transitions.base},
+    background ${({ theme }) => theme.transitions.base},
+    color ${({ theme }) => theme.transitions.base};
+
+  &:hover {
+    border-color: ${({ theme }) => theme.colors.text.accent};
+    background: ${({ theme }) => theme.colors.surface.subtle};
+  }
+
+  &:focus-visible {
+    outline: 2px solid ${({ theme }) => theme.colors.border.focus};
+    outline-offset: 2px;
+  }
+`
+
+export const ScrollHintIcon = styled.span`
+  display: grid;
+  place-items: center;
+  animation: ${hintBounce} 1.4s ease-in-out infinite;
+
+  ${ScrollHint}:hover &,
+  ${ScrollHint}:focus-visible & {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+`
+
+export const SidebarFooter = styled.footer<{ $collapsed: boolean }>`
+  display: ${({ $collapsed }) => ($collapsed ? 'none' : 'block')};
+  flex: none;
+  margin-top: ${({ theme }) => theme.spacing.xs};
+  padding-top: ${({ theme }) => theme.spacing.md};
+  border-top: 1px solid ${({ theme }) => theme.colors.border.default};
+  color: ${({ theme }) => theme.colors.text.secondary};
+  font-size: ${({ theme }) => theme.typography.fontSizes.xs};
+  line-height: ${({ theme }) => theme.typography.lineHeights.normal};
+  text-align: center;
 `
 
 export const Nav = styled.nav`

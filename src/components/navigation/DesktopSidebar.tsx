@@ -1,3 +1,5 @@
+import { useLayoutEffect, useRef, useState } from 'react'
+import { ChevronDown } from 'lucide-react'
 import { resolveSocialLinks, site, socialPlatforms } from '@/data'
 import type { NavigationItem } from './navigation'
 import { primaryNavItems, secondaryNavItems } from './navigation'
@@ -15,6 +17,46 @@ export function DesktopSidebar({ collapsed }: DesktopSidebarProps) {
     const href = socials[id].trim()
     return href ? [{ id, label, href }] : []
   })
+  const navScrollRef = useRef<HTMLDivElement>(null)
+  const [hasMoreLinks, setHasMoreLinks] = useState(false)
+  const year = new Date().getFullYear()
+
+  useLayoutEffect(() => {
+    const scroll = navScrollRef.current
+    if (!scroll) return
+
+    let cancelled = false
+    const update = () => {
+      if (cancelled) return
+      setHasMoreLinks(
+        scroll.scrollHeight - scroll.scrollTop - scroll.clientHeight > 2,
+      )
+    }
+
+    update()
+    scroll.addEventListener('scroll', update, { passive: true })
+    const observer = new ResizeObserver(update)
+    observer.observe(scroll)
+    window.addEventListener('resize', update)
+    document.fonts?.ready.then(update).catch(() => {})
+
+    return () => {
+      cancelled = true
+      scroll.removeEventListener('scroll', update)
+      observer.disconnect()
+      window.removeEventListener('resize', update)
+    }
+  }, [])
+
+  const scrollMore = () => {
+    const scroll = navScrollRef.current
+    if (!scroll) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    scroll.scrollTo({
+      top: scroll.scrollHeight,
+      behavior: reduce ? 'auto' : 'smooth',
+    })
+  }
 
   const renderItem = (item: NavigationItem) => {
     const Icon = item.icon
@@ -55,7 +97,6 @@ export function DesktopSidebar({ collapsed }: DesktopSidebarProps) {
             <S.BrandName>
               <Wordmark />
             </S.BrandName>
-            {site.tagline && <S.Tagline>{site.tagline}</S.Tagline>}
             {site.markets.length > 0 && (
               <S.Markets>{site.markets.join(' · ')}</S.Markets>
             )}
@@ -87,7 +128,7 @@ export function DesktopSidebar({ collapsed }: DesktopSidebarProps) {
         </S.SocialNav>
       )}
 
-      <S.NavScroll data-intro-reveal="rail-nav">
+      <S.NavScroll ref={navScrollRef} data-intro-reveal="rail-nav">
         <S.NavDivider $collapsed={collapsed} />
 
         <S.Nav id="desktop-primary-navigation" aria-label="Primary navigation">
@@ -99,6 +140,25 @@ export function DesktopSidebar({ collapsed }: DesktopSidebarProps) {
           {secondaryNavItems.map(renderItem)}
         </S.Nav>
       </S.NavScroll>
+
+      <S.HintRow>
+        {hasMoreLinks && (
+          <S.ScrollHint
+            type="button"
+            aria-label="Scroll for more navigation links"
+            title="More navigation links"
+            onClick={scrollMore}
+          >
+            <S.ScrollHintIcon aria-hidden="true">
+              <ChevronDown size={20} strokeWidth={2} />
+            </S.ScrollHintIcon>
+          </S.ScrollHint>
+        )}
+      </S.HintRow>
+
+      <S.SidebarFooter $collapsed={collapsed}>
+        © {year} Ordacy. All rights reserved.
+      </S.SidebarFooter>
     </S.Sidebar>
   )
 }
