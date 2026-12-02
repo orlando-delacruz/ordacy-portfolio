@@ -434,7 +434,10 @@ export const CloseButton = styled.button<{ $bare?: boolean; $banner?: boolean }>
     `}
 `
 
-export const Body = styled.div<{ $feature?: boolean }>`
+export const Body = styled.div<{
+  $feature?: boolean
+  $scrollBody?: boolean
+}>`
   display: grid;
   place-items: center;
   padding: ${({ theme }) => theme.spacing.lg};
@@ -447,5 +450,18 @@ export const Body = styled.div<{ $feature?: boolean }>`
       min-height: 0;
       padding: 0;
       overflow: hidden;
+    `}
+
+  ${({ $scrollBody, theme }) =>
+    $scrollBody &&
+    css`
+      display: block;
+      min-height: 0;
+      padding: ${theme.spacing.lg};
+      overflow: auto;
+
+      @media (min-width: ${theme.breakpoints.md}) {
+        padding: ${theme.spacing.lg} ${theme.spacing.xl};
+      }
     `}
 `

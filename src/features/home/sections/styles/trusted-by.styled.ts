@@ -2,10 +2,29 @@ import styled, { css } from 'styled-components'
 
 const hoverCapable = '@media (hover: hover)'
 
-const selectedTile = css`
-  background: ${({ theme }) => theme.colors.brand.white};
-  color: ${({ theme }) => theme.colors.brand.navy};
-  transform: translateY(-2px);
+const hoverTile = css`
+  border-color: color-mix(
+    in srgb,
+    var(--accent) 42%,
+    ${({ theme }) => theme.colors.border.default}
+  );
+  background:
+    radial-gradient(
+      120% 130% at 50% 0%,
+      color-mix(in srgb, var(--accent) 18%, transparent),
+      transparent 64%
+    ),
+    linear-gradient(
+      145deg,
+      color-mix(
+        in srgb,
+        var(--accent) 9%,
+        ${({ theme }) => theme.colors.surface.default}
+      ),
+      ${({ theme }) => theme.colors.surface.default}
+    );
+  color: ${({ theme }) => theme.colors.text.primary};
+  transform: translateY(-4px);
 `
 
 export const Row = styled.ul`
@@ -48,8 +67,9 @@ export const Item = styled.li<{ $index: number }>`
   }
 `
 
-export const Tile = styled.button<{ $accent?: string }>`
-  --accent: ${({ $accent }) => $accent ?? 'currentColor'};
+export const Tile = styled.div<{ $accent?: string }>`
+  --accent: ${({ $accent, theme }) =>
+    $accent ?? theme.colors.brand.primary};
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -58,41 +78,27 @@ export const Tile = styled.button<{ $accent?: string }>`
   max-width: 100%;
   min-width: 0;
   padding: 12px 16px;
-  border: 0;
+  border: 1px solid transparent;
   border-radius: ${({ theme }) => theme.radii.md};
   background: transparent;
   color: ${({ theme }) => theme.colors.text.secondary};
-  font: inherit;
   text-align: center;
-  cursor: pointer;
-  appearance: none;
   transition:
     background ${({ theme }) => theme.transitions.base},
+    border-color ${({ theme }) => theme.transitions.base},
     color ${({ theme }) => theme.transitions.base},
     transform ${({ theme }) => theme.transitions.base};
 
   ${hoverCapable} {
     &:hover {
-      ${selectedTile}
+      ${hoverTile}
     }
-  }
-
-  &[aria-pressed='true'] {
-    ${selectedTile}
-  }
-
-  &:focus-visible {
-    outline: 2px solid ${({ theme }) => theme.colors.border.focus};
-    outline-offset: 4px;
-    ${selectedTile}
   }
 
   @media (prefers-reduced-motion: reduce) {
     transition: none;
 
-    &:hover,
-    &:focus-visible,
-    &[aria-pressed='true'] {
+    &:hover {
       transform: none;
     }
   }
@@ -107,7 +113,8 @@ const logoBase = css`
   opacity: 0.65;
   transition:
     filter ${({ theme }) => theme.transitions.base},
-    opacity ${({ theme }) => theme.transitions.base};
+    opacity ${({ theme }) => theme.transitions.base},
+    transform ${({ theme }) => theme.transitions.base};
 
   ${({ theme }) =>
     theme.mode === 'dark' &&
@@ -120,21 +127,16 @@ const logoBase = css`
     ${Tile}:hover & {
       filter: none;
       opacity: 1;
+      transform: translateY(-1px) scale(1.02);
     }
-  }
-
-  ${Tile}[aria-pressed='true'] & {
-    filter: none;
-    opacity: 1;
-  }
-
-  ${Tile}:focus-visible & {
-    filter: none;
-    opacity: 1;
   }
 
   @media (prefers-reduced-motion: reduce) {
     transition: none;
+
+    ${Tile}:hover & {
+      transform: none;
+    }
   }
 `
 
@@ -168,13 +170,5 @@ export const WordmarkAccent = styled.span`
     ${Tile}:hover & {
       color: var(--accent);
     }
-  }
-
-  ${Tile}[aria-pressed='true'] & {
-    color: var(--accent);
-  }
-
-  ${Tile}:focus-visible & {
-    color: var(--accent);
   }
 `

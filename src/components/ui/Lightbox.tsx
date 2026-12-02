@@ -19,6 +19,8 @@ type LightboxProps = {
   size?: 'md' | 'sm' | 'lg'
   /** Branded banner header: icon tile, subtitle, and wave ribbons. */
   feature?: { icon: ReactNode; subtitle?: string }
+  /** Keep the feature header fixed and scroll the body instead of the dialog. */
+  scrollBody?: boolean
 }
 
 export function Lightbox({
@@ -31,6 +33,7 @@ export function Lightbox({
   caption,
   size = 'md',
   feature,
+  scrollBody = false,
 }: LightboxProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
@@ -190,7 +193,9 @@ export function Lightbox({
           {closeButton}
         </S.Header>
       )}
-      <S.Body $feature={!!feature}>{children}</S.Body>
+      <S.Body $feature={!!feature} $scrollBody={scrollBody}>
+        {children}
+      </S.Body>
     </S.Dialog>,
     document.body,
   )

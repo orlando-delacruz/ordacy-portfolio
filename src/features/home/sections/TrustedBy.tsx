@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { Section } from '@/components/ui/Section'
 import { sectionCopy } from '@/data'
 import { useRevealOnce } from '@/hooks/useRevealOnce'
@@ -17,10 +16,9 @@ function WordmarkText({ text }: { text: string }) {
   )
 }
 
-/** Real client logos, monochrome until hover or keyboard focus. */
+/** Real client logos, monochrome until the tile is hovered. */
 export function TrustedBy() {
   const [rowRef, revealed] = useRevealOnce<HTMLUListElement>(0.2)
-  const [active, setActive] = useState<string | null>(null)
 
   if (trustedBrands.length === 0) return null
 
@@ -29,17 +27,7 @@ export function TrustedBy() {
       <S.Row ref={rowRef} data-revealed={revealed || undefined}>
         {trustedBrands.map((brand, index) => (
           <S.Item key={brand.name} $index={index}>
-            <S.Tile
-              type="button"
-              aria-label={`${brand.name} logo`}
-              aria-pressed={active === brand.name}
-              onClick={() =>
-                setActive((current) =>
-                  current === brand.name ? null : brand.name,
-                )
-              }
-              $accent={brand.accent}
-            >
+            <S.Tile $accent={brand.accent}>
               {brand.image && (
                 <S.Logo
                   src={brand.image.src}

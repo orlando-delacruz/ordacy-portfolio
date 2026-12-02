@@ -17,6 +17,7 @@ export function ProjectDetails({
   returnFocusTo,
 }: ProjectDetailsProps) {
   const [selectedShot, setSelectedShot] = useState(0)
+  const ProjectIcon = project.icon
   // Gallery starts with the thumbnail, followed by the extra screenshots.
   const gallery = [project.image, ...project.screenshots]
   const activeShot = gallery[selectedShot] ?? project.image
@@ -27,6 +28,12 @@ export function ProjectDetails({
       closeLabel="Close project details"
       onClose={onClose}
       returnFocusTo={returnFocusTo}
+      size="lg"
+      scrollBody
+      feature={{
+        icon: <ProjectIcon size={24} strokeWidth={2} aria-hidden="true" />,
+        subtitle: project.category,
+      }}
     >
       <S.Detail>
         <S.DetailGallery>
@@ -66,9 +73,8 @@ export function ProjectDetails({
         </S.DetailGallery>
 
         <S.DetailContent>
-          <S.DetailCategory>{project.category}</S.DetailCategory>
           {/* Same description as the project card. */}
-          <S.DetailText>{project.summary}</S.DetailText>
+          <S.DetailSummary>{project.summary}</S.DetailSummary>
 
           {project.details && <S.DetailText>{project.details}</S.DetailText>}
 

@@ -591,7 +591,9 @@ export const DetailActions = styled.div`
   flex-wrap: wrap;
   gap: ${({ theme }) => theme.spacing.sm};
   width: 100%;
-  padding-top: ${({ theme }) => theme.spacing.sm};
+  margin-top: ${({ theme }) => theme.spacing.sm};
+  padding-top: ${({ theme }) => theme.spacing.md};
+  border-top: 1px solid ${({ theme }) => theme.colors.border.default};
 
   & > * {
     flex: 1 1 auto;
@@ -688,6 +690,7 @@ export const Detail = styled.div`
 export const DetailMedia = styled.div`
   overflow: hidden;
   aspect-ratio: 16 / 10;
+  border: 1px solid ${({ theme }) => theme.colors.border.default};
   border-radius: ${({ theme }) => theme.radii.md};
   background: ${({ theme }) => theme.colors.background.subtle};
 `
@@ -696,20 +699,29 @@ export const DetailGallery = styled.div`
   display: grid;
   gap: ${({ theme }) => theme.spacing.sm};
   min-width: 0;
-`
-
-export const DetailThumbs = styled.div`
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: ${({ theme }) => theme.spacing.sm};
 
   @media (min-width: ${({ theme }) => theme.breakpoints.md}) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    position: sticky;
+    top: 0;
+    align-self: start;
   }
 `
 
+export const DetailThumbs = styled.div`
+  display: flex;
+  flex-wrap: nowrap;
+  gap: ${({ theme }) => theme.spacing.sm};
+  padding-bottom: ${({ theme }) => theme.spacing.xs};
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  scrollbar-color: ${({ theme }) => theme.colors.border.default} transparent;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+`
+
 export const DetailThumb = styled.button<{ $active: boolean }>`
-  width: 100%;
+  flex: 0 0 clamp(6rem, 22vw, 8rem);
   min-width: 0;
   padding: 0;
   overflow: hidden;
@@ -720,6 +732,7 @@ export const DetailThumb = styled.button<{ $active: boolean }>`
   border-radius: ${({ theme }) => theme.radii.sm};
   background: ${({ theme }) => theme.colors.background.subtle};
   opacity: ${({ $active }) => ($active ? 1 : 0.7)};
+  scroll-snap-align: start;
   cursor: pointer;
   transition:
     opacity ${({ theme }) => theme.transitions.fast},
@@ -743,10 +756,11 @@ export const DetailContent = styled.div`
   gap: ${({ theme }) => theme.spacing.md};
 `
 
-export const DetailCategory = styled.span`
-  color: ${({ theme }) => theme.colors.text.accent};
-  font-size: ${({ theme }) => theme.typography.fontSizes.sm};
-  font-weight: ${({ theme }) => theme.typography.fontWeights.semibold};
+export const DetailSummary = styled.p`
+  margin: 0;
+  color: ${({ theme }) => theme.colors.text.primary};
+  font-size: ${({ theme }) => theme.typography.fontSizes.lg};
+  line-height: ${({ theme }) => theme.typography.lineHeights.relaxed};
 `
 
 export const DetailText = styled.p`

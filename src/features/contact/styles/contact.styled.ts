@@ -321,53 +321,6 @@ export const StepText = styled.p`
   line-height: ${({ theme }) => theme.typography.lineHeights.normal};
 `
 
-/* ---------- Assurances ---------- */
-
-export const Assurances = styled.ul`
-  display: grid;
-  gap: ${({ theme }) => theme.spacing.md};
-  margin: 0;
-  padding: 0;
-  list-style: none;
-
-  @media (min-width: ${({ theme }) => theme.breakpoints.sm}) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0;
-  }
-`
-
-export const Assurance = styled.li`
-  display: flex;
-  align-items: center;
-  gap: ${({ theme }) => theme.spacing.sm};
-  min-width: 0;
-  color: ${({ theme }) => theme.colors.text.primary};
-  font-size: ${({ theme }) => theme.typography.fontSizes.sm};
-  font-weight: ${({ theme }) => theme.typography.fontWeights.bold};
-  line-height: 1.3;
-
-  svg {
-    flex-shrink: 0;
-    color: ${({ theme }) => theme.colors.text.accent};
-  }
-
-  @media (min-width: ${({ theme }) => theme.breakpoints.sm}) {
-    padding-inline: ${({ theme }) => theme.spacing.md};
-
-    &:first-child {
-      padding-left: 0;
-    }
-
-    &:last-child {
-      padding-right: 0;
-    }
-
-    & + & {
-      border-left: 1px solid ${({ theme }) => theme.colors.border.default};
-    }
-  }
-`
-
 /* ---------- Callout ---------- */
 
 export const Callout = styled.div`

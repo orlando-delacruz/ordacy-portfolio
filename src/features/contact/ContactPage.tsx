@@ -1,14 +1,11 @@
 import {
   CalendarDays,
   ClipboardCheck,
+  FolderKanban,
   Headset,
-  MessagesSquare,
   Phone,
   Rocket,
-  ShieldCheck,
   Tag,
-  Users,
-  Zap,
 } from 'lucide-react'
 import { PageState } from '@/components/state/PageState'
 import { usePublicPreviewState } from '@/components/state/usePublicPreviewState'
@@ -16,7 +13,6 @@ import { PageHero } from '@/components/ui/PageHero'
 import { SectionHead } from '@/components/ui/SectionHead'
 import { ClosingCta } from '@/components/ui/ClosingCta'
 import * as Hero from '@/components/ui/styles/page-hero.styled'
-import { PrimaryAnchor } from '@/components/ui/styles/buttons.styled'
 import { closingCta, getSection, pageHeader, seo } from '@/data'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { useScrollReveal } from '@/hooks/useScrollReveal'
@@ -26,23 +22,20 @@ import * as S from './styles/contact.styled'
 
 const header = pageHeader('contact')
 const nextSteps = getSection('contact', 'next-steps')
-const assurances = getSection('contact', 'assurances')
 const callout = getSection('contact', 'callout')
 const cta = closingCta('contact', 'cta')
 
 // The H1's second line renders in teal; everything before it stays white.
 const ACCENT_PHRASE = 'your project.'
 
-// Steps and assurances draw their icons by position, matching the copy order.
+// Steps draw their icons by position, matching the copy order.
 const stepIcons = [Rocket, ClipboardCheck, CalendarDays]
-const assuranceIcons = [ShieldCheck, Zap, Users]
 
 export function ContactPage() {
   usePageMeta(seo.contact)
   useScrollReveal()
   const preview = usePublicPreviewState()
   const previewSuccess = preview === 'success'
-  const hideInquiryAction = preview === 'empty' || preview === 'error'
 
   const hero = (
     <PageHero
@@ -54,12 +47,10 @@ export function ContactPage() {
       description={header.description}
       actions={
         <>
-          {!hideInquiryAction && (
-            <PrimaryAnchor href="#inquiry-form">
-              <MessagesSquare size={18} strokeWidth={2} aria-hidden="true" />
-              Send inquiry
-            </PrimaryAnchor>
-          )}
+          <Hero.PrimaryButton to="/projects">
+            <FolderKanban size={18} strokeWidth={2} aria-hidden="true" />
+            View Projects
+          </Hero.PrimaryButton>
           <Hero.GhostButton to="/pricing">
             <Tag size={18} strokeWidth={2} aria-hidden="true" />
             View pricing
@@ -98,20 +89,6 @@ export function ContactPage() {
               )
             })}
           </S.Steps>
-
-          {assurances.items && (
-            <S.Assurances>
-              {assurances.items.map((item, index) => {
-                const Icon = assuranceIcons[index] ?? ShieldCheck
-                return (
-                  <S.Assurance key={item.title}>
-                    <Icon size={28} strokeWidth={1.75} aria-hidden="true" />
-                    {item.title}
-                  </S.Assurance>
-                )
-              })}
-            </S.Assurances>
-          )}
 
           <S.Callout>
             <S.CalloutIcon aria-hidden="true">

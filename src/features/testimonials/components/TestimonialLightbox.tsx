@@ -1,4 +1,9 @@
-import { ChevronLeft, ChevronRight, Star } from 'lucide-react'
+import {
+  ChevronLeft,
+  ChevronRight,
+  MessageSquareQuote,
+  Star,
+} from 'lucide-react'
 import { useEffect } from 'react'
 import { Lightbox } from '@/components/ui/Lightbox'
 import type { Testimonial } from '@/data'
@@ -46,6 +51,13 @@ export function TestimonialLightbox({
       closeLabel="Close testimonial"
       onClose={onClose}
       returnFocusTo={returnFocusTo}
+      scrollBody
+      feature={{
+        icon: (
+          <MessageSquareQuote size={24} strokeWidth={2} aria-hidden="true" />
+        ),
+        subtitle: 'Shared with permission',
+      }}
     >
       <S.Content>
         {testimonial.rating !== null && (

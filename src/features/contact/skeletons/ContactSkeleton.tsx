@@ -13,7 +13,6 @@ import {
 import * as S from '../styles/contact.styled'
 
 const steps = ['one', 'two', 'three']
-const assurances = ['one', 'two', 'three']
 
 /**
  * Contact page skeleton: hero, inquiry card, next-steps aside and closing CTA.
@@ -47,15 +46,6 @@ export function ContactSkeleton() {
               </S.Step>
             ))}
           </S.Steps>
-
-          <S.Assurances>
-            {assurances.map((assurance) => (
-              <S.Assurance key={assurance}>
-                <SkeletonCircle $size="1.75rem" />
-                <SkeletonLine $w="70%" $h="0.75rem" />
-              </S.Assurance>
-            ))}
-          </S.Assurances>
 
           <S.Callout>
             <SkeletonBlock $w="3rem" $h="3rem" />
