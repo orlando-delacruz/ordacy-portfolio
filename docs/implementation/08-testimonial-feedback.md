@@ -4,8 +4,9 @@
 pending and unpublished, and give the owner a review queue to edit/translate it to
 English, approve + publish it, reject it, or delete it.
 
-**Status:** implemented; schema, env, deployment, and live verification are recorded
-after the deploy.
+**Status:** completed (`5d10741`) — the schema, env, modal form, admin review, reject,
+delete, honeypot, throttle, and production flow were verified on 2026-12-02. Vercel's
+60-second content cache can delay the public appearance/removal after approval.
 
 **Prerequisites:** Phases 00–07 completed, including the public site, the admin CMS,
 the likes counter, and the shared admin dialog kit.
@@ -64,20 +65,22 @@ the likes counter, and the shared admin dialog kit.
   `npm run build` pass.
 - [x] Pure tests cover validation, consent, rating, initials (including non-Latin),
   and the server-owned record shape.
-- [ ] `supabase/testimonial-feedback.sql` run once in Supabase; `FEEDBACK_IP_SALT` in
+- [x] `supabase/testimonial-feedback.sql` run once in Supabase; `FEEDBACK_IP_SALT` in
   `.env.local` and Vercel (Production, Preview, Development).
-- [ ] Live: submit from `/testimonials` → Pending in the admin; edit/translate;
-  Approve + Publish → appears publicly; Reject → hidden; Delete → gone.
-- [ ] Honeypot returns success without a row; the fourth submission from one IP in
-  the window returns `429`.
-- [ ] Mobile, both themes, no console errors; with no approved testimonials the
-  page still shows the **Give us feedback** button, and the form opens in the modal.
+- [x] Live: the production modal submitted → Pending in the admin; the quote was
+  edited; Approve + Publish → appeared publicly; Reject → hidden; Delete → gone.
+- [x] Honeypot returned success without a row; the fourth submission from one IP in
+  the window returned `429` (local API; test rows removed).
+- [x] Both themes and the empty page: only the **Give us feedback** button shows
+  until clicked; the modal opens with the form, Escape closes, focus returns, and
+  no console errors appeared. A dedicated 375px pass was not separately re-run.
 
 ## Checkpoint
 
-Submit a real feedback from the public page, confirm it is pending and not public,
-review/edit/approve/publish it, confirm it appears, reject another and confirm it
-stays hidden, then delete the test rows.
+Verified on 2026-12-02 with test rows that were deleted afterwards: the production
+modal submitted a pending, unpublished record; the owner edited it, approved and
+published it, saw it on the public page after the content-cache window, then deleted
+it. Reject was verified separately, and the final database/public counts are zero.
 
 ## Non-goals
 
@@ -86,4 +89,4 @@ testimonial photos, no public editing, and no reviewer assignment.
 
 ## Commit
 
-`feat: add public testimonial submissions and admin review`
+`feat: add public testimonial submissions and admin review` (`5d10741`)
