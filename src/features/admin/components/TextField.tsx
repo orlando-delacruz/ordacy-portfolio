@@ -62,6 +62,8 @@ export function TextField({
     placeholder,
     $invalid: !!error,
     'aria-invalid': !!error,
+    // The form validates on submit (noValidate), so the attribute is advisory.
+    'aria-required': required || undefined,
     'aria-describedby': describedBy,
     onInput: softLimit
       ? (event: { currentTarget: { value: string } }) =>

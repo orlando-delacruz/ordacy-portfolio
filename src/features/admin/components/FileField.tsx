@@ -9,6 +9,7 @@ import {
   uploadFile,
 } from '@/services/uploads'
 import type { UploadFolder } from '@/services/uploads'
+import { useUploadActivity } from './upload-activity'
 import * as F from './styles/form.styled'
 import * as S from './styles/file-field.styled'
 import * as U from './styles/admin-ui.styled'
@@ -55,9 +56,22 @@ export function FileField({
 }: FileFieldProps) {
   const hiddenRef = useRef<HTMLInputElement>(null)
   const pickerRef = useRef<HTMLInputElement>(null)
+  const uploadActivity = useUploadActivity()
   const [current, setCurrent] = useState(defaultValue ?? '')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const hintId = `${name}-hint`
+  const errorId = `${name}-error`
+  const describedBy =
+    [
+      !hideHint ? hintId : '',
+      error || formError ? errorId : '',
+    ]
+      .filter(Boolean)
+      .join(' ') || undefined
+  const actionLabel = `${
+    busy ? 'Uploading' : current ? 'Replace' : 'Upload'
+  } ${label}${required ? ', required' : optional ? ', optional' : ''}`
 
   const update = (value: string) => {
     setCurrent(value)
@@ -88,6 +102,7 @@ export function FileField({
 
     setError('')
     setBusy(true)
+    uploadActivity?.beginUpload()
     try {
       update(await uploadFile(file, folder))
     } catch (uploadError) {
@@ -95,6 +110,7 @@ export function FileField({
         uploadError instanceof Error ? uploadError.message : 'Upload failed.',
       )
     } finally {
+      uploadActivity?.endUpload()
       setBusy(false)
     }
   }
@@ -144,6 +160,8 @@ export function FileField({
           <S.Actions>
             <U.SecondaryAction
               type="button"
+              aria-label={actionLabel}
+              aria-describedby={describedBy}
               onClick={() => pickerRef.current?.click()}
               disabled={busy}
             >
@@ -154,6 +172,7 @@ export function FileField({
               <U.IconButton
                 type="button"
                 $danger
+                $lg
                 aria-label={`Remove ${label}`}
                 onClick={() => update('')}
                 disabled={busy}
@@ -163,7 +182,9 @@ export function FileField({
             )}
           </S.Actions>
           {!hideHint && (
-            <F.Hint>{hint ?? (isPdf ? RESUME_HINT : IMAGE_HINT)}</F.Hint>
+            <F.Hint id={hintId}>
+              {hint ?? (isPdf ? RESUME_HINT : IMAGE_HINT)}
+            </F.Hint>
           )}
         </S.MediaInfo>
       </S.MediaCard>
@@ -175,7 +196,7 @@ export function FileField({
         onChange={onPick}
       />
       {(error || formError) && (
-        <F.ErrorText role="alert">
+        <F.ErrorText id={errorId} role="alert">
           <CircleAlert size={14} strokeWidth={2.25} aria-hidden="true" />
           {error || formError}
         </F.ErrorText>

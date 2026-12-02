@@ -606,6 +606,7 @@ export function FaqsAdminPage() {
                         <span>
                           Icon
                           <F.Required aria-hidden="true">*</F.Required>
+                          <F.SrOnly>required</F.SrOnly>
                         </span>
                       </F.Label>
                       <IconSelect

@@ -299,6 +299,7 @@ function ProjectFields({ record, errors, categories }: ProjectFieldsProps) {
                 <span>
                   Type
                   <F.Required aria-hidden="true">*</F.Required>
+                  <F.SrOnly>required</F.SrOnly>
                 </span>
               </F.Label>
               <Dropdown
@@ -334,6 +335,7 @@ function ProjectFields({ record, errors, categories }: ProjectFieldsProps) {
                 <span>
                   Category icon
                   <F.Required aria-hidden="true">*</F.Required>
+                  <F.SrOnly>required</F.SrOnly>
                 </span>
               </F.Label>
               <IconSelect id="project-icon" name="icon" defaultValue={record?.icon ?? 'FolderKanban'} />

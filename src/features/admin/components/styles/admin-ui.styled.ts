@@ -137,12 +137,16 @@ export const Count = styled.p`
 
 
 // Icon-only row action. Always pass aria-label.
-export const IconButton = styled.button<{ $danger?: boolean }>`
+export const IconButton = styled.button<{
+  $danger?: boolean
+  /** 40px dialog control instead of the 36px table-row size. */
+  $lg?: boolean
+}>`
   display: inline-grid;
   flex: none;
   place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: ${({ $lg }) => ($lg ? '2.5rem' : '2.25rem')};
+  height: ${({ $lg }) => ($lg ? '2.5rem' : '2.25rem')};
   padding: 0;
   border: 1px solid ${({ theme }) => theme.colors.border.default};
   border-radius: ${({ theme }) => theme.radii.sm};

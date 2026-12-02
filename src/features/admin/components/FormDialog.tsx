@@ -1,7 +1,8 @@
 import { CircleAlert, Save, X } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
 import { AdminDialog } from './AdminDialog'
+import { UploadActivityContext } from './upload-activity'
 import * as F from './styles/form.styled'
 import * as U from './styles/admin-ui.styled'
 
@@ -37,7 +38,17 @@ export function FormDialog({
   const [errors, setErrors] = useState<FieldErrors>({})
   const [busy, setBusy] = useState(false)
   const [dirty, setDirty] = useState(false)
+  const [uploads, setUploads] = useState(0)
   const formRef = useRef<HTMLFormElement>(null)
+  const uploading = uploads > 0
+
+  const uploadActivity = useMemo(
+    () => ({
+      beginUpload: () => setUploads((count) => count + 1),
+      endUpload: () => setUploads((count) => Math.max(0, count - 1)),
+    }),
+    [],
+  )
 
   // Native listeners also catch the change the custom Dropdown dispatches.
   useEffect(() => {
@@ -54,7 +65,8 @@ export function FormDialog({
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (busy) return
+    // Implicit submit (Enter) must obey the same upload lock as the button.
+    if (busy || uploading) return
     const form = event.currentTarget
     const data = new FormData(form)
     const found = validate(data)
@@ -93,10 +105,10 @@ export function FormDialog({
       <U.PrimaryAction
         type="submit"
         form={formId}
-        disabled={busy || !dirty}
+        disabled={busy || uploading || !dirty}
       >
         <Save size={16} strokeWidth={2} aria-hidden="true" />
-        {busy ? 'Saving…' : submitLabel}
+        {busy ? 'Saving…' : uploading ? 'Uploading…' : submitLabel}
       </U.PrimaryAction>
     </>
   )
@@ -113,7 +125,9 @@ export function FormDialog({
     >
       <F.Form id={formId} ref={formRef} onSubmit={submit} noValidate>
         {alert}
-        {children(errors)}
+        <UploadActivityContext.Provider value={uploadActivity}>
+          {children(errors)}
+        </UploadActivityContext.Provider>
       </F.Form>
     </AdminDialog>
   )

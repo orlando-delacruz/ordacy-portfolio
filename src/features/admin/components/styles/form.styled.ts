@@ -64,6 +64,21 @@ export const Required = styled.span`
   font-weight: ${({ theme }) => theme.typography.fontWeights.semibold};
 `
 
+// Screen-reader-only word for labels whose control cannot carry aria-required,
+// e.g. the custom Dropdown and IconSelect triggers.
+export const SrOnly = styled.span`
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+`
+
 const control = css<{ $invalid?: boolean }>`
   width: 100%;
   min-height: 2.75rem;

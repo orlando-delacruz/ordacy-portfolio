@@ -11,6 +11,7 @@ import {
   publicMediaUrl,
   removedMediaKeys,
   sniffFileType,
+  unreferencedMediaKeys,
   validateUpload,
 } from '../api/_lib/upload.mjs'
 
@@ -202,4 +203,31 @@ test('a declared image type must match the magic bytes', () => {
   const pdf = SAMPLES['application/pdf']
   assert.equal(validateUpload('projects', 'image/png', pdf.length).ok, true)
   assert.notEqual(sniffFileType(pdf), 'image/png')
+})
+
+test('shared media is kept while any row still references it', () => {
+  const shared = mediaUrl('gallery', 'png')
+  const replacement = mediaUrl('gallery', 'webp')
+  const before = { src: shared }
+  const after = { src: replacement }
+  const key = `gallery/${uuid}.png`
+
+  assert.deepEqual(
+    unreferencedMediaKeys('gallery', before, after, [after], SUPABASE_URL),
+    [key],
+  )
+  assert.deepEqual(
+    unreferencedMediaKeys(
+      'gallery',
+      before,
+      after,
+      [after, { src: shared }],
+      SUPABASE_URL,
+    ),
+    [],
+  )
+  assert.deepEqual(
+    unreferencedMediaKeys('gallery', before, after, undefined, SUPABASE_URL),
+    [],
+  )
 })

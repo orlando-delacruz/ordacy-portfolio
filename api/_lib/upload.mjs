@@ -157,3 +157,28 @@ export function removedMediaKeys(resource, before, after, supabaseUrl) {
   }
   return [...keys]
 }
+
+/**
+ * Removed keys that no current row still references. `rows` must be the
+ * resource's full current set; without it nothing is safe to delete.
+ */
+export function unreferencedMediaKeys(
+  resource,
+  before,
+  after,
+  rows,
+  supabaseUrl,
+) {
+  if (!Array.isArray(rows)) return []
+  const removed = removedMediaKeys(resource, before, after, supabaseUrl)
+  if (removed.length === 0) return []
+
+  const inUse = new Set()
+  for (const row of rows) {
+    for (const url of fileUrls(resource, row)) {
+      const key = parseMediaUrl(url, supabaseUrl)
+      if (key) inUse.add(key)
+    }
+  }
+  return removed.filter((key) => !inUse.has(key))
+}

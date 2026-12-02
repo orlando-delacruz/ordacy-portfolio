@@ -21,7 +21,11 @@ import {
   validateRecord,
 } from './_lib/rules.mjs'
 import { deleteObject } from './_lib/storage.mjs'
-import { MEDIA_BUCKET, removedMediaKeys } from './_lib/upload.mjs'
+import {
+  MEDIA_BUCKET,
+  removedMediaKeys,
+  unreferencedMediaKeys,
+} from './_lib/upload.mjs'
 
 class HttpError extends Error {
   constructor(status, message) {
@@ -66,13 +70,28 @@ function methodNotAllowed(res, allow) {
  * Deletes media files a save no longer references. Best-effort: a cleanup
  * failure is logged and never fails the write.
  */
-async function cleanupMedia(resource, before, after) {
+async function cleanupMedia(supabase, resource, before, after) {
   const url = process.env.SUPABASE_URL?.trim().replace(/\/+$/, '')
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim()
   if (!url || !serviceRoleKey) return
 
-  const keys = removedMediaKeys(resource, before, after, url)
-  if (keys.length === 0) return
+  const removed = removedMediaKeys(resource, before, after, url)
+  if (removed.length === 0) return
+
+  const map = collectionMaps[resource]
+  const { data, error } = await supabase.from(map.table).select('*')
+  if (error) {
+    // Deleting without the reference check could remove a shared file.
+    console.error('media cleanup reference check failed:', error.message)
+    return
+  }
+  const keys = unreferencedMediaKeys(
+    resource,
+    before,
+    after,
+    data.map(map.fromRow),
+    url,
+  )
 
   for (const key of keys) {
     try {
@@ -162,7 +181,7 @@ async function updateRecord(supabase, resource, id, body) {
     .maybeSingle()
   if (error) databaseError(error, `updating ${map.table}`)
   if (!data) throw new HttpError(404, 'record not found')
-  await cleanupMedia(resource, map.fromRow(before), map.fromRow(data))
+  await cleanupMedia(supabase, resource, map.fromRow(before), map.fromRow(data))
   return map.fromRow(data)
 }
 
@@ -175,7 +194,7 @@ async function deleteRecord(supabase, resource, id) {
     .select('*')
   if (error) databaseError(error, `deleting ${map.table}`)
   if (!data || data.length === 0) throw new HttpError(404, 'record not found')
-  await cleanupMedia(resource, map.fromRow(data[0]), null)
+  await cleanupMedia(supabase, resource, map.fromRow(data[0]), null)
 }
 
 /**
@@ -223,11 +242,13 @@ async function replaceCollection(supabase, resource, body) {
 
   // Import-only path: replaced media is deleted only after the write succeeds.
   for (const row of removed) {
-    await cleanupMedia(resource, map.fromRow(row), null)
+    await cleanupMedia(supabase, resource, map.fromRow(row), null)
   }
   for (const record of body) {
     const before = existing.find((row) => row.id === record.id)
-    if (before) await cleanupMedia(resource, map.fromRow(before), record)
+    if (before) {
+      await cleanupMedia(supabase, resource, map.fromRow(before), record)
+    }
   }
 
   return listCollection(supabase, resource)

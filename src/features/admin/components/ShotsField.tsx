@@ -7,6 +7,7 @@ import {
   UPLOAD_ACCEPT,
   uploadFile,
 } from '@/services/uploads'
+import { useUploadActivity } from './upload-activity'
 import * as F from './styles/form.styled'
 import * as S from './styles/file-field.styled'
 import * as U from './styles/admin-ui.styled'
@@ -24,9 +25,11 @@ type ShotsFieldProps = {
 export function ShotsField({ name, label, defaultValue, error: formError }: ShotsFieldProps) {
   const hiddenRef = useRef<HTMLInputElement>(null)
   const pickerRef = useRef<HTMLInputElement>(null)
+  const uploadActivity = useUploadActivity()
   const [shots, setShots] = useState<ProjectShot[]>(() => [...defaultValue])
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const errorId = `${name}-error`
 
   const commit = (next: ProjectShot[]) => {
     setShots(next)
@@ -53,6 +56,7 @@ export function ShotsField({ name, label, defaultValue, error: formError }: Shot
 
     setError('')
     setBusy(true)
+    uploadActivity?.beginUpload()
     try {
       const url = await uploadFile(file, 'projects')
       commit([...shots, { src: url, alt: '' }])
@@ -61,6 +65,7 @@ export function ShotsField({ name, label, defaultValue, error: formError }: Shot
         uploadError instanceof Error ? uploadError.message : 'Upload failed.',
       )
     } finally {
+      uploadActivity?.endUpload()
       setBusy(false)
     }
   }
@@ -111,6 +116,7 @@ export function ShotsField({ name, label, defaultValue, error: formError }: Shot
               <S.ShotActions>
                 <U.IconButton
                   type="button"
+                  $lg
                   aria-label={`Move screenshot ${index + 1} up`}
                   onClick={() => move(index, -1)}
                   disabled={index === 0}
@@ -119,6 +125,7 @@ export function ShotsField({ name, label, defaultValue, error: formError }: Shot
                 </U.IconButton>
                 <U.IconButton
                   type="button"
+                  $lg
                   aria-label={`Move screenshot ${index + 1} down`}
                   onClick={() => move(index, 1)}
                   disabled={index === shots.length - 1}
@@ -128,6 +135,7 @@ export function ShotsField({ name, label, defaultValue, error: formError }: Shot
                 <U.IconButton
                   type="button"
                   $danger
+                  $lg
                   aria-label={`Remove screenshot ${index + 1}`}
                   onClick={() => commit(shots.filter((_, itemIndex) => itemIndex !== index))}
                 >
@@ -141,6 +149,8 @@ export function ShotsField({ name, label, defaultValue, error: formError }: Shot
       <S.Row>
         <U.SecondaryAction
           type="button"
+          aria-label={`Add screenshot to ${label}`}
+          aria-describedby={error || formError ? errorId : undefined}
           onClick={() => pickerRef.current?.click()}
           disabled={busy}
         >
@@ -156,7 +166,7 @@ export function ShotsField({ name, label, defaultValue, error: formError }: Shot
         onChange={onPick}
       />
       {(error || formError) && (
-        <F.ErrorText role="alert">
+        <F.ErrorText id={errorId} role="alert">
           <CircleAlert size={14} strokeWidth={2.25} aria-hidden="true" />
           {error || formError}
         </F.ErrorText>
