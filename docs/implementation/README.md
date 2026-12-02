@@ -129,7 +129,7 @@ From phase 03 onward add `npm test`.
 | 07 | [07-likes-counter.md](07-likes-counter.md) | Shared anonymous likes counter in the hero | Completed (`e03b17e`); live verified |
 | 08 | [08-testimonial-feedback.md](08-testimonial-feedback.md) | Public feedback form + pending admin review | Completed (`5d10741`); live verified |
 | 09 | [09-live-profile-stats.md](09-live-profile-stats.md) | Live Views counter and published Projects count | Completed (`a47c504`); live verified |
-| 10 | [10-studio-rail-and-entry-intro.md](10-studio-rail-and-entry-intro.md) | Studio rail, admin-managed social links, brand entry intro | Completed (`c710404`); live verified; admin save pending |
+| 10 | [10-studio-rail-and-entry-intro.md](10-studio-rail-and-entry-intro.md) | Studio rail, admin-managed social links, brand entry intro | Completed (`ab6d4cc`); live verified; admin save pending |
 
 Each phase file ends with **Checkpoint** (what the owner verifies) and **Commit** (the
 message for that phase's single commit).
