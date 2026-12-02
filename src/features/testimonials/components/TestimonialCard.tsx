@@ -9,6 +9,8 @@ type TestimonialCardProps = {
   layout?: 'marquee' | 'grid'
   hidden?: boolean
   onExpandedChange?: (expanded: boolean) => void
+  /** When set, the whole card opens a full testimonial dialog. */
+  onOpen?: (testimonial: Testimonial, trigger: HTMLButtonElement) => void
 }
 
 // Shared testimonial card: quote, author, and optional rating.
@@ -17,10 +19,12 @@ export function TestimonialCard({
   layout = 'marquee',
   hidden,
   onExpandedChange,
+  onOpen,
 }: TestimonialCardProps) {
   const [expanded, setExpanded] = useState(false)
   const [overflowing, setOverflowing] = useState(false)
   const quoteRef = useRef<HTMLQuoteElement>(null)
+  const interactive = Boolean(onOpen)
 
   // Detect whether the clamped quote actually overflows, so "Read more" only
   // shows when it's needed (short quotes never get a toggle).
@@ -68,21 +72,34 @@ export function TestimonialCard({
         <S.QuoteMark size={32} strokeWidth={2} aria-hidden="true" />
       </S.Top>
 
-      <S.Quotation ref={quoteRef} id={quoteId} $expanded={expanded}>
+      <S.Quotation
+        ref={quoteRef}
+        id={quoteId}
+        $expanded={interactive ? false : expanded}
+      >
         {testimonial.quote}
       </S.Quotation>
 
-      {(overflowing || expanded) && (
-        <S.ReadMoreButton
-          type="button"
-          aria-expanded={expanded}
-          aria-controls={quoteId}
-          tabIndex={hidden ? -1 : 0}
-          onClick={toggle}
-        >
-          {expanded ? 'Read less' : 'Read more'}
-          <ToggleIcon size={16} strokeWidth={2} aria-hidden="true" />
-        </S.ReadMoreButton>
+      {interactive ? (
+        overflowing && (
+          <S.ReadMoreHint aria-hidden="true">
+            Read more
+            <ArrowRight size={16} strokeWidth={2} />
+          </S.ReadMoreHint>
+        )
+      ) : (
+        (overflowing || expanded) && (
+          <S.ReadMoreButton
+            type="button"
+            aria-expanded={expanded}
+            aria-controls={quoteId}
+            tabIndex={hidden ? -1 : 0}
+            onClick={toggle}
+          >
+            {expanded ? 'Read less' : 'Read more'}
+            <ToggleIcon size={16} strokeWidth={2} aria-hidden="true" />
+          </S.ReadMoreButton>
+        )
       )}
 
       <S.Author>
@@ -96,6 +113,15 @@ export function TestimonialCard({
           </S.AuthorRole>
         </S.AuthorInfo>
       </S.Author>
+
+      {onOpen && (
+        <S.CardButton
+          type="button"
+          tabIndex={hidden ? -1 : 0}
+          aria-label={`Read full testimonial from ${testimonial.name}`}
+          onClick={(event) => onOpen(testimonial, event.currentTarget)}
+        />
+      )}
     </S.Card>
   )
 }

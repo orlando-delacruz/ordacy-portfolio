@@ -66,31 +66,4 @@ export const Actions = styled.div`
   margin-top: ${({ theme }) => theme.spacing.xl};
 `
 
-// Icon-only pause/resume toggle docked in the section header.
-export const ScrollToggle = styled.button`
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  padding: 0;
-  border: 1px solid ${({ theme }) => theme.colors.border.default};
-  border-radius: ${({ theme }) => theme.radii.round};
-  background: ${({ theme }) => theme.colors.background.subtle};
-  color: ${({ theme }) => theme.colors.text.primary};
-  cursor: pointer;
-  transition:
-    background ${({ theme }) => theme.transitions.fast},
-    color ${({ theme }) => theme.transitions.fast},
-    border-color ${({ theme }) => theme.transitions.fast};
 
-  &:hover {
-    border-color: ${({ theme }) => theme.colors.text.accent};
-    color: ${({ theme }) => theme.colors.text.accent};
-  }
-
-  &:focus-visible {
-    outline: 2px solid ${({ theme }) => theme.colors.border.focus};
-    outline-offset: 2px;
-  }
-`

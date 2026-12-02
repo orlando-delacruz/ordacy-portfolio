@@ -14,7 +14,6 @@ type BrandImage = {
 
 export type TrustedBrand = {
   name: string
-  href: string
   /** Full logo lockup, or the mark that sits beside a wordmark. */
   image?: BrandImage
   mark?: BrandImage
@@ -27,7 +26,6 @@ export type TrustedBrand = {
 export const trustedBrands: readonly TrustedBrand[] = [
   {
     name: 'Leidi Bud Dentals',
-    href: 'https://leidibuddentals.vercel.app',
     mark: {
       src: leidiMark,
       alt: '',
@@ -38,7 +36,6 @@ export const trustedBrands: readonly TrustedBrand[] = [
   },
   {
     name: 'Moments in Blooms',
-    href: 'https://momentsinblooms.com.au',
     mark: {
       src: momentsMark,
       alt: '',
@@ -49,7 +46,6 @@ export const trustedBrands: readonly TrustedBrand[] = [
   },
   {
     name: 'Melbourne Photobooth Hire',
-    href: 'https://www.melbournephotoboothhire.com.au',
     image: {
       src: melbourne,
       alt: '',
@@ -59,13 +55,11 @@ export const trustedBrands: readonly TrustedBrand[] = [
   },
   {
     name: 'Shot and Prints',
-    href: 'https://shotandprints.com.au',
     wordmark: 'Shot&Prints',
     accent: '#FF9A6B',
   },
   {
     name: 'Sydney Photobooth Hire',
-    href: 'https://photoboothsydneyhire.com.au',
     image: {
       src: sydney,
       alt: '',
@@ -75,7 +69,6 @@ export const trustedBrands: readonly TrustedBrand[] = [
   },
   {
     name: 'Amara Feeds',
-    href: 'https://zafone.vercel.app',
     image: {
       src: amara,
       alt: '',
@@ -85,7 +78,6 @@ export const trustedBrands: readonly TrustedBrand[] = [
   },
   {
     name: 'Zeann Feeds',
-    href: 'https://zafone.vercel.app',
     image: {
       src: zeann,
       alt: '',

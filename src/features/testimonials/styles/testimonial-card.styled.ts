@@ -2,6 +2,7 @@ import { Quote } from 'lucide-react'
 import styled, { css } from 'styled-components'
 
 export const Card = styled.li<{ $layout: 'marquee' | 'grid' }>`
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: ${({ theme }) => theme.spacing.md};
@@ -91,6 +92,16 @@ export const Quotation = styled.blockquote<{ $expanded: boolean }>`
   `}
 `
 
+export const ReadMoreHint = styled.span`
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: ${({ theme }) => theme.spacing.xs};
+  color: ${({ theme }) => theme.colors.text.accent};
+  font-size: ${({ theme }) => theme.typography.fontSizes.sm};
+  font-weight: ${({ theme }) => theme.typography.fontWeights.bold};
+`
+
 export const ReadMoreButton = styled.button`
   display: inline-flex;
   align-items: center;
@@ -124,6 +135,24 @@ export const ReadMoreButton = styled.button`
     &:hover svg {
       transform: translateX(2px);
     }
+  }
+`
+
+export const CardButton = styled.button`
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+
+  &:focus-visible {
+    outline: 2px solid ${({ theme }) => theme.colors.border.focus};
+    outline-offset: -2px;
   }
 `
 

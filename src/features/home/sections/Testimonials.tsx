@@ -1,8 +1,10 @@
-import { MessagesSquare, Pause, Play } from 'lucide-react'
+import { MessagesSquare } from 'lucide-react'
 import { useState } from 'react'
 import { Section } from '@/components/ui/Section'
 import { TestimonialCard } from '@/features/testimonials/components/TestimonialCard'
+import { TestimonialLightbox } from '@/features/testimonials/components/TestimonialLightbox'
 import { testimonials } from '../home.data'
+import type { Testimonial } from '../home.data'
 import * as S from './styles/testimonials.styled'
 import { sectionCopy } from '@/data'
 
@@ -13,75 +15,96 @@ const ESTIMATED_CARD_WIDTH = 320 // clamp() midpoint, in px
 
 const items = testimonials
 
+type OpenState = {
+  index: number
+  trigger: HTMLButtonElement
+} | null
+
 export function Testimonials() {
   return <TestimonialsMarquee />
 }
 
 function TestimonialsMarquee() {
-  // Tracks how many cards are currently expanded; pause the marquee while any
-  // are, so an expanded quote doesn't scroll away mid-read.
-  const [expandedCount, setExpandedCount] = useState(0)
-  const [scrollPaused, setScrollPaused] = useState(false)
+  const [open, setOpen] = useState<OpenState>(null)
   const duration =
     (items.length * (ESTIMATED_CARD_WIDTH + 24)) / PX_PER_SECOND
 
-  const handleExpandedChange = (expanded: boolean) =>
-    setExpandedCount((count) => count + (expanded ? 1 : -1))
+  const openTestimonial = (
+    testimonial: Testimonial,
+    trigger: HTMLButtonElement,
+  ) => {
+    const index = items.findIndex((item) => item.id === testimonial.id)
+    if (index >= 0) setOpen({ index, trigger })
+  }
+
+  const close = () => setOpen(null)
+
+  const previous = () =>
+    setOpen((current) =>
+      current
+        ? {
+            ...current,
+            index: (current.index - 1 + items.length) % items.length,
+          }
+        : null,
+    )
+
+  const next = () =>
+    setOpen((current) =>
+      current
+        ? {
+            ...current,
+            index: (current.index + 1) % items.length,
+          }
+        : null,
+    )
+
+  const current = open ? items[open.index] : null
 
   return (
-    <Section
-      id="testimonials"
-      {...sectionCopy('home', 'testimonials')}
-      headerAction={
-        <S.ScrollToggle
-          type="button"
-          aria-pressed={scrollPaused}
-          aria-label={
-            scrollPaused
-              ? 'Resume testimonial scrolling'
-              : 'Pause testimonial scrolling'
-          }
-          onClick={() => setScrollPaused((paused) => !paused)}
-        >
-          {scrollPaused ? (
-            <Play size={18} strokeWidth={2} aria-hidden="true" />
-          ) : (
-            <Pause size={18} strokeWidth={2} aria-hidden="true" />
-          )}
-        </S.ScrollToggle>
-      }
-    >
-      <S.Viewport
-        role="region"
-        aria-label="Client testimonials, scrolling automatically"
-      >
-        <S.Track
-          as="ul"
-          $duration={duration}
-          $paused={expandedCount > 0 || scrollPaused}
-        >
-          {[...items, ...items].map((testimonial, index) => {
-            const isDuplicate = index >= items.length
+    <>
+      <Section id="testimonials" {...sectionCopy('home', 'testimonials')}>
+        <S.Viewport role="region" aria-label="Client testimonials">
+          <S.Track
+            as="ul"
+            $duration={duration}
+            $paused={open !== null}
+          >
+            {[...items, ...items].map((testimonial, index) => {
+              const isDuplicate = index >= items.length
 
-            return (
-              <TestimonialCard
-                key={`${testimonial.id}-${index}`}
-                testimonial={testimonial}
-                layout="marquee"
-                hidden={isDuplicate}
-                onExpandedChange={handleExpandedChange}
-              />
-            )
-          })}
-        </S.Track>
-      </S.Viewport>
+              return (
+                <TestimonialCard
+                  key={`${testimonial.id}-${index}`}
+                  testimonial={testimonial}
+                  layout="marquee"
+                  hidden={isDuplicate}
+                  onOpen={openTestimonial}
+                />
+              )
+            })}
+          </S.Track>
+        </S.Viewport>
 
-      <S.Actions>
-        <S.PrimaryButton to="/testimonials">
-          <MessagesSquare size={18} strokeWidth={2} aria-hidden="true" />
-          View All Testimonials
-        </S.PrimaryButton>
-      </S.Actions>
-    </Section>
+        <S.Actions>
+          <S.PrimaryButton to="/testimonials">
+            <MessagesSquare size={18} strokeWidth={2} aria-hidden="true" />
+            View All Testimonials
+          </S.PrimaryButton>
+        </S.Actions>
+      </Section>
+
+      {open && current && (
+        <TestimonialLightbox
+          testimonial={current}
+          index={open.index}
+          total={items.length}
+          onPrevious={previous}
+          onNext={next}
+          onClose={close}
+          returnFocusTo={open.trigger}
+        />
+      )}
+    </>
   )
 }

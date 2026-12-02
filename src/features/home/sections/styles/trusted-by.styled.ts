@@ -2,6 +2,12 @@ import styled, { css } from 'styled-components'
 
 const hoverCapable = '@media (hover: hover)'
 
+const selectedTile = css`
+  background: ${({ theme }) => theme.colors.brand.white};
+  color: ${({ theme }) => theme.colors.brand.navy};
+  transform: translateY(-2px);
+`
+
 export const Row = styled.ul`
   display: flex;
   flex-wrap: wrap;
@@ -42,7 +48,7 @@ export const Item = styled.li<{ $index: number }>`
   }
 `
 
-export const Tile = styled.a<{ $accent?: string }>`
+export const Tile = styled.button<{ $accent?: string }>`
   --accent: ${({ $accent }) => $accent ?? 'currentColor'};
   display: inline-flex;
   align-items: center;
@@ -52,9 +58,14 @@ export const Tile = styled.a<{ $accent?: string }>`
   max-width: 100%;
   min-width: 0;
   padding: 12px 16px;
+  border: 0;
   border-radius: ${({ theme }) => theme.radii.md};
+  background: transparent;
   color: ${({ theme }) => theme.colors.text.secondary};
-  text-decoration: none;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  appearance: none;
   transition:
     background ${({ theme }) => theme.transitions.base},
     color ${({ theme }) => theme.transitions.base},
@@ -62,25 +73,26 @@ export const Tile = styled.a<{ $accent?: string }>`
 
   ${hoverCapable} {
     &:hover {
-      background: ${({ theme }) => theme.colors.brand.white};
-      color: ${({ theme }) => theme.colors.brand.navy};
-      transform: translateY(-2px);
+      ${selectedTile}
     }
+  }
+
+  &[aria-pressed='true'] {
+    ${selectedTile}
   }
 
   &:focus-visible {
     outline: 2px solid ${({ theme }) => theme.colors.border.focus};
     outline-offset: 4px;
-    background: ${({ theme }) => theme.colors.brand.white};
-    color: ${({ theme }) => theme.colors.brand.navy};
-    transform: translateY(-2px);
+    ${selectedTile}
   }
 
   @media (prefers-reduced-motion: reduce) {
     transition: none;
 
     &:hover,
-    &:focus-visible {
+    &:focus-visible,
+    &[aria-pressed='true'] {
       transform: none;
     }
   }
@@ -109,6 +121,11 @@ const logoBase = css`
       filter: none;
       opacity: 1;
     }
+  }
+
+  ${Tile}[aria-pressed='true'] & {
+    filter: none;
+    opacity: 1;
   }
 
   ${Tile}:focus-visible & {
@@ -151,6 +168,10 @@ export const WordmarkAccent = styled.span`
     ${Tile}:hover & {
       color: var(--accent);
     }
+  }
+
+  ${Tile}[aria-pressed='true'] & {
+    color: var(--accent);
   }
 
   ${Tile}:focus-visible & {
