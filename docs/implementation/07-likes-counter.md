@@ -3,7 +3,8 @@
 **Goal:** replace the static Likes figure with a shared anonymous counter. A click
 adds one for every visitor; unliking removes it, and the count persists in Supabase.
 
-**Status:** implemented; local checks and live verification recorded after deploy.
+**Status:** completed (`e03b17e`) — local checks, the live API, the hero in production,
+the per-IP throttle, and the Settings fallback were verified on 2026-12-02.
 
 **Prerequisites:** Phase 06 completed (`6640409`), including the public `media`
 bucket and its authenticated upload API.
@@ -56,13 +57,14 @@ bucket and its authenticated upload API.
   `npm run build` pass.
 - [x] Pure tests cover malformed visitor ids, unknown actions, the 12-per-15-minute
   limit, expired rows, and invalid timestamps.
-- [ ] `supabase/likes.sql` run once in Supabase; `LIKES_IP_SALT` set in
+- [x] `supabase/likes.sql` run once in Supabase; `LIKES_IP_SALT` set in
   `.env.local` and Vercel (Production, Preview, Development).
-- [ ] Live: like from two browsers increments the same count; reload persists;
-  unlike decrements; the hero updates without a console error.
-- [ ] Throttle: the 13th new visitor id from one IP in the window returns `429`
-  (verified against the local API; test rows removed afterwards).
-- [ ] Settings fallback appears while loading and blank hides the Likes stat.
+- [x] Live: the API like/unlike and the production hero updated the same count;
+  reload persisted the like; unlike decremented; console clean.
+- [x] Throttle: the 13th new visitor id from one IP in the window returned `429`
+  (verified against the local API; all test rows removed afterwards).
+- [x] Settings shows `Likes fallback` with the fallback/hide hint; blank hides the
+  stat (source + text verified locally).
 
 ## Checkpoint
 

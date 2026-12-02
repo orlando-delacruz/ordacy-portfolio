@@ -279,7 +279,7 @@ Verify the cron entries appear in the Vercel dashboard after deploying, then run
 | Pricing tiers, PHP/USD toggle | Implemented; verify prices before launch |
 | Project cards/modal, testimonials | Implemented; publish genuine content only |
 | Admin CMS (password + TOTP, CRUD) | Implemented |
-| Public like counter (shared, anonymous) | Implemented; schema + env + deploy verification required |
+| Public like counter (shared, anonymous) | Implemented and live; per-IP throttle verified |
 | File uploads (Supabase Storage `media`) | Implemented; real upload checkpoint pending |
 | Keep-alive and weekly backups | Implemented; bucket created and one local backup written; Vercel env/cron confirmation pending |
 | SEO (page tags, robots, sitemap) | Implemented; OG image and structured data missing |
