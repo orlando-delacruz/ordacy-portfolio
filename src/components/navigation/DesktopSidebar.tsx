@@ -91,13 +91,11 @@ export function DesktopSidebar({ collapsed }: DesktopSidebarProps) {
         <S.NavDivider $collapsed={collapsed} />
 
         <S.Nav id="desktop-primary-navigation" aria-label="Primary navigation">
-          <S.GroupLabel $collapsed={collapsed}>Explore</S.GroupLabel>
           {primaryNavItems.map(renderItem)}
         </S.Nav>
 
         <S.Nav aria-label="Pages navigation">
           <S.NavDivider $collapsed={collapsed} />
-          <S.GroupLabel $collapsed={collapsed}>Pages</S.GroupLabel>
           {secondaryNavItems.map(renderItem)}
         </S.Nav>
       </S.NavScroll>

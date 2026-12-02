@@ -1,6 +1,5 @@
 import { Link, NavLink } from 'react-router-dom'
 import styled from 'styled-components'
-import { fluidFont } from '@/styles/typography'
 import * as nav from './navigation.styled'
 import { sidebarWidths } from '../navigation'
 
@@ -202,27 +201,6 @@ export const Nav = styled.nav`
   display: flex;
   flex-direction: column;
   gap: ${({ theme }) => theme.spacing.xs};
-`
-
-export const GroupLabel = styled.p<{ $collapsed: boolean }>`
-  max-height: ${({ $collapsed }) => ($collapsed ? '0' : '1.25rem')};
-  margin: ${({ $collapsed, theme }) =>
-    $collapsed ? '0' : `0 0 ${theme.spacing.xs}`};
-  padding-inline: ${({ $collapsed }) =>
-    $collapsed ? '0' : '0.75rem'};
-  overflow: hidden;
-  color: ${({ theme }) => theme.colors.text.secondary};
-  font-size: ${fluidFont(0.6875)};
-  font-weight: ${({ theme }) => theme.typography.fontWeights.bold};
-  letter-spacing: 0.12em;
-  line-height: ${({ theme }) => theme.typography.lineHeights.normal};
-  opacity: ${({ $collapsed }) => ($collapsed ? 0 : 1)};
-  text-transform: uppercase;
-  transition:
-    max-height ${({ theme }) => theme.transitions.slow},
-    margin ${({ theme }) => theme.transitions.slow},
-    opacity ${({ theme }) => theme.transitions.fast};
-  white-space: nowrap;
 `
 
 export const NavDivider = styled.hr<{ $collapsed: boolean }>`

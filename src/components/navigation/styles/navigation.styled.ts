@@ -61,21 +61,7 @@ export const desktopItemStyles = css<{ $collapsed: boolean }>`
     border-color ${({ theme }) => theme.transitions.base},
     color ${({ theme }) => theme.transitions.base};
 
-  /* Surface hover stays; no positional shift because the rail scrolls. */
-  &:hover {
-    border-color: color-mix(
-      in srgb,
-      ${({ theme }) => theme.colors.text.accent} 16%,
-      ${({ theme }) => theme.colors.border.default}
-    );
-    background: color-mix(
-      in srgb,
-      ${({ theme }) => theme.colors.text.accent} 8%,
-      ${({ theme }) => theme.colors.surface.subtle}
-    );
-    color: ${({ theme }) => theme.colors.text.accent};
-  }
-
+  /* Hover feedback belongs to the icon; the row surface stays active-only. */
   ${({ $collapsed }) => $collapsed && compactTooltipStyles}
 `
 
