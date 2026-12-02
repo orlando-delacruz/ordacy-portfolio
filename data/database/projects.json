@@ -559,12 +559,33 @@
       "alt": "Sabbath School Attendance sign-in screen",
       "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/76f3d316-2ebf-4aa7-9cb9-24949db27b46.jpg"
     },
-    "screenshots": [],
+    "screenshots": [
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/875dd0ca-61b3-45f6-9b02-7b1eca210559.jpg",
+        "alt": "Sabbath School Attendance — Dashboard overview"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/f1adedd5-7945-44e0-a3a0-114331909de8.jpg",
+        "alt": "Sabbath School Attendance — Take attendance"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/0e6f2c79-831c-4fb5-9d31-4bb335736f3e.jpg",
+        "alt": "Sabbath School Attendance — Members"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/b2c28625-dcad-4db2-a07c-8a928f3ed21f.jpg",
+        "alt": "Sabbath School Attendance — Families"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/6247bb58-6068-4fb1-b901-9d68369a4bd3.jpg",
+        "alt": "Sabbath School Attendance — Attendance history"
+      }
+    ],
     "url": "https://sabbath-school-attendance-sasda.vercel.app",
     "isPublished": true,
     "displayOrder": 12,
     "createdAt": "2026-12-02T00:00:00.000Z",
-    "updatedAt": "2026-12-02T00:00:00.000Z"
+    "updatedAt": "2026-12-02T13:36:41.878Z"
   },
   {
     "id": "azer-aiza",
@@ -1078,11 +1099,32 @@
       "alt": "SANHS QC System login screen",
       "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/29e9e31b-c8f3-4982-b8d7-6f1430a61de1.jpg"
     },
-    "screenshots": [],
+    "screenshots": [
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/bdcaa4ce-f081-4136-b4b6-346db174075a.jpg",
+        "alt": "SANHS QC System — Dashboard overview"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/506de4b4-3653-4885-adfd-8b9c3bdb3403.jpg",
+        "alt": "SANHS QC System — Equipment overview"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/cfcc55b0-cf14-4a02-ac17-e01c50065fc0.jpg",
+        "alt": "SANHS QC System — Equipment status overview"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/f92986e9-7db7-43c3-b1f9-7d41fce59292.jpg",
+        "alt": "SANHS QC System — Equipment management report"
+      },
+      {
+        "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/80dfdeed-3a8c-40a9-9c9d-c8f1f337a15d.jpg",
+        "alt": "SANHS QC System — Facilities and locations"
+      }
+    ],
     "url": "https://qc-system.vercel.app/",
     "isPublished": true,
     "displayOrder": 23,
     "createdAt": "2026-12-02T00:00:00.000Z",
-    "updatedAt": "2026-12-02T00:00:00.000Z"
+    "updatedAt": "2026-12-02T13:36:43.506Z"
   }
 ]

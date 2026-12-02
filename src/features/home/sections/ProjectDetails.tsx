@@ -56,7 +56,7 @@ export function ProjectDetails({
                     alt=""
                     width={400}
                     height={250}
-                    loading="lazy"
+                    loading="eager"
                     decoding="async"
                   />
                 </S.DetailThumb>
