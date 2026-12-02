@@ -1,5 +1,5 @@
 {
-  "_note": "Static stand-in for a future backend. Fields marked pending are unconfirmed business facts: the UI must not render them until a real value is set. Blank profile stats are hidden in the hero.",
+  "_note": "Static stand-in for a future backend. Fields marked pending are unconfirmed business facts: the UI must not render them until a real value is set. Blank Views/Likes fallbacks are hidden in the hero; Projects counts published projects.",
   "name": "Ordacy",
   "tagline": "Build Better. Grow Further.",
   "description": "Ordacy builds custom systems that help businesses run operations, serve customers, and grow with clarity.",
@@ -7,7 +7,6 @@
   "siteUrlPending": true,
   "profileStats": {
     "views": "0",
-    "projects": "0",
     "likes": "0"
   },
   "contact": {

@@ -34,8 +34,8 @@
         "paragraphs": [
           "This website loads its typeface (Plus Jakarta Sans) from Google Fonts. When your browser requests the font files, Google may receive your IP address and basic browser information, as described in Google's own privacy policy.",
           "Your light or dark theme choice is saved in your browser's local storage on your device so the site can remember it.",
-          "When you use the like button, the site stores a random identifier in your browser and a salted hash of your IP address so likes can be counted and repeated votes limited. The raw IP address is not stored.",
-          "This website does not use analytics or advertising cookies."
+          "When you visit the site, it stores a random identifier in your browser and a salted hash of your IP address so views can be counted and repeated counts limited. When you use the like button, the same identifier and a separate salted IP hash are used to count likes and limit repeated votes. The raw IP address is not stored.",
+          "This website does not use third-party analytics or advertising cookies."
         ],
         "tocLabel": "Automatic collection"
       },

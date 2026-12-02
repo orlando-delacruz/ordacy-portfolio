@@ -261,7 +261,7 @@ const isSiteContact = (value) =>
 
 const isProfileStats = (value) =>
   isPlainObject(value) &&
-  ['views', 'projects', 'likes'].every((key) => isString(value[key]))
+  ['views', 'likes'].every((key) => isString(value[key]))
 
 const isHeader = (value) =>
   isPlainObject(value) &&
@@ -583,10 +583,6 @@ export function sanitizeSiteDocument(value) {
     footerTagline: requireString(value.footerTagline, 'site.footerTagline'),
     profileStats: {
       views: requireString(value.profileStats.views, 'site.profileStats.views'),
-      projects: requireString(
-        value.profileStats.projects,
-        'site.profileStats.projects',
-      ),
       likes: requireString(value.profileStats.likes, 'site.profileStats.likes'),
     },
     contact: {

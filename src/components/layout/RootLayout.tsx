@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { DesktopSidebar } from '@/components/navigation/DesktopSidebar'
 import { MobileBottomNav } from '@/components/navigation/MobileBottomNav'
 import { usePageScrollRestoration } from '@/hooks/usePageScrollRestoration'
+import { recordView } from '@/services/views'
 import { PublicThemeProvider } from './PublicThemeProvider'
 import { SiteFooter } from './SiteFooter'
 import { TopBar } from './TopBar'
@@ -14,6 +15,13 @@ export function RootLayout() {
 
   // Forward links start at the top; browser back restores the exact position.
   usePageScrollRestoration()
+
+  // Counts one view per public page load; the API dedupes within 30 minutes.
+  useEffect(() => {
+    recordView().catch(() => {
+      // A counter outage must not affect the public site.
+    })
+  }, [])
 
   return (
     <PublicThemeProvider>

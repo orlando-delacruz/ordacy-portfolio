@@ -205,7 +205,6 @@ function ProfileStatsForm({ site, onSave }: { site: SiteRecord; onSave: (next: S
       ...site,
       profileStats: {
         views: text(data, 'profileViews').trim(),
-        projects: text(data, 'profileProjects').trim(),
         likes: text(data, 'profileLikes').trim(),
       },
     })
@@ -219,9 +218,9 @@ function ProfileStatsForm({ site, onSave }: { site: SiteRecord; onSave: (next: S
         <U.PanelTitle id="settings-profile-stats">Profile stats</U.PanelTitle>
       </U.PanelHeader>
       <U.PanelText>
-        Views and projects are content. Likes is counted live; the value here
-        is a fallback shown while the counter loads, and a blank value hides
-        the stat.
+        Views and likes are counted live. The values here are fallbacks shown
+        while a counter loads; a blank value hides that stat. Projects counts
+        published projects automatically.
       </U.PanelText>
       <F.Form
         onSubmit={submit}
@@ -230,8 +229,13 @@ function ProfileStatsForm({ site, onSave }: { site: SiteRecord; onSave: (next: S
         onChange={() => setDirty(true)}
       >
         <F.Grid>
-          <TextField idPrefix="sitestats" name="profileViews" label="Views" defaultValue={site.profileStats.views} />
-          <TextField idPrefix="sitestats" name="profileProjects" label="Projects" defaultValue={site.profileStats.projects} />
+          <TextField
+            idPrefix="sitestats"
+            name="profileViews"
+            label="Views fallback"
+            hint="Shown only while the live count loads. Leave blank to hide the Views stat."
+            defaultValue={site.profileStats.views}
+          />
           <TextField
             idPrefix="sitestats"
             name="profileLikes"

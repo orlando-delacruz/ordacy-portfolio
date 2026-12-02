@@ -7,8 +7,9 @@ import { VisuallyHidden } from '@/components/state/VisuallyHidden'
 import { Lightbox } from '@/components/ui/Lightbox'
 import { TeamStrip } from '@/features/team/components/TeamStrip'
 import { getLikes, setLiked as saveLike } from '@/services/likes'
+import { recordView } from '@/services/views'
 import * as S from './styles/hero.styled'
-import { getSection, site } from '@/data'
+import { getSection, projects, site } from '@/data'
 
 const LIKED_KEY = 'ordacy-hero-liked'
 
@@ -36,6 +37,7 @@ export function Hero() {
   const [trigger, setTrigger] = useState<HTMLButtonElement | null>(null)
   const [liked, setLiked] = useState(readLiked)
   const [likeCount, setLikeCount] = useState<number | null>(null)
+  const [viewCount, setViewCount] = useState<number | null>(null)
   const [likeBusy, setLikeBusy] = useState(false)
   const [likeError, setLikeError] = useState('')
   const interacted = useRef(false)
@@ -52,6 +54,20 @@ export function Hero() {
         setLikeCount(state.count)
         setLiked(state.liked)
         writeLiked(state.liked)
+      })
+      .catch(() => {
+        // Keep the Settings fallback when the counter is unreachable.
+      })
+    return () => {
+      active = false
+    }
+  }, [])
+
+  useEffect(() => {
+    let active = true
+    recordView()
+      .then((count) => {
+        if (active) setViewCount(count)
       })
       .catch(() => {
         // Keep the Settings fallback when the counter is unreachable.
@@ -93,8 +109,14 @@ export function Hero() {
   }
 
   const stats = [
-    { label: 'Views', value: site.profileStats.views },
-    { label: 'Projects', value: site.profileStats.projects },
+    {
+      label: 'Views',
+      value:
+        viewCount === null
+          ? site.profileStats.views
+          : viewCount.toLocaleString(),
+    },
+    { label: 'Projects', value: projects.length.toLocaleString() },
     {
       label: 'Likes',
       value:

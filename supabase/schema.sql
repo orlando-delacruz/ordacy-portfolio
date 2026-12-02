@@ -231,6 +231,19 @@ create table public.likes (
 create index likes_ip_created_idx on public.likes (ip_hash, created_at desc);
 create index likes_liked_idx on public.likes (liked) where liked = true;
 
+-- Public view counter (Phase 09). One row per anonymous browser visitor per
+-- 30-minute bucket. `ip_hash` is a salted hash used only to bound new
+-- visitors per network; the raw address is never stored.
+create table public.views (
+  visitor_id uuid not null,
+  bucket_start timestamptz not null,
+  ip_hash text not null,
+  created_at timestamptz not null default now(),
+  primary key (visitor_id, bucket_start)
+);
+
+create index views_ip_created_idx on public.views (ip_hash, created_at desc);
+
 -- Row Level Security, enabled everywhere with no policies.
 -- Deliberate deny-all: anon and authenticated callers get no direct table
 -- access, so there is no policy surface to get wrong. The public reads only
@@ -251,6 +264,7 @@ alter table public.settings enable row level security;
 alter table public.inquiry_throttle enable row level security;
 alter table public.feedback_throttle enable row level security;
 alter table public.likes enable row level security;
+alter table public.views enable row level security;
 
 -- Defense in depth: RLS already denies rows, and these revokes remove the
 -- table privileges Supabase grants to anon/authenticated by default.
@@ -260,14 +274,16 @@ revoke all on
   public.pages, public.services, public.plans, public.faqs,
   public.projects, public.testimonials, public.team, public.gallery,
   public.inquiries, public.seo, public.site, public.settings,
-  public.inquiry_throttle, public.feedback_throttle, public.likes
+  public.inquiry_throttle, public.feedback_throttle, public.likes,
+  public.views
 from anon, authenticated;
 
 grant all on
   public.pages, public.services, public.plans, public.faqs,
   public.projects, public.testimonials, public.team, public.gallery,
   public.inquiries, public.seo, public.site, public.settings,
-  public.inquiry_throttle, public.feedback_throttle, public.likes
+  public.inquiry_throttle, public.feedback_throttle, public.likes,
+  public.views
 to service_role;
 
 commit;

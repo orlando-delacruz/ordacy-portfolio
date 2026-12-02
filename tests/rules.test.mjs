@@ -222,7 +222,7 @@ test('site document is rebuilt field by field', () => {
     siteUrl: 'https://ordacy.com',
     siteUrlPending: true,
     footerTagline: 'Footer',
-    profileStats: { views: '1', projects: '2', likes: '3' },
+    profileStats: { views: '1', likes: '3' },
     contact: {
       email: { value: null, pending: true },
       phone: { value: '+63 900 000 0000', pending: false },
@@ -234,6 +234,7 @@ test('site document is rebuilt field by field', () => {
   assert.equal('_note' in clean, false)
   assert.equal('unknown' in clean, false)
   assert.equal('_note' in clean.profileStats, false)
+  assert.equal('projects' in clean.profileStats, false)
   assert.equal('_note' in clean.contact.email, false)
 })
 
