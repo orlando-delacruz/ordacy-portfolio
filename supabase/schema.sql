@@ -118,7 +118,8 @@ create table public.testimonials (
   company text not null,
   rating integer check (rating is null or rating between 1 and 5),
   initials text not null,
-  status text not null check (status in ('pending', 'approved')),
+  consent boolean not null default false,
+  status text not null check (status in ('pending', 'approved', 'rejected')),
   is_published boolean not null,
   display_order integer not null,
   created_at text not null
@@ -208,6 +209,14 @@ create table public.inquiry_throttle (
   request_count integer not null
 );
 
+-- Operational store for the public testimonial form (Phase 08). Same shape as
+-- the inquiry throttle; keys are salted IP hashes, no personal data.
+create table public.feedback_throttle (
+  ip_hash text primary key,
+  window_start timestamptz not null,
+  request_count integer not null
+);
+
 -- Public like counter (Phase 07). One row per anonymous browser visitor.
 -- `ip_hash` is a salted hash used only to bound new visitors per network;
 -- the raw address is never stored. Toggling updates `liked` on the same row.
@@ -240,6 +249,7 @@ alter table public.seo enable row level security;
 alter table public.site enable row level security;
 alter table public.settings enable row level security;
 alter table public.inquiry_throttle enable row level security;
+alter table public.feedback_throttle enable row level security;
 alter table public.likes enable row level security;
 
 -- Defense in depth: RLS already denies rows, and these revokes remove the
@@ -250,14 +260,14 @@ revoke all on
   public.pages, public.services, public.plans, public.faqs,
   public.projects, public.testimonials, public.team, public.gallery,
   public.inquiries, public.seo, public.site, public.settings,
-  public.inquiry_throttle, public.likes
+  public.inquiry_throttle, public.feedback_throttle, public.likes
 from anon, authenticated;
 
 grant all on
   public.pages, public.services, public.plans, public.faqs,
   public.projects, public.testimonials, public.team, public.gallery,
   public.inquiries, public.seo, public.site, public.settings,
-  public.inquiry_throttle, public.likes
+  public.inquiry_throttle, public.feedback_throttle, public.likes
 to service_role;
 
 commit;

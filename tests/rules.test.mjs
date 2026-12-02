@@ -184,6 +184,20 @@ test('record payload validation rejects missing or mistyped fields', () => {
     }),
     /rating has an invalid value/,
   )
+  assert.match(
+    validateRecord('testimonials', {
+      ...validTestimonial(),
+      consent: 'yes',
+    }),
+    /consent has an invalid value/,
+  )
+  assert.equal(
+    validateRecord('testimonials', {
+      ...validTestimonial(),
+      status: 'rejected',
+    }),
+    null,
+  )
   assert.match(validateRecord('services', null), /must be an object/)
   assert.match(validateRecord('unknown', {}), /unknown resource/)
 })
@@ -286,6 +300,7 @@ function validTestimonial() {
     company: 'Company',
     rating: 5,
     initials: 'CL',
+    consent: true,
     status: 'approved',
     isPublished: true,
     displayOrder: 1,

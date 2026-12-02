@@ -420,7 +420,11 @@ const RECORD_FIELDS = {
       (value) => value === null || (isInteger(value) && value >= 1 && value <= 5),
     ],
     initials: [isText],
-    status: [(value) => value === 'pending' || value === 'approved'],
+    consent: [isBoolean, true],
+    status: [
+      (value) =>
+        value === 'pending' || value === 'approved' || value === 'rejected',
+    ],
     isPublished: [isBoolean],
     displayOrder: [isInteger],
     createdAt: [isText],

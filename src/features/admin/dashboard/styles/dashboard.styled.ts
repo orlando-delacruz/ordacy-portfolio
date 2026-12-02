@@ -396,6 +396,13 @@ export const ContentValue = styled.span`
   font-variant-numeric: tabular-nums;
 `
 
+export const ContentNote = styled.span`
+  color: ${({ theme }) => theme.colors.status.warning};
+  font-size: ${({ theme }) => theme.typography.fontSizes.xs};
+  font-weight: ${({ theme }) => theme.typography.fontWeights.bold};
+  white-space: nowrap;
+`
+
 export const Chevron = styled.span`
   display: grid;
   place-items: center;

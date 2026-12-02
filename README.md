@@ -42,6 +42,7 @@ Package manager: **npm** (`package-lock.json` is committed). No UI library, anim
 - The `/admin` CMS writes through authenticated `POST/PATCH/DELETE /api/admin` calls; Supabase Auth (password + TOTP) is the gate.
 - Contact submissions save to Postgres before the EmailJS notification is attempted; failures keep the lead.
 - The homepage like button is a shared anonymous counter: one random visitor id per browser, a salted IP hash for throttling, and one row per visitor in `likes`.
+- The testimonials page has a Give us feedback button that opens a modal form; every submission lands pending and unpublished until the owner edits/translates it and approves it in the admin.
 - Two Vercel Hobby crons keep the free Supabase project awake and write weekly private backups.
 
 ## Project structure
@@ -57,10 +58,11 @@ ordacy-portfolio/
 │   ├── admin.mjs              # authenticated CRUD + documents
 │   ├── inquiries.mjs          # public contact submit, then EmailJS
 │   ├── likes.mjs              # public shared like count and toggle
+│   ├── testimonials.mjs       # public feedback submit (pending review)
 │   ├── upload.mjs             # authenticated media upload to Storage
 │   ├── keepalive.mjs          # daily Supabase activity ping
 │   ├── backup.mjs             # weekly private Storage dump
-│   └── _lib/                  # auth, rules, maps, HTTP, cron, storage, upload, request helpers
+│   └── _lib/                  # auth, rules, maps, HTTP, cron, storage, upload, request, feedback helpers
 ├── data/
 │   ├── database/              # JSON seed and static-page source
 │   └── icons.json             # icon allowlist shared with the API
@@ -246,9 +248,10 @@ Never put a server-only value behind a `VITE_` name.
 | `EMAILJS_PRIVATE_KEY` | Server only | EmailJS → Account |
 | `INQUIRY_IP_SALT` | Server only | Any long random string; unset makes `/api/inquiries` fail closed |
 | `LIKES_IP_SALT` | Server only | A different long random string; unset makes `/api/likes` fail closed with `503` |
+| `FEEDBACK_IP_SALT` | Server only | A different long random string; unset makes `POST /api/testimonials` fail closed with `503` |
 | `CRON_SECRET` | Server only | Any long random string; `api/keepalive.mjs` and `api/backup.mjs` fail closed with `401` without it. Vercel cron requests carry it automatically |
 
-Vercel needs every server name in Production, Preview, and Development, then a redeploy. The owner also needs to enable EmailJS's "API access from non-browser environments" setting and confirm the private Supabase Storage bucket `backups` exists. `api/backup.mjs` creates the bucket on first run, forces it private, uploads `backups/YYYY-MM-DD.json`, and keeps the newest 8 dated files. The public `media` bucket is created on the first admin upload; files are capped at 4 MB, and `/api/upload` is authenticated with the same owner check as the admin API. The public `likes` table is created once with `supabase/likes.sql` in the Supabase SQL editor; never run `supabase/schema.sql` against live data.
+Vercel needs every server name in Production, Preview, and Development, then a redeploy. The owner also needs to enable EmailJS's "API access from non-browser environments" setting and confirm the private Supabase Storage bucket `backups` exists. `api/backup.mjs` creates the bucket on first run, forces it private, uploads `backups/YYYY-MM-DD.json`, and keeps the newest 8 dated files. The public `media` bucket is created on the first admin upload; files are capped at 4 MB, and `/api/upload` is authenticated with the same owner check as the admin API. The public `likes` table is created once with `supabase/likes.sql` in the Supabase SQL editor; the testimonial review queue uses `supabase/testimonial-feedback.sql` for the rejected status, consent column, and feedback throttle. Never run `supabase/schema.sql` against live data.
 
 ## Deployment
 
@@ -280,6 +283,7 @@ Verify the cron entries appear in the Vercel dashboard after deploying, then run
 | Project cards/modal, testimonials | Implemented; publish genuine content only |
 | Admin CMS (password + TOTP, CRUD) | Implemented |
 | Public like counter (shared, anonymous) | Implemented and live; per-IP throttle verified |
+| Public testimonial form + admin review | Implemented; live verification pending |
 | File uploads (Supabase Storage `media`) | Implemented; real upload checkpoint pending |
 | Keep-alive and weekly backups | Implemented; bucket created and one local backup written; Vercel env/cron confirmation pending |
 | SEO (page tags, robots, sitemap) | Implemented; OG image and structured data missing |

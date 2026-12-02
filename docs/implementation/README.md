@@ -1,9 +1,10 @@
 # Backend integration — implementation docs
 
 Design locked 2026-11-20. Phases 00–05 below turn the browser-local CMS into a real
-persistent backend; phase 06 adds real file uploads and phase 07 adds the public
-likes counter. Read this file first; each phase file is a self-contained, ordered
-procedure with its own checks and review criteria.
+persistent backend; phase 06 adds real file uploads, phase 07 adds the public likes
+counter, and phase 08 adds public testimonial submissions with admin review. Read
+this file first; each phase file is a self-contained, ordered procedure with its own
+checks and review criteria.
 
 Current state at lock time: commit `c12a5bf` (public loading, empty, error, and success
 states). Content lives in `data/database/*.json`; admin edits persist in this browser's
@@ -124,6 +125,7 @@ From phase 03 onward add `npm test`.
 | 05 | [05-keepalive-backups-cleanup.md](05-keepalive-backups-cleanup.md) | Keep-alive, backups, localStorage retired, final QA | Completed (`d128a99`) |
 | 06 | [06-file-uploads.md](06-file-uploads.md) | Real uploads to Supabase Storage; no file URL inputs remain | Completed (`6640409`); owner checkpoint verified |
 | 07 | [07-likes-counter.md](07-likes-counter.md) | Shared anonymous likes counter in the hero | Completed (`e03b17e`); live verified |
+| 08 | [08-testimonial-feedback.md](08-testimonial-feedback.md) | Public feedback form + pending admin review | Implemented; live verification pending |
 
 Each phase file ends with **Checkpoint** (what the owner verifies) and **Commit** (the
 message for that phase's single commit).

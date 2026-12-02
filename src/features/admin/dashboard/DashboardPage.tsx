@@ -40,6 +40,8 @@ type ContentRow = {
   part: number
   /** Omitted for collections with no publish state (gallery). */
   all?: number
+  /** Extra queue information, e.g. pending testimonials. */
+  note?: string
   to: string
 }
 
@@ -68,6 +70,10 @@ async function loadDashboard() {
       label: 'Approved testimonials',
       part: testimonials.filter((item) => item.status === 'approved').length,
       all: testimonials.length,
+      note:
+        testimonials.filter((item) => item.status === 'pending').length > 0
+          ? `${testimonials.filter((item) => item.status === 'pending').length} pending`
+          : undefined,
       to: '/admin/testimonials',
     },
     services: {
@@ -372,6 +378,7 @@ function Dashboard({ data }: { data: DashboardData }) {
                     <S.ContentValue>
                       {item.part}
                       {item.all != null ? ` of ${item.all}` : ''}
+                      {item.note && <S.ContentNote>{item.note}</S.ContentNote>}
                       <S.Chevron aria-hidden="true">
                         <ChevronRight size={14} strokeWidth={2} />
                       </S.Chevron>

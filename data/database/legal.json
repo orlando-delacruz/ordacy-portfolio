@@ -21,6 +21,14 @@
         "tocLabel": "Your information"
       },
       {
+        "id": "testimonial-feedback",
+        "title": "Testimonial feedback",
+        "paragraphs": [
+          "If you submit feedback through the testimonials form, we collect your name, role, company, rating if you give one, and your feedback. We publish it only with the consent you give at submission, and we may edit it for clarity or translate it to English. You can contact us through the contact page to ask us to remove it."
+        ],
+        "tocLabel": "Testimonial feedback"
+      },
+      {
         "id": "information-collected-automatically",
         "title": "Information collected automatically",
         "paragraphs": [

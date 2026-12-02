@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight, MessageSquarePlus } from 'lucide-react'
 import { useState } from 'react'
 import { PageState } from '@/components/state/PageState'
 import { ClosingCta } from '@/components/ui/ClosingCta'
@@ -13,22 +13,31 @@ import {
 } from '@/data'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { useScrollReveal } from '@/hooks/useScrollReveal'
+import { FeedbackDialog } from './components/FeedbackDialog'
 import { Journey } from './components/Journey'
 import { TestimonialCard } from './components/TestimonialCard'
 import { TestimonialsHero } from './components/TestimonialsHero'
 import { TestimonialsSkeleton } from './skeletons/TestimonialsSkeleton'
+import * as F from './styles/feedback.styled'
 import * as S from './styles/testimonials-page.styled'
 
 const items = testimonials
 const PAGE_SIZE = 4
 const header = pageHeader('testimonials')
 const cta = closingCta('testimonials', 'cta')
+const shareFeedbackFallback = {
+  title: 'Share your experience.',
+  description: 'Send feedback for review. We publish it only with your permission.',
+}
 
 export function TestimonialsPage() {
   usePageMeta(seo.testimonials)
   useScrollReveal()
 
   const [page, setPage] = useState(1)
+  const [feedbackOpen, setFeedbackOpen] = useState(false)
+  const [feedbackTrigger, setFeedbackTrigger] =
+    useState<HTMLButtonElement | null>(null)
   const totalPages = Math.max(1, Math.ceil(items.length / PAGE_SIZE))
   const currentPage = Math.min(page, totalPages)
   const visibleItems = items.slice(
@@ -43,6 +52,16 @@ export function TestimonialsPage() {
   const goToPage = (next: number) => {
     setPage(next)
     document.getElementById('feedback')?.scrollIntoView()
+  }
+
+  // A stale cached content payload may not have the new section yet; the
+  // invitation must still render rather than failing the whole route.
+  let shareFeedback: { title: string; description?: string } =
+    shareFeedbackFallback
+  try {
+    shareFeedback = sectionCopy('testimonials', 'share-feedback')
+  } catch {
+    // Keep the fallback until the content cache refreshes.
   }
 
   return (
@@ -116,9 +135,32 @@ export function TestimonialsPage() {
         <Section id="journey" {...sectionCopy('testimonials', 'journey')}>
           <Journey steps={steps} />
         </Section>
-
-        <ClosingCta id="cta" titleId="cta-title" {...cta} />
       </PageState>
+
+      <Section id="share-feedback" {...shareFeedback}>
+        <F.Invite>
+          <F.Trigger
+            type="button"
+            aria-haspopup="dialog"
+            onClick={(event) => {
+              setFeedbackTrigger(event.currentTarget)
+              setFeedbackOpen(true)
+            }}
+          >
+            <MessageSquarePlus size={18} strokeWidth={2} aria-hidden="true" />
+            Give us feedback
+          </F.Trigger>
+        </F.Invite>
+      </Section>
+
+      {feedbackOpen && (
+        <FeedbackDialog
+          onClose={() => setFeedbackOpen(false)}
+          returnFocusTo={feedbackTrigger}
+        />
+      )}
+
+      <ClosingCta id="cta" titleId="cta-title" {...cta} />
     </S.Page>
   )
 }

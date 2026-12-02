@@ -198,7 +198,7 @@ export type ProjectRecord = {
 }
 export type ShowcaseProject = WithIcon<ProjectRecord>
 
-export type TestimonialStatus = 'pending' | 'approved'
+export type TestimonialStatus = 'pending' | 'approved' | 'rejected'
 
 export type TestimonialRecord = {
   id: string
@@ -212,6 +212,8 @@ export type TestimonialRecord = {
   rating: number | null
   /** 1–2 letters shown in the avatar when there is no photo. */
   initials: string
+  /** True when a public submitter allowed publication and editing. */
+  consent: boolean
   status: TestimonialStatus
   /** Shown publicly only when also approved. */
   isPublished: boolean
