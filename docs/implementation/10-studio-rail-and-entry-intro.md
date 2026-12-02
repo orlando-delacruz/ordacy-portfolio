@@ -3,7 +3,7 @@
 **Goal:** replace the flat desktop sidebar with an identity-led studio rail and add
 a brand entry sequence that resolves into the page at every viewport size.
 
-**Status:** completed (`8d9c82f`, deployed `dpl_3WhXwJ95KxSg7iekWg1jp71Qnqda`) —
+**Status:** completed (`c710404`, deployed `dpl_PxKWro7nyU9MKbq14hGczQDj2fK2`) —
 the intro, rail, and placeholder social links were verified on
 https://ordacy.vercel.app. The owner still needs to save the real profile URLs in
 Settings with a TOTP session.
