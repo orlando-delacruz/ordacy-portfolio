@@ -1,33 +1,5 @@
 [
   {
-    "id": "afhomes-ecofarm",
-    "slug": "afhomes-ecofarm",
-    "title": "AF Homes Ecofarm",
-    "icon": "LayoutDashboard",
-    "category": "Business platform",
-    "summary": "Membership-card sales, resort operations, and staff administration for AF Homes.",
-    "details": "A TypeScript monorepo for AF Homes Ecofarm that combines the public resort site, a customer membership portal, and staff administration. The platform runs on Supabase Postgres, Auth, and Storage through a single API layer.",
-    "challenge": "Membership sales, customer records, resort operations, and staff tools were spread across separate workflows.",
-    "solution": "One platform connects the public site, member portal, and staff admin to a shared Supabase backend with role-based access.",
-    "features": [
-      "Membership-card sales",
-      "Customer portal",
-      "Staff and operations admin",
-      "Sales and commission tracking",
-      "Supabase Auth and Storage"
-    ],
-    "image": {
-      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/2aa8a6b9-7157-4ca1-b89f-973e922de5d2.jpg",
-      "alt": "AF Homes Ecofarm homepage"
-    },
-    "screenshots": [],
-    "url": "https://portal.afhomes.com.ph",
-    "isPublished": true,
-    "displayOrder": 1,
-    "createdAt": "2026-12-02T00:00:00.000Z",
-    "updatedAt": "2026-12-02T00:00:00.000Z"
-  },
-  {
     "id": "afhomes-platform",
     "slug": "afhomes-platform",
     "title": "AFHomes Platform",
@@ -51,7 +23,7 @@
     "screenshots": [],
     "url": "https://afhomes-platform.vercel.app",
     "isPublished": true,
-    "displayOrder": 2,
+    "displayOrder": 1,
     "createdAt": "2026-12-02T00:00:00.000Z",
     "updatedAt": "2026-12-02T00:00:00.000Z"
   },
@@ -79,7 +51,7 @@
     "screenshots": [],
     "url": "https://zafone.vercel.app",
     "isPublished": true,
-    "displayOrder": 3,
+    "displayOrder": 2,
     "createdAt": "2026-12-02T00:00:00.000Z",
     "updatedAt": "2026-12-02T00:00:00.000Z"
   },
@@ -107,7 +79,7 @@
     "screenshots": [],
     "url": "https://jadrealty.vercel.app",
     "isPublished": true,
-    "displayOrder": 4,
+    "displayOrder": 3,
     "createdAt": "2026-12-02T00:00:00.000Z",
     "updatedAt": "2026-12-02T00:00:00.000Z"
   },
@@ -135,7 +107,7 @@
     "screenshots": [],
     "url": "https://cleanmyface.vercel.app",
     "isPublished": true,
-    "displayOrder": 5,
+    "displayOrder": 4,
     "createdAt": "2026-12-02T00:00:00.000Z",
     "updatedAt": "2026-12-02T00:00:00.000Z"
   },
@@ -163,7 +135,7 @@
     "screenshots": [],
     "url": "https://leidibuddentals.vercel.app",
     "isPublished": true,
-    "displayOrder": 6,
+    "displayOrder": 5,
     "createdAt": "2026-12-02T00:00:00.000Z",
     "updatedAt": "2026-12-02T00:00:00.000Z"
   },
@@ -191,7 +163,7 @@
     "screenshots": [],
     "url": "https://www.melbournephotoboothhire.com.au",
     "isPublished": true,
-    "displayOrder": 7,
+    "displayOrder": 6,
     "createdAt": "2026-12-02T00:00:00.000Z",
     "updatedAt": "2026-12-02T00:00:00.000Z"
   },
@@ -219,7 +191,7 @@
     "screenshots": [],
     "url": "https://photoboothsydneyhire.com.au",
     "isPublished": true,
-    "displayOrder": 8,
+    "displayOrder": 7,
     "createdAt": "2026-12-02T00:00:00.000Z",
     "updatedAt": "2026-12-02T00:00:00.000Z"
   },
@@ -247,7 +219,7 @@
     "screenshots": [],
     "url": "https://shotandprints.com.au",
     "isPublished": true,
-    "displayOrder": 9,
+    "displayOrder": 8,
     "createdAt": "2026-12-02T00:00:00.000Z",
     "updatedAt": "2026-12-02T00:00:00.000Z"
   },
@@ -275,7 +247,7 @@
     "screenshots": [],
     "url": "https://momentsinblooms.com.au",
     "isPublished": true,
-    "displayOrder": 10,
+    "displayOrder": 9,
     "createdAt": "2026-12-02T00:00:00.000Z",
     "updatedAt": "2026-12-02T00:00:00.000Z"
   },
@@ -303,7 +275,7 @@
     "screenshots": [],
     "url": "https://sanhs301385-edu.vercel.app",
     "isPublished": true,
-    "displayOrder": 11,
+    "displayOrder": 10,
     "createdAt": "2026-12-02T00:00:00.000Z",
     "updatedAt": "2026-12-02T00:00:00.000Z"
   },
@@ -331,7 +303,7 @@
     "screenshots": [],
     "url": "https://classic-english.vercel.app",
     "isPublished": true,
-    "displayOrder": 12,
+    "displayOrder": 11,
     "createdAt": "2026-12-02T00:00:00.000Z",
     "updatedAt": "2026-12-02T00:00:00.000Z"
   },
@@ -359,7 +331,7 @@
     "screenshots": [],
     "url": "https://sabbath-school-attendance-sasda.vercel.app",
     "isPublished": true,
-    "displayOrder": 13,
+    "displayOrder": 12,
     "createdAt": "2026-12-02T00:00:00.000Z",
     "updatedAt": "2026-12-02T00:00:00.000Z"
   },
@@ -387,7 +359,7 @@
     "screenshots": [],
     "url": "https://azer-aiza-wedding.vercel.app",
     "isPublished": true,
-    "displayOrder": 14,
+    "displayOrder": 13,
     "createdAt": "2026-12-02T00:00:00.000Z",
     "updatedAt": "2026-12-02T00:00:00.000Z"
   },
@@ -415,7 +387,7 @@
     "screenshots": [],
     "url": "https://harth-and-kath-wedding-invitation.vercel.app",
     "isPublished": true,
-    "displayOrder": 15,
+    "displayOrder": 14,
     "createdAt": "2026-12-02T00:00:00.000Z",
     "updatedAt": "2026-12-02T00:00:00.000Z"
   },
@@ -443,7 +415,7 @@
     "screenshots": [],
     "url": "https://dos-cuisine.vercel.app",
     "isPublished": true,
-    "displayOrder": 16,
+    "displayOrder": 15,
     "createdAt": "2026-12-02T00:00:00.000Z",
     "updatedAt": "2026-12-02T00:00:00.000Z"
   },
@@ -471,7 +443,7 @@
     "screenshots": [],
     "url": "https://ordacy.vercel.app",
     "isPublished": true,
-    "displayOrder": 17,
+    "displayOrder": 16,
     "createdAt": "2026-12-02T00:00:00.000Z",
     "updatedAt": "2026-12-02T10:37:07.998Z"
   }
