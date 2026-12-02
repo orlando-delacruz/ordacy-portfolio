@@ -385,14 +385,6 @@
         "items": null
       },
       {
-        "id": "share-feedback",
-        "label": "Share feedback",
-        "eyebrow": null,
-        "title": "Share your experience.",
-        "description": "Send feedback for review. We publish it only with your permission.",
-        "items": null
-      },
-      {
         "id": "cta",
         "label": "Call to action",
         "eyebrow": "Let's work together",

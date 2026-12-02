@@ -2,10 +2,10 @@ import styled, { css } from 'styled-components'
 import { PrimaryAction } from '@/components/ui/styles/buttons.styled'
 import type { AppTheme } from '@/styles/theme'
 
-export const Invite = styled.div`
+export const FeedbackCta = styled.div`
   display: flex;
-  flex-wrap: wrap;
-  gap: ${({ theme }) => theme.spacing.md};
+  justify-content: center;
+  padding-block: ${({ theme }) => theme.spacing['2xl']};
 `
 
 export const Trigger = styled(PrimaryAction)`

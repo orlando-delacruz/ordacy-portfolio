@@ -29,11 +29,11 @@ the likes counter, and the shared admin dialog kit.
 5. **No email notification.** The admin dashboard shows the pending count and the
    Testimonials page defaults to the Pending tab. EmailJS feedback notifications are
    a possible later phase.
-6. **The form lives in a modal.** The `share-feedback` section renders immediately
-   after the testimonial cards — or the empty-state panel — and before the project
-   journey. It always renders outside `PageState` (even when no approved testimonials
-   exist), but only the **Give us feedback** button is in the page. The form mounts in
-   a public `Lightbox` after the click and is absent from the DOM while closed.
+6. **The form lives in a modal.** A **centered Give us feedback button** renders
+   immediately after the testimonial cards — or the empty-state panel, which no longer
+   carries its own Start a project action — and before the journey. There is no
+   heading or description block above it. The form mounts in a public `Lightbox`
+   after the click and is absent from the DOM while closed.
 
 ## Steps
 
@@ -48,8 +48,8 @@ the likes counter, and the shared admin dialog kit.
 - [x] **4. Public endpoint.** `POST /api/testimonials` with honeypot, validation,
   throttle, server-owned order, and service-role insert. `400` field errors, `429`,
   `503` missing config, `500` failure; `201 { ok: true }`.
-- [x] **5. Public form.** `feedback.ts` client service and a **Give us feedback**
-  button in the `share-feedback` section that opens a `Lightbox` modal with name,
+- [x] **5. Public form.** `feedback.ts` client service and a centered **Give us
+  feedback** button (no section heading) that opens a `Lightbox` modal with name,
   role, company, feedback, optional rating, consent, and privacy link. The form is
   not in the page DOM until the button is clicked. Success copy states that feedback
   may be edited/translated before publishing.
@@ -72,9 +72,10 @@ the likes counter, and the shared admin dialog kit.
   edited; Approve + Publish → appeared publicly; Reject → hidden; Delete → gone.
 - [x] Honeypot returned success without a row; the fourth submission from one IP in
   the window returned `429` (local API; test rows removed).
-- [x] Both themes and the empty page: only the **Give us feedback** button shows
-  until clicked; the modal opens with the form, Escape closes, focus returns, and
-  no console errors appeared. A dedicated 375px pass was not separately re-run.
+- [x] Both themes and the empty page: the empty panel has no Start a project action;
+  the centered **Give us feedback** button shows until clicked; the modal opens with
+  the form, Escape closes, focus returns, and no console errors appeared. A dedicated
+  375px pass was not separately re-run.
 
 ## Checkpoint
 

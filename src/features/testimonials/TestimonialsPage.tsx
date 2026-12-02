@@ -25,10 +25,6 @@ const items = testimonials
 const PAGE_SIZE = 4
 const header = pageHeader('testimonials')
 const cta = closingCta('testimonials', 'cta')
-const shareFeedbackFallback = {
-  title: 'Share your experience.',
-  description: 'Send feedback for review. We publish it only with your permission.',
-}
 
 export function TestimonialsPage() {
   usePageMeta(seo.testimonials)
@@ -52,16 +48,6 @@ export function TestimonialsPage() {
   const goToPage = (next: number) => {
     setPage(next)
     document.getElementById('feedback')?.scrollIntoView()
-  }
-
-  // A stale cached content payload may not have the new section yet; the
-  // invitation must still render rather than failing the whole route.
-  let shareFeedback: { title: string; description?: string } =
-    shareFeedbackFallback
-  try {
-    shareFeedback = sectionCopy('testimonials', 'share-feedback')
-  } catch {
-    // Keep the fallback until the content cache refreshes.
   }
 
   return (
@@ -134,21 +120,19 @@ export function TestimonialsPage() {
 
       </PageState>
 
-      <Section id="share-feedback" {...shareFeedback}>
-        <F.Invite>
-          <F.Trigger
-            type="button"
-            aria-haspopup="dialog"
-            onClick={(event) => {
-              setFeedbackTrigger(event.currentTarget)
-              setFeedbackOpen(true)
-            }}
-          >
-            <MessageSquarePlus size={18} strokeWidth={2} aria-hidden="true" />
-            Give us feedback
-          </F.Trigger>
-        </F.Invite>
-      </Section>
+      <F.FeedbackCta>
+        <F.Trigger
+          type="button"
+          aria-haspopup="dialog"
+          onClick={(event) => {
+            setFeedbackTrigger(event.currentTarget)
+            setFeedbackOpen(true)
+          }}
+        >
+          <MessageSquarePlus size={18} strokeWidth={2} aria-hidden="true" />
+          Give us feedback
+        </F.Trigger>
+      </F.FeedbackCta>
 
       <Section id="journey" {...sectionCopy('testimonials', 'journey')}>
         <Journey steps={steps} />

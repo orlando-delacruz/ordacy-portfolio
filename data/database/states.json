@@ -54,9 +54,7 @@
       "empty": {
         "title": "No testimonials yet.",
         "description": "Client feedback will appear here once it is approved for publishing.",
-        "actions": [
-          { "label": "Start a project", "to": "/contact", "icon": "MessagesSquare" }
-        ]
+        "actions": []
       }
     },
     "about": {
