@@ -1,1 +1,86 @@
-[]
+[
+  {
+    "id": "testimonial-richard-guevara",
+    "quote": "A highly motivated developer who is eager to learn modern technologies and continuously improve both technical and problem-solving skills.",
+    "name": "Richard Guevara",
+    "role": "Internship Supervisor",
+    "company": "Monte Carlo Technologies",
+    "rating": 5,
+    "initials": "RG",
+    "consent": true,
+    "status": "approved",
+    "isPublished": true,
+    "displayOrder": 1,
+    "createdAt": "2026-12-02T12:45:00.000Z"
+  },
+  {
+    "id": "testimonial-dhennis-nizal",
+    "quote": "Working with Orlando during our capstone project was a great experience. He consistently delivered his tasks on time, communicated well with the team, and showed strong dedication to building a quality product.",
+    "name": "Dhennis Nizal",
+    "role": "Full Stack Developer",
+    "company": "Capstone Team",
+    "rating": 5,
+    "initials": "DN",
+    "consent": true,
+    "status": "approved",
+    "isPublished": true,
+    "displayOrder": 2,
+    "createdAt": "2026-12-02T12:45:00.000Z"
+  },
+  {
+    "id": "testimonial-jorence-mendoza",
+    "quote": "Orlando was a reliable teammate throughout our capstone project. He contributed effectively to the development process and was always willing to collaborate and solve challenges with the team.",
+    "name": "Jorence Mendoza",
+    "role": "Full Stack Developer",
+    "company": "Capstone Team",
+    "rating": 5,
+    "initials": "JM",
+    "consent": true,
+    "status": "approved",
+    "isPublished": true,
+    "displayOrder": 3,
+    "createdAt": "2026-12-02T12:45:00.000Z"
+  },
+  {
+    "id": "testimonial-gabriel-villanueva",
+    "quote": "I had the opportunity to work with Orlando on several projects at Monte Carlo Technologies. He is detail-oriented, easy to work with, and consistently focused on delivering functional and user-friendly solutions.",
+    "name": "Gabriel Villanueva",
+    "role": "Full Stack Developer",
+    "company": "Monte Carlo Technologies",
+    "rating": 5,
+    "initials": "GV",
+    "consent": true,
+    "status": "approved",
+    "isPublished": true,
+    "displayOrder": 4,
+    "createdAt": "2026-12-02T12:45:00.000Z"
+  },
+  {
+    "id": "testimonial-darcy-tabafunda",
+    "quote": "Orlando developed our Classic English research website and exceeded our expectations. He was responsive, professional, and successfully transformed our requirements into a clean and functional website.",
+    "name": "Darcy Tabafunda",
+    "role": "TWA Student",
+    "company": "TWA",
+    "rating": 5,
+    "initials": "DT",
+    "consent": true,
+    "status": "approved",
+    "isPublished": true,
+    "displayOrder": 5,
+    "createdAt": "2026-12-02T12:45:00.000Z"
+  },
+  {
+    "id": "testimonial-maan-managbanag",
+    "quote": "Orlando and his team developed the SANHS website with professionalism and dedication. He listened carefully to our needs and delivered a solution that effectively represented our school online.",
+    "name": "Maan Managbanag",
+    "role": "Teacher",
+    "company": "SANHS",
+    "rating": 5,
+    "initials": "MM",
+    "consent": true,
+    "status": "approved",
+    "isPublished": true,
+    "displayOrder": 6,
+    "createdAt": "2026-12-02T12:45:00.000Z"
+  }
+]
