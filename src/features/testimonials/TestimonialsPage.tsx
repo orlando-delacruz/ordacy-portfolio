@@ -132,9 +132,6 @@ export function TestimonialsPage() {
           </Section>
         )}
 
-        <Section id="journey" {...sectionCopy('testimonials', 'journey')}>
-          <Journey steps={steps} />
-        </Section>
       </PageState>
 
       <Section id="share-feedback" {...shareFeedback}>
@@ -151,6 +148,10 @@ export function TestimonialsPage() {
             Give us feedback
           </F.Trigger>
         </F.Invite>
+      </Section>
+
+      <Section id="journey" {...sectionCopy('testimonials', 'journey')}>
+        <Journey steps={steps} />
       </Section>
 
       {feedbackOpen && (

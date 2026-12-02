@@ -29,10 +29,11 @@ the likes counter, and the shared admin dialog kit.
 5. **No email notification.** The admin dashboard shows the pending count and the
    Testimonials page defaults to the Pending tab. EmailJS feedback notifications are
    a possible later phase.
-6. **The form lives in a modal.** The `share-feedback` section always renders outside
-   `PageState` (even when no approved testimonials exist), but only the
-   **Give us feedback** button is in the page. The form mounts in a public `Lightbox`
-   after the click and is absent from the DOM while closed.
+6. **The form lives in a modal.** The `share-feedback` section renders immediately
+   after the testimonial cards — or the empty-state panel — and before the project
+   journey. It always renders outside `PageState` (even when no approved testimonials
+   exist), but only the **Give us feedback** button is in the page. The form mounts in
+   a public `Lightbox` after the click and is absent from the DOM while closed.
 
 ## Steps
 
