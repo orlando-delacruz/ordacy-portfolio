@@ -48,10 +48,10 @@ export function TestimonialLightbox({
   return (
     <Lightbox
       title="Client testimonial"
-      closeLabel="Close testimonial"
       onClose={onClose}
       returnFocusTo={returnFocusTo}
       scrollBody
+      hideClose
       feature={{
         icon: (
           <MessageSquareQuote size={24} strokeWidth={2} aria-hidden="true" />

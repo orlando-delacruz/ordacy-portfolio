@@ -25,7 +25,6 @@ export function ProjectDetails({
   return (
     <Lightbox
       title={project.title}
-      closeLabel="Close project details"
       onClose={onClose}
       returnFocusTo={returnFocusTo}
       size="lg"

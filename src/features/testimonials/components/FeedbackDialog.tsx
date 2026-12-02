@@ -15,11 +15,11 @@ export function FeedbackDialog({
   return (
     <Lightbox
       title="Give us feedback"
-      closeLabel="Close feedback form"
       onClose={onClose}
       returnFocusTo={returnFocusTo}
       size="lg"
       scrollBody
+      hideClose
       feature={{
         icon: <MessageSquarePlus size={24} strokeWidth={2} aria-hidden="true" />,
       }}

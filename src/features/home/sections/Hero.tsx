@@ -247,6 +247,7 @@ export function Hero() {
       {lightbox && (
         <Lightbox
           bare
+          hideClose
           title={lightbox === 'cover' ? 'Cover image' : 'Profile image'}
           caption={lightbox === 'cover' ? 'Ordacy cover artwork' : 'Ordacy logo'}
           onClose={() => setLightbox(null)}

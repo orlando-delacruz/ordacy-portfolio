@@ -123,6 +123,7 @@ export function TeamHero({ member }: TeamHeroProps) {
       {lightbox && avatarSrc && member.avatar && (
         <Lightbox
           bare
+          hideClose
           title={`Profile image of ${member.name}`}
           caption={`${member.name} · ${member.role}`}
           onClose={() => setLightbox(false)}
