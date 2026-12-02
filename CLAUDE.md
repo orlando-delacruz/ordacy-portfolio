@@ -37,7 +37,7 @@ npm test
 - `src/features/<route>/` one folder per page. Page sections and sub-components stay inside it, not in `src/components`.
 - `src/features/team/`: `TeamMemberPage` (`/team/:slug`), `components/TeamStrip` (hero strip), `sections/TeamHero` + `TeamResume`. The `team` copy group in `pages.json` holds only profile resume headings (admin preview at `/#team`).
 - `src/features/home/`: `HomePage.tsx` composes `sections/*`; `home.data.ts` just re-exports `@/data`. Reuse `components/ui` and sections shared with other pages (`PricingPlans`, `Faq` props, `ProjectDetails`); don't duplicate.
-- `src/styles/` `theme.ts`, GlobalStyles, breakpoints, typography. Design tokens: neutral light/dark surfaces, teal reserved for action and state; `radii.sm` is 10px; `layout` adds `readingMaxWidth` (68ch) and `formMaxWidth`; `motion` holds duration/easing tokens. Global `scroll-margin-top` keeps `/#id` anchors clear of sticky bars. `src/types/styled.d.ts` augments `DefaultTheme`; update it if `AppTheme` gains a top-level key.
+- `src/styles/` `theme.ts`, GlobalStyles, breakpoints, typography. Design tokens: neutral light/dark surfaces, teal reserved for action and state; `radii.sm` is 10px; `layout` caps the shell (`contentMaxWidth`), the shared public column (`contentColumnMaxWidth`, 70rem), and adds `readingMaxWidth` (68ch) and `formMaxWidth`; `motion` holds duration/easing tokens. Global `scroll-margin-top` keeps `/#id` anchors clear of sticky bars. `src/types/styled.d.ts` augments `DefaultTheme`; update it if `AppTheme` gains a top-level key.
 
 ## Hooks (reuse, don't recreate)
 

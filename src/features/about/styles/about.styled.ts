@@ -1,4 +1,5 @@
 import styled from 'styled-components'
+import { contentColumn } from '@/components/ui/styles/layout.styled'
 
 /* ---------- Hero ---------- */
 
@@ -159,6 +160,7 @@ export const HeroLead = styled.p`
 // The About reference uses a tighter rhythm than the site's 40px default,
 // with a hairline between every block.
 export const Block = styled.section`
+  ${contentColumn}
   padding-block: ${({ theme }) => theme.spacing.lg};
   border-top: 1px solid ${({ theme }) => theme.colors.border.default};
 

@@ -39,7 +39,7 @@ export const HeroBand = styled.div<{ $image?: string }>`
 
   @media (min-width: ${({ theme }) => theme.breakpoints.md}) {
     padding: ${({ theme }) => theme.spacing['2xl']}
-      ${({ theme }) => theme.spacing.xl};
+      ${({ theme }) => theme.spacing.lg};
     border-bottom-left-radius: ${({ theme }) => theme.radii.md};
     border-bottom-right-radius: ${({ theme }) => theme.radii.md};
     background-position: right center;
@@ -72,7 +72,7 @@ export const HeroGrid = styled.div`
   position: relative;
   z-index: 2;
   display: grid;
-  max-width: 70rem;
+  max-width: ${({ theme }) => theme.layout.contentColumnMaxWidth};
   margin-inline: auto;
 `
 

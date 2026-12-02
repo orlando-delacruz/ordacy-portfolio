@@ -79,6 +79,7 @@ Verify changes with lint, typecheck, build, and a browser check; run `npm test` 
 ## Design language (Quiet Authority — keep it consistent)
 
 - Whitespace first: public sections use fluid vertical rhythm (`clamp(3.5rem, 8vw, 5.5rem)`); separate sections with rhythm, not nested cards.
+- Horizontal rhythm: one public content column (`layout.contentColumnMaxWidth`, 70rem) is shared by the PageHero copy and every page section; full-bleed bands keep their background edge-to-edge. Use the `contentColumn` mixin, never per-page padding.
 - Neutral surfaces; teal is reserved for actions, active states, and small highlights. Static cards are border-only with no shadow; hover elevation only on clickable elements.
 - Motion only for state change: entrances, dialogs, drawers, tabs, toasts, route fades (200ms). No ambient loops except the testimonial marquee and the skeleton pulse (the state system's approved exception, static under `prefers-reduced-motion`). Every animation respects `prefers-reduced-motion`.
 - Controls are 44px public / 40px admin, 44px on coarse pointers. Icon-only buttons always carry `aria-label`.

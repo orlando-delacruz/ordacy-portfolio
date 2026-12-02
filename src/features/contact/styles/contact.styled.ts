@@ -1,5 +1,6 @@
 import styled, { css, keyframes } from 'styled-components'
 import { PrimaryAction } from '@/components/ui/styles/buttons.styled'
+import { contentColumn } from '@/components/ui/styles/layout.styled'
 import type { AppTheme } from '@/styles/theme'
 
 export {
@@ -143,6 +144,7 @@ export const HeroLead = styled.p`
 /* ---------- Layout ---------- */
 
 export const Layout = styled.div`
+  ${contentColumn}
   display: grid;
   gap: 2.5rem;
   /* Site-wide 40px section rhythm. */

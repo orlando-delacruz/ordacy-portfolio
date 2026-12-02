@@ -1,8 +1,10 @@
 import styled from 'styled-components'
 import { cardShell } from '@/components/ui/styles/card.styled'
+import { contentColumn } from '@/components/ui/styles/layout.styled'
 import { fluidFont } from '@/styles/typography'
 
 export const Resume = styled.div`
+  ${contentColumn}
   display: grid;
   gap: ${({ theme }) => theme.spacing.xl};
   align-items: start;
@@ -343,6 +345,7 @@ export const SkillsTogglePill = styled.span`
 // Full-width stack band under the resume columns: a long grouped list reads
 // better across the page than inside the narrow side card.
 export const StackBand = styled.section`
+  ${contentColumn}
   ${cardShell}
   display: grid;
   gap: ${({ theme }) => theme.spacing.lg};

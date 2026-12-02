@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import styled, { css, keyframes } from 'styled-components'
+import { contentColumn } from '@/components/ui/styles/layout.styled'
 
 /*
  * Motion: the first time the footer is seen (data-revealed, see SiteFooter.tsx)
@@ -67,6 +68,7 @@ const revealColumn = css<{ $index: number }>`
 `
 
 export const Grid = styled.div`
+  ${contentColumn}
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-areas: 'brand brand' 'explore pages';
@@ -221,6 +223,7 @@ export const FooterLink = styled(Link)`
 /* ---------- Bottom row ---------- */
 
 export const Bottom = styled.div`
+  ${contentColumn}
   display: flex;
   flex-wrap: wrap;
   align-items: center;

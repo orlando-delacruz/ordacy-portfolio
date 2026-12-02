@@ -176,7 +176,7 @@ Toggling the theme plays a ~950ms full-screen overlay in the destination theme c
 ## Responsive layout
 
 - **Desktop:** fixed sidebar + main content + Top Bar. The Top Bar and page content share one centered container.
-- **Width caps** (`src/styles/theme.ts` → `layout`): content max `1440px` (`contentMaxWidth`), whole application max `1680px` (`appMaxWidth`).
+- **Width caps** (`src/styles/theme.ts` → `layout`): shell content max `1440px` (`contentMaxWidth`), shared public content column `1120px`/`70rem` (`contentColumnMaxWidth`), whole application max `1680px` (`appMaxWidth`).
 - **Ultra-wide:** sidebar and content travel together inside the centered 1680px wrapper — the sidebar is offset from the viewport edge and the content region is capped beside it, so neither drifts apart nor stretches.
 - **Tablet/mobile:** sidebar hidden below `lg`; compact Top Bar with icon-only bottom navigation; no horizontal overflow at any tested breakpoint (320–2000px).
 

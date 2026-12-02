@@ -1,4 +1,5 @@
 import styled, { css, keyframes } from 'styled-components'
+import { contentColumn } from '@/components/ui/styles/layout.styled'
 
 /*
  * The public skeletons. One shared pulse owns the loading feel; reduced motion
@@ -77,6 +78,7 @@ export const Card = styled.div<{ $pad?: string }>`
 `
 
 export const Section = styled.section`
+  ${contentColumn}
   min-width: 0;
   padding-block: 2.5rem;
 `
@@ -137,7 +139,7 @@ export const HeroBand = styled.div`
 
   @media (min-width: ${({ theme }) => theme.breakpoints.md}) {
     padding: ${({ theme }) => theme.spacing['2xl']}
-      ${({ theme }) => theme.spacing.xl};
+      ${({ theme }) => theme.spacing.lg};
     border-bottom-left-radius: ${({ theme }) => theme.radii.md};
     border-bottom-right-radius: ${({ theme }) => theme.radii.md};
   }
@@ -149,7 +151,7 @@ export const HeroInner = styled.div`
   /* The band stays wide; the copy column matches the real 36rem hero copy. */
   grid-template-columns: minmax(0, 36rem);
   justify-items: start;
-  max-width: 70rem;
+  max-width: ${({ theme }) => theme.layout.contentColumnMaxWidth};
   min-width: 0;
   margin-inline: auto;
 `
@@ -973,6 +975,7 @@ export const NoteLine = styled.div`
 /* ---------- Legal document ---------- */
 
 export const LegalDoc = styled.div`
+  ${contentColumn}
   padding-top: 2.5rem;
   padding-bottom: ${({ theme }) => theme.spacing['3xl']};
 `
@@ -1181,6 +1184,7 @@ export const ProfileBack = styled(Block)`
 `
 
 export const Resume = styled.div`
+  ${contentColumn}
   display: grid;
   gap: ${({ theme }) => theme.spacing.xl};
   align-items: start;
@@ -1253,6 +1257,7 @@ export const Pills = styled.div`
 `
 
 export const SkillsBand = styled.div`
+  ${contentColumn}
   display: grid;
   gap: ${({ theme }) => theme.spacing.lg};
   margin-top: ${({ theme }) => theme.spacing.xl};
@@ -1318,6 +1323,7 @@ export const ProfileContactActions = styled.div`
 /* ---------- Closing CTA ---------- */
 
 export const CtaBand = styled.div`
+  ${contentColumn}
   display: grid;
   gap: ${({ theme }) => theme.spacing.xl};
   margin-block: ${({ theme }) => theme.spacing['2xl']};

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import styled, { css, keyframes } from 'styled-components'
 import { baseStyles } from '@/components/ui/styles/buttons.styled'
+import { contentColumn } from '@/components/ui/styles/layout.styled'
 
 /*
  * Motion: the first time the banner is seen (data-revealed, see CtaBanner.tsx)
@@ -23,6 +24,7 @@ const shapeIn = keyframes`
 
 // The page's one full-color surface: brand teal with navy ink in both themes.
 export const Banner = styled.section`
+  ${contentColumn}
   position: relative;
   display: grid;
   grid-template-areas:

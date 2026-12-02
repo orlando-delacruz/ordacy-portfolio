@@ -1,6 +1,8 @@
 import styled from 'styled-components'
+import { contentColumn } from '@/components/ui/styles/layout.styled'
 
 export const Doc = styled.div`
+  ${contentColumn}
   padding-top: 2.5rem;
   padding-bottom: ${({ theme }) => theme.spacing['3xl']};
 

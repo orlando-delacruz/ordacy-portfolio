@@ -45,6 +45,7 @@ const motion = {
 
 const layout = {
   contentMaxWidth: '90rem',
+  contentColumnMaxWidth: '70rem',
   appMaxWidth: '105rem',
   readingMaxWidth: '68ch',
   formMaxWidth: '40rem',
