@@ -356,11 +356,7 @@ export function SeoAdminPage() {
                       folder="seo"
                       optional
                       removable
-                      hint={
-                        r.ogImage
-                          ? '1200 × 630 px recommended.'
-                          : '1200 × 630 px recommended. None is set yet.'
-                      }
+                      hint="1200 × 630 px recommended."
                       defaultValue={r.ogImage}
                       error={errors.ogImage}
                     />

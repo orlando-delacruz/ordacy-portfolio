@@ -433,6 +433,15 @@ test('URL fields allow http(s) and rooted paths, reject dangerous schemes', () =
     }),
     /screenshots has an invalid value/,
   )
+  assert.equal(
+    validateRecord('projects', {
+      ...validProject(),
+      details: '',
+      challenge: '',
+      solution: '',
+    }),
+    null,
+  )
   assert.match(
     validateRecord('team', {
       ...validTeamMember(),
