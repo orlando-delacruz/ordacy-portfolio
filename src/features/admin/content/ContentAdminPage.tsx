@@ -205,7 +205,6 @@ export function ContentAdminPage() {
             {page && (
               <>
                 <S.PublicBar>
-                  <S.PublicLabel>Public page: {page.path}</S.PublicLabel>
                   {/* Full page load so the public page shows the latest edits. */}
                   <S.ViewPage
                     href={page.path === '/404' ? '/page-not-found' : page.path}
