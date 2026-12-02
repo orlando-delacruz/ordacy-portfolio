@@ -4,9 +4,10 @@
 real values. Views becomes a shared anonymous counter; Projects counts published
 project records.
 
-**Status:** completed (`a47c504`) — the live SQL, Vercel environment variable,
-production hero, 30-minute dedupe, direct-page recording, and per-IP throttle were
-verified on 2026-12-02. Production: https://ordacy.vercel.app.
+**Status:** completed (`a47c504`, animation follow-up `1019835`) — the live SQL,
+Vercel environment variable, production hero, 30-minute dedupe, direct-page
+recording, per-IP throttle, count-up motion, and reduced-motion jump were verified on
+2026-12-02. Production: https://ordacy.vercel.app.
 
 **Prerequisites:** Phase 08 completed (`5d10741`), including the public feedback form
 and its pending admin review.
@@ -54,6 +55,10 @@ and its pending admin review.
   `legal.json`, `.env.example`, `README.md`, `AGENTS.md`, `CLAUDE.md`, and this index.
 - [x] **6. Tests.** `tests/views.test.mjs` covers bucket boundaries and the throttle
   window; `tests/rules.test.mjs` confirms legacy `profileStats.projects` is dropped.
+- [x] **7. Count-up motion.** `src/hooks/useCountUp.ts` eases each numeric stat toward
+  its target over 800 ms with an ease-out curve. The animated text is `aria-hidden`;
+  a visually hidden final value keeps screen readers and the Likes live region on the
+  settled number. Reduced-motion visitors jump straight to the target.
 
 ## Verification
 
@@ -72,6 +77,9 @@ and its pending admin review.
   endpoint kept returning `200`. All test rows were deleted afterwards.
 - [x] Production: the live hero shows the live counter, and a reload in the same
   30-minute bucket does not increment it; the console was clean.
+- [x] Count-up: local samples showed Views `0 → 14 → 17`; with
+  `prefers-reduced-motion: reduce` emulated, the same samples jumped `0 → 17` with no
+  intermediate frames. The visible and accessible stat values matched after settling.
 - [ ] Admin Settings save with the slimmer stats document (requires the owner's TOTP
   session). The rules test covers the dropped `projects` field; a live save is still
   pending.
@@ -92,3 +100,4 @@ tamper-proof; the throttles only slow inflation.
 ## Commit
 
 `feat: add live profile views and project count`
+`feat: animate the hero stat counters`
