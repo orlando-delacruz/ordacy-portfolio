@@ -3,8 +3,10 @@
 **Goal:** replace the flat desktop sidebar with an identity-led studio rail and add
 a brand entry sequence that resolves into the page at every viewport size.
 
-**Status:** implemented on `develop`; production deployment and owner admin save
-are the remaining checks.
+**Status:** completed (`8d9c82f`, deployed `dpl_3WhXwJ95KxSg7iekWg1jp71Qnqda`) —
+the intro, rail, and placeholder social links were verified on
+https://ordacy.vercel.app. The owner still needs to save the real profile URLs in
+Settings with a TOTP session.
 
 ## Locked decisions
 
@@ -51,7 +53,7 @@ are the remaining checks.
 - [x] **6. Responsive and accessibility.** Verify 320, 390, 1024, and 1440
   widths; reduced-motion bypass; Skip/Escape; focus returns to `#main-content`
   on skip; social labels and new-tab attributes.
-- [ ] **7. Production.** Deploy; confirm the rail, placeholders, and intro on the
+- [x] **7. Production.** Deploy; confirm the rail, placeholders, and intro on the
   live site. Owner saves the real profile URLs in Settings; the public rail
   updates after the content cache refreshes (about 60 seconds).
 
@@ -65,4 +67,5 @@ are the remaining checks.
   `target="_blank"` and `rel="noopener noreferrer"`, placeholder hrefs, light and
   dark themes.
 - [ ] Admin browser save with the owner TOTP session (sign-in required).
-- [ ] Production deployment and live content refresh.
+- [x] Production deployment and live intro/rail checks; the owner's social URL
+  save and the subsequent content refresh remain.
