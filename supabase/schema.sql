@@ -208,6 +208,20 @@ create table public.inquiry_throttle (
   request_count integer not null
 );
 
+-- Public like counter (Phase 07). One row per anonymous browser visitor.
+-- `ip_hash` is a salted hash used only to bound new visitors per network;
+-- the raw address is never stored. Toggling updates `liked` on the same row.
+create table public.likes (
+  visitor_id uuid primary key,
+  ip_hash text not null,
+  liked boolean not null default true,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create index likes_ip_created_idx on public.likes (ip_hash, created_at desc);
+create index likes_liked_idx on public.likes (liked) where liked = true;
+
 -- Row Level Security, enabled everywhere with no policies.
 -- Deliberate deny-all: anon and authenticated callers get no direct table
 -- access, so there is no policy surface to get wrong. The public reads only
@@ -226,6 +240,7 @@ alter table public.seo enable row level security;
 alter table public.site enable row level security;
 alter table public.settings enable row level security;
 alter table public.inquiry_throttle enable row level security;
+alter table public.likes enable row level security;
 
 -- Defense in depth: RLS already denies rows, and these revokes remove the
 -- table privileges Supabase grants to anon/authenticated by default.
@@ -235,14 +250,14 @@ revoke all on
   public.pages, public.services, public.plans, public.faqs,
   public.projects, public.testimonials, public.team, public.gallery,
   public.inquiries, public.seo, public.site, public.settings,
-  public.inquiry_throttle
+  public.inquiry_throttle, public.likes
 from anon, authenticated;
 
 grant all on
   public.pages, public.services, public.plans, public.faqs,
   public.projects, public.testimonials, public.team, public.gallery,
   public.inquiries, public.seo, public.site, public.settings,
-  public.inquiry_throttle
+  public.inquiry_throttle, public.likes
 to service_role;
 
 commit;

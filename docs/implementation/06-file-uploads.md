@@ -5,8 +5,10 @@ inputs remain. Images and the resume PDF go to a public Supabase Storage bucket
 `media`; records keep storing the full public URL, so the public site renders
 unchanged. The API deletes files that are replaced or removed.
 
-**Status:** implemented — rules, endpoint, cleanup, UI, and docs are in place. The
-checks pass; the owner's real-upload checkpoint and the phase commit are pending.
+**Status:** completed (`6640409`) — rules, endpoint, cleanup, UI, and docs are in
+place. The owner checkpoint was verified on 2026-12-02: team photo/dark photo/resume,
+gallery, project thumbnail + screenshot, and OG image uploads render publicly;
+Settings shows `Connected (Supabase Storage)`; replaced test objects were deleted.
 
 **Prerequisites:** Phases 00–05 committed, including the admin redesign (`b202467`)
 and the admin API auth gate.
@@ -137,28 +139,28 @@ UI, no uploads for link fields, and no new environment variables.
 - [x] `POST /api/upload` rejects anonymous requests (401, verified against the dev
       server); bad folders, oversized files, and spoofed types are covered by the
       pure tests; 403 comes from the shared owner gate.
-- [ ] One real upload per folder returns a public URL that loads in the browser.
-- [ ] Replacing a file in a record deletes the old object; deleting the record
-      deletes its objects. (The diff rules are tested; a real save is pending the
-      owner pass.)
-- [ ] Settings shows `Connected (Supabase Storage)` only after `GET /api/upload`
-      succeeds. (Implemented; needs a signed-in check.)
+- [x] One real upload per folder returns a public URL that loads in the browser.
+- [x] Replacing a file in a record deletes the old object; deleting the record
+      deletes its objects. (Verified with the gallery and project test records.)
+- [x] Settings shows `Connected (Supabase Storage)` only after `GET /api/upload`
+      succeeds. (Verified in the signed-in admin.)
 - [x] `/api/backup` retention still passes its pure test; the backup endpoint was
       refactored onto the shared Storage helpers without behavior changes.
 - [x] No file URL text input remains; the admin stays change-aware.
 
 ## Owner checklist
 
-- [ ] Nothing to configure: the endpoint creates the `media` bucket (public) on
+- [x] Nothing to configure: the endpoint creates the `media` bucket (public) on
       first upload and reuses the existing Supabase variables. Confirm the bucket
       appears in Supabase → Storage after the first upload.
-- [ ] Upload one real image per folder, then check the public site shows it.
-- [ ] Confirm the `backups` bucket is still private.
+- [x] Upload one real image per folder, then check the public site shows it.
+- [x] Confirm the `backups` bucket is still private.
 
 ## Checkpoint (owner)
 
-Sign in, replace the gallery image with a real upload from your phone and desktop,
-confirm the public gallery shows it, and confirm the weekly backup still runs.
+Verified on 2026-12-02: real uploads replaced the team photo/dark photo/resume and
+set the OG image; gallery and project test uploads rendered publicly and were deleted
+with their Storage objects; Settings showed the Storage connection.
 
 ## Review criteria
 
@@ -169,4 +171,4 @@ four checks pass.
 
 ## Commit
 
-`feat: upload media through supabase storage`
+`feat: store admin media in supabase storage` (`6640409`)

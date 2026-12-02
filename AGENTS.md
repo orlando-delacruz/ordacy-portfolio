@@ -17,9 +17,10 @@ Verify changes with lint, typecheck, build, and a browser check; run `npm test` 
 `npm run dev` loads `.env.local` (gitignored by `*.local`); copy `.env.example`. Vercel needs the same names in project settings.
 
 - Client (public by design): `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`.
-- Server only: `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_USER_ID`, `ADMIN_TOTP_FACTOR_ID`, `EMAILJS_SERVICE_ID`, `EMAILJS_TEMPLATE_ID`, `EMAILJS_PUBLIC_KEY`, `EMAILJS_PRIVATE_KEY`, `INQUIRY_IP_SALT`, `CRON_SECRET`.
+- Server only: `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_USER_ID`, `ADMIN_TOTP_FACTOR_ID`, `EMAILJS_SERVICE_ID`, `EMAILJS_TEMPLATE_ID`, `EMAILJS_PUBLIC_KEY`, `EMAILJS_PRIVATE_KEY`, `INQUIRY_IP_SALT`, `LIKES_IP_SALT`, `CRON_SECRET`.
 - `ADMIN_USER_ID` and `ADMIN_TOTP_FACTOR_ID` are the owner allowlist and the pinned verified TOTP factor. Both fail closed: unset means the admin API denies every request. `node --env-file=.env.local scripts/auth-info.mjs` prints them after enrollment; re-record the factor id after any reset.
 - `INQUIRY_IP_SALT` salts the contact form's per-IP throttle hashes and fails closed: unset means `/api/inquiries` returns `500`.
+- `LIKES_IP_SALT` salts the like counter's per-IP hashes and fails closed: unset means `/api/likes` returns `503`.
 - `CRON_SECRET` protects `/api/keepalive` and `/api/backup`; both fail closed with `401` when it is unset or wrong. Vercel cron requests carry it automatically once the variable is set. The weekly backup lands in the private Supabase Storage bucket `backups`; `api/backup.mjs` creates it on first run, forces it private, and keeps the newest 8 files.
 - Never put a server variable behind a `VITE_` name or in client code.
 
@@ -28,11 +29,12 @@ Verify changes with lint, typecheck, build, and a browser check; run `npm test` 
 - `src/app/router.tsx` — all routes; `src/app/App.tsx` wires providers.
 - `src/components/navigation/navigation.ts` — single source of truth for nav labels, paths, icons, and Top Bar page titles.
 - `src/features/<route>/` — one folder per page. All pages are built; Home lives under `src/features/home/` (`sections/`, shared `components/`, copy/data in `home.data.ts`); public content arrives from `GET /api/content` through `@/data` (JSON in `data/database/` is the seed and static-page source); shared UI is in `src/components/ui`.
-- `api/` — Vercel functions: `content.mjs` (public payload), `admin.mjs` (authenticated CRUD), `inquiries.mjs` (public contact submit + EmailJS), `upload.mjs` (authenticated media upload), `keepalive.mjs` (daily Supabase activity ping), `backup.mjs` (weekly JSON dump), and `_lib/` (`auth.mjs`, `cron.mjs`, `backup.mjs`, `storage.mjs`, `upload.mjs`, `rules.mjs`, `inquiries.mjs`, `map.mjs`, `http.mjs`). `data/icons.json` is the icon allowlist shared by `src/data/icons.ts` and `api/_lib/rules.mjs`; keep them in step.
-- `src/services/` — the admin and contact data layer. Admin calls go through `/api/admin` with a Supabase bearer token; `uploads.ts` sends files to `/api/upload`; `inquiries.ts` posts the public contact form and drains pre-phase-04 drafts; `scripts/seed-supabase.mjs` re-seeds from JSON; `scripts/auth-info.mjs` prints the owner auth ids.
+- `api/` — Vercel functions: `content.mjs` (public payload), `admin.mjs` (authenticated CRUD), `inquiries.mjs` (public contact submit + EmailJS), `likes.mjs` (public like count/toggle), `upload.mjs` (authenticated media upload), `keepalive.mjs` (daily Supabase activity ping), `backup.mjs` (weekly JSON dump), and `_lib/` (`auth.mjs`, `cron.mjs`, `backup.mjs`, `storage.mjs`, `upload.mjs`, `likes.mjs`, `request.mjs`, `rules.mjs`, `inquiries.mjs`, `map.mjs`, `http.mjs`). `data/icons.json` is the icon allowlist shared by `src/data/icons.ts` and `api/_lib/rules.mjs`; keep them in step.
+- `src/services/` — the admin and contact data layer. Admin calls go through `/api/admin` with a Supabase bearer token; `uploads.ts` sends files to `/api/upload`; `likes.ts` reads and toggles the public counter; `inquiries.ts` posts the public contact form and drains pre-phase-04 drafts; `scripts/seed-supabase.mjs` re-seeds from JSON; `scripts/auth-info.mjs` prints the owner auth ids.
 - `src/styles/theme.ts` — design tokens; `src/types/styled.d.ts` — styled-components theme typing.
 - `RootLayout` owns the shell (sidebar, Top Bar, mobile bottom nav, skip link, content width). Pages render content only.
 - Shared surfaces: `src/components/ui/CtaBanner.tsx` is the teal closing banner used by Home and Projects; `src/features/projects/components/ProjectCard.tsx` is the image-led card used by the Home 3D carousel (`ProjectsCarousel.tsx`), the Projects desktop white-card grid, and the Projects mobile horizontal row list (below `md`, with segmented filter bar + pagination).
+- Public hero likes are a live anonymous counter (`GET/POST /api/likes`, `public.likes`): one random visitor id per browser, one row per visitor, a salted IP hash, and 12 new visitors per 15 minutes per IP. The Settings Likes value is a fallback and hides the stat when blank. Never present the count as tamper-proof; a determined visitor can still inflate it.
 - Shared logic: `src/hooks` (`useDialogFocusTrap` for any modal dialog, `useMediaQuery`, `useScrollDirection`), `useHomePageMeta` (`src/features/home`). Theme state lives in `src/app/ThemeProvider.tsx` (always starts light, see below).
 
 ## Admin (authenticated CMS)
@@ -117,4 +119,4 @@ Theme is the saved manual choice, else the OS theme (followed live). `index.html
 
 ## Deployment
 
-`vercel.json` rewrites all paths except `/api/*` to `/index.html` and schedules two Hobby-compatible crons: `/api/keepalive` daily at 09:00 and `/api/backup` Mondays at 03:00 (both UTC). Vercel adds `Authorization: Bearer <CRON_SECRET>` to those invocations. Verify the crons in the Vercel dashboard after deploy, and that the private `backups` bucket receives one file per week.
+`vercel.json` rewrites all paths except `/api/*` to `/index.html` and schedules two Hobby-compatible crons: `/api/keepalive` daily at 09:00 and `/api/backup` Mondays at 03:00 (both UTC). Vercel adds `Authorization: Bearer <CRON_SECRET>` to those invocations. Verify the crons in the Vercel dashboard after deploy, and that the private `backups` bucket receives one file per week. The public `likes` table is created once with `supabase/likes.sql`; never run `supabase/schema.sql` against live data.

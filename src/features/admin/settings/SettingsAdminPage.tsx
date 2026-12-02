@@ -219,8 +219,9 @@ function ProfileStatsForm({ site, onSave }: { site: SiteRecord; onSave: (next: S
         <U.PanelTitle id="settings-profile-stats">Profile stats</U.PanelTitle>
       </U.PanelHeader>
       <U.PanelText>
-        The three figures in the homepage hero. Keep them short; leave a
-        field blank to hide it.
+        Views and projects are content. Likes is counted live; the value here
+        is a fallback shown while the counter loads, and a blank value hides
+        the stat.
       </U.PanelText>
       <F.Form
         onSubmit={submit}
@@ -231,7 +232,13 @@ function ProfileStatsForm({ site, onSave }: { site: SiteRecord; onSave: (next: S
         <F.Grid>
           <TextField idPrefix="sitestats" name="profileViews" label="Views" defaultValue={site.profileStats.views} />
           <TextField idPrefix="sitestats" name="profileProjects" label="Projects" defaultValue={site.profileStats.projects} />
-          <TextField idPrefix="sitestats" name="profileLikes" label="Likes" defaultValue={site.profileStats.likes} />
+          <TextField
+            idPrefix="sitestats"
+            name="profileLikes"
+            label="Likes fallback"
+            hint="Shown only while the live count loads. Leave blank to hide the Likes stat."
+            defaultValue={site.profileStats.likes}
+          />
         </F.Grid>
         <F.Actions>
           <U.PrimaryAction type="submit" disabled={busy || !dirty}>

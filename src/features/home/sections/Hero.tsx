@@ -1,10 +1,12 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { FolderKanban, Phone, ThumbsUp } from 'lucide-react'
 import { useAppTheme } from '@/app/theme-context'
 import darkAvatar from '@/assets/images/ordacy-avatar-dark-mode.png'
 import lightAvatar from '@/assets/images/ordacy-avatar.png'
+import { VisuallyHidden } from '@/components/state/VisuallyHidden'
 import { Lightbox } from '@/components/ui/Lightbox'
 import { TeamStrip } from '@/features/team/components/TeamStrip'
+import { getLikes, setLiked as saveLike } from '@/services/likes'
 import * as S from './styles/hero.styled'
 import { getSection, site } from '@/data'
 
@@ -18,12 +20,13 @@ function readLiked(): boolean {
   }
 }
 
-// Profile stats are site content, edited in Settings. Blank values stay hidden.
-const stats = [
-  { label: 'Views', value: site.profileStats.views },
-  { label: 'Projects', value: site.profileStats.projects },
-  { label: 'Likes', value: site.profileStats.likes },
-].filter((stat) => stat.value.trim() !== '')
+function writeLiked(liked: boolean) {
+  try {
+    localStorage.setItem(LIKED_KEY, liked ? '1' : '0')
+  } catch {
+    // Storage unavailable (private mode): keep the state for this visit.
+  }
+}
 
 type LightboxContent = 'cover' | 'avatar' | null
 
@@ -32,23 +35,76 @@ export function Hero() {
   const [lightbox, setLightbox] = useState<LightboxContent>(null)
   const [trigger, setTrigger] = useState<HTMLButtonElement | null>(null)
   const [liked, setLiked] = useState(readLiked)
+  const [likeCount, setLikeCount] = useState<number | null>(null)
+  const [likeBusy, setLikeBusy] = useState(false)
+  const [likeError, setLikeError] = useState('')
+  const interacted = useRef(false)
   // Remounts the icon so the pop animation restarts on every click.
   const [likePulse, setLikePulse] = useState(0)
 
   const avatar = theme === 'dark' ? darkAvatar : lightAvatar
 
-  const toggleLike = () => {
+  useEffect(() => {
+    let active = true
+    getLikes()
+      .then((state) => {
+        if (!active || interacted.current) return
+        setLikeCount(state.count)
+        setLiked(state.liked)
+        writeLiked(state.liked)
+      })
+      .catch(() => {
+        // Keep the Settings fallback when the counter is unreachable.
+      })
+    return () => {
+      active = false
+    }
+  }, [])
+
+  const toggleLike = async () => {
+    if (likeBusy) return
+    interacted.current = true
+    const next = !liked
     setLikePulse((pulse) => pulse + 1)
-    setLiked((prev) => {
-      const next = !prev
-      try {
-        localStorage.setItem(LIKED_KEY, next ? '1' : '0')
-      } catch {
-        // Storage unavailable (private mode): keep the state for this visit.
-      }
-      return next
-    })
+    setLikeError('')
+    setLiked(next)
+    setLikeCount((count) =>
+      count === null ? count : Math.max(0, count + (next ? 1 : -1)),
+    )
+    setLikeBusy(true)
+    try {
+      const state = await saveLike(next)
+      setLikeCount(state.count)
+      setLiked(state.liked)
+      writeLiked(state.liked)
+    } catch (error) {
+      setLiked(!next)
+      setLikeCount((count) =>
+        count === null ? count : Math.max(0, count + (next ? -1 : 1)),
+      )
+      setLikeError(
+        error instanceof Error && /Too many|unavailable/.test(error.message)
+          ? error.message
+          : 'Could not save your like. Try again.',
+      )
+    } finally {
+      setLikeBusy(false)
+    }
   }
+
+  const stats = [
+    { label: 'Views', value: site.profileStats.views },
+    { label: 'Projects', value: site.profileStats.projects },
+    {
+      label: 'Likes',
+      value:
+        site.profileStats.likes.trim() === ''
+          ? ''
+          : likeCount === null
+            ? site.profileStats.likes
+            : likeCount.toLocaleString(),
+    },
+  ].filter((stat) => stat.value.trim() !== '')
 
   const openLightbox =
     (content: Exclude<LightboxContent, null>) =>
@@ -93,7 +149,11 @@ export function Hero() {
               {stats.map((stat) => (
                 <S.Stat key={stat.label}>
                   <S.StatLabel>{stat.label}</S.StatLabel>
-                  <S.StatCount>{stat.value}</S.StatCount>
+                  <S.StatCount
+                    aria-live={stat.label === 'Likes' ? 'polite' : undefined}
+                  >
+                    {stat.value}
+                  </S.StatCount>
                 </S.Stat>
               ))}
             </S.Stats>
@@ -112,6 +172,7 @@ export function Hero() {
             type="button"
             $liked={liked}
             aria-pressed={liked}
+            aria-busy={likeBusy || undefined}
             aria-label={liked ? 'Unlike' : 'Like'}
             title={liked ? 'Unlike' : 'Like'}
             onClick={toggleLike}
@@ -120,6 +181,11 @@ export function Hero() {
               <ThumbsUp size={20} strokeWidth={2} aria-hidden="true" />
             </S.LikeIcon>
           </S.LikeButton>
+          {likeError && (
+            <VisuallyHidden>
+              <span role="status">{likeError}</span>
+            </VisuallyHidden>
+          )}
         </S.Actions>
       </S.ProfileRow>
       <TeamStrip />

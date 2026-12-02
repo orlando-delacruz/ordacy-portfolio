@@ -8,8 +8,13 @@
 // InquiryRecord (src/data/types.ts) and the email template uses snake_case
 // variables. `emailNotification` is the exact EmailJS REST body.
 
-import { createHash, randomUUID } from 'node:crypto'
+import { randomUUID } from 'node:crypto'
+import { clientIp, hashIp } from './request.mjs'
 import { isPlainObject } from './rules.mjs'
+
+// Re-exported for the inquiry tests and the handler; the implementation is
+// shared with the public likes endpoint.
+export { clientIp, hashIp }
 
 export const THROTTLE_LIMIT = 3
 export const THROTTLE_WINDOW_MS = 15 * 60 * 1000
@@ -156,26 +161,6 @@ export function inquiryRecord(value, id, now) {
 }
 
 /* ---------- Throttle ---------- */
-
-/**
- * Salted hash of the client address. The raw IP is never stored; the salt
- * must come from the environment so the table is useless if it leaks.
- */
-export function hashIp(ip, salt) {
-  return createHash('sha256').update(`${salt}\u0000${ip}`).digest('hex')
-}
-
-/**
- * First `x-forwarded-for` entry, else the socket address, else `unknown`.
- * Vercel always sets the header; the dev server falls back to the socket.
- */
-export function clientIp(forwardedFor, fallback = '') {
-  const header = Array.isArray(forwardedFor) ? forwardedFor[0] : forwardedFor
-  const first = typeof header === 'string' ? header.split(',')[0].trim() : ''
-  if (first) return first
-  const socket = typeof fallback === 'string' ? fallback.trim() : ''
-  return socket || 'unknown'
-}
 
 /**
  * One request against the stored window. Allows three requests per 15
