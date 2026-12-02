@@ -111,13 +111,12 @@ const targets = [
     table: 'projects',
     file: 'projects.json',
     key: 'id',
-    // ProjectRecord (the `type` field is kept by design)
+    // ProjectRecord
     rows: (projects) =>
       projects.map((project) => ({
         id: project.id,
         slug: project.slug,
         title: project.title,
-        type: project.type,
         icon: project.icon,
         category: project.category,
         summary: project.summary,

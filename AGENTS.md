@@ -58,7 +58,7 @@ Verify changes with lint, typecheck, build, and a browser check; run `npm test` 
 - Add a route in **both** `router.tsx` and `navigation.ts`. Top Bar titles, sidebar/mobile nav, and footer all derive from `navigation.ts`; an unlisted route makes the Top Bar show "Page not found". Bottom-nav entries additionally require a Phosphor `mobileIcon` (`MobileNavigationItem`). Dynamic routes (`/team/:slug`) are resolved in `getPageTitle()` via the published data.
 - Homepage `/#<id>` links rely on `HomePage`'s hash-scroll effect. New homepage sections should use `Section` with an `id` (e.g. `services`, `pricing`, `work`, `faqs`). The hero team strip uses `id="team"` on a plain `div`.
 - Every page calls `usePageMeta(seo.<page>)` for title, description, OG, canonical and noindex.
-- Content integrity: only real client feedback and permissioned projects are stored; never invent quotes, client results, or case studies. Concept demos, if any, are clearly labeled as concept work. With none, the public Projects and Testimonials empty states are the honest fallback.
+- Content integrity: only real client feedback and permissioned projects are stored; never invent quotes, client results, or case studies. With none, the public Projects and Testimonials empty states are the honest fallback.
 
 ## Public state system
 

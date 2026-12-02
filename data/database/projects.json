@@ -1,1 +1,478 @@
-[]
+[
+  {
+    "id": "afhomes-ecofarm",
+    "slug": "afhomes-ecofarm",
+    "title": "AF Homes Ecofarm",
+    "icon": "LayoutDashboard",
+    "category": "Business platform",
+    "summary": "Membership-card sales, resort operations, and staff administration for AF Homes.",
+    "details": "A TypeScript monorepo for AF Homes Ecofarm that combines the public resort site, a customer membership portal, and staff administration. The platform runs on Supabase Postgres, Auth, and Storage through a single API layer.",
+    "challenge": "Membership sales, customer records, resort operations, and staff tools were spread across separate workflows.",
+    "solution": "One platform connects the public site, member portal, and staff admin to a shared Supabase backend with role-based access.",
+    "features": [
+      "Membership-card sales",
+      "Customer portal",
+      "Staff and operations admin",
+      "Sales and commission tracking",
+      "Supabase Auth and Storage"
+    ],
+    "image": {
+      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/2aa8a6b9-7157-4ca1-b89f-973e922de5d2.jpg",
+      "alt": "AF Homes Ecofarm homepage"
+    },
+    "screenshots": [],
+    "url": "https://portal.afhomes.com.ph",
+    "isPublished": true,
+    "displayOrder": 1,
+    "createdAt": "2026-12-02T00:00:00.000Z",
+    "updatedAt": "2026-12-02T00:00:00.000Z"
+  },
+  {
+    "id": "afhomes-platform",
+    "slug": "afhomes-platform",
+    "title": "AFHomes Platform",
+    "icon": "LayoutDashboard",
+    "category": "Business platform",
+    "summary": "A sales and member platform for AFHomes: contracts, payments, commissions, and Stay Points.",
+    "details": "A Next.js platform for the AFHomes sales network, covering customers, VIP contracts, payments, commissions, membership, and Stay Points. It uses Firebase Auth, Data Connect/PostgreSQL, and Storage, with TanStack Query and Table on the front end.",
+    "challenge": "Sales agents, contracts, payments, and member benefits were managed in disconnected tools.",
+    "solution": "A single role-based workspace connects the sales pipeline, customer records, payment tracking, and member rewards.",
+    "features": [
+      "Sales network and agents",
+      "Customer and VIP contracts",
+      "Payment and commission tracking",
+      "Membership and Stay Points",
+      "Role-based admin"
+    ],
+    "image": {
+      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/74330313-cbea-4f78-a800-50f605793fb1.jpg",
+      "alt": "AFHomes Platform homepage"
+    },
+    "screenshots": [],
+    "url": "https://afhomes-platform.vercel.app",
+    "isPublished": true,
+    "displayOrder": 2,
+    "createdAt": "2026-12-02T00:00:00.000Z",
+    "updatedAt": "2026-12-02T00:00:00.000Z"
+  },
+  {
+    "id": "zaf-one",
+    "slug": "zaf-one",
+    "title": "ZAF ONE",
+    "icon": "ShoppingCart",
+    "category": "Business platform",
+    "summary": "Two-store business management for staff: sales, inventory, shared credit, and reports.",
+    "details": "A mobile-first business management app for Amara and Zeann, a two-store business. Staff record per-store sales and inventory while sharing customers, credit, and collection across both stores.",
+    "challenge": "Two stores shared customers and credit but needed separate sales and inventory records.",
+    "solution": "A single staff workspace keeps store-level sales and stock accurate while giving both stores one shared customer and credit ledger.",
+    "features": [
+      "Per-store sales and inventory",
+      "Shared customer records",
+      "Credit and collection tracking",
+      "Staff and admin views",
+      "Business reporting"
+    ],
+    "image": {
+      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/0789ae27-88f6-4592-b043-0539eba3c805.jpg",
+      "alt": "ZAF ONE sign-in screen"
+    },
+    "screenshots": [],
+    "url": "https://zafone.vercel.app",
+    "isPublished": true,
+    "displayOrder": 3,
+    "createdAt": "2026-12-02T00:00:00.000Z",
+    "updatedAt": "2026-12-02T00:00:00.000Z"
+  },
+  {
+    "id": "jad-realty",
+    "slug": "jad-realty",
+    "title": "JA&D Realty",
+    "icon": "House",
+    "category": "Real estate",
+    "summary": "A real estate platform for property listings, client inquiries, and agent workflows.",
+    "details": "A public property site and admin for JA&D Realty Services, a licensed independent brokerage focused on titled, income-oriented property opportunities.",
+    "challenge": "Property listings, buyer inquiries, and brokerage operations needed one consistent workflow.",
+    "solution": "A public listings site and admin keep property details current and route inquiries to the team.",
+    "features": [
+      "Property listings and details",
+      "Location search",
+      "Inquiry and contact flow",
+      "Admin content management",
+      "Email notifications"
+    ],
+    "image": {
+      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/52e17d39-ec1d-4b67-ac76-fbafecbb8548.jpg",
+      "alt": "JA&D Realty homepage"
+    },
+    "screenshots": [],
+    "url": "https://jadrealty.vercel.app",
+    "isPublished": true,
+    "displayOrder": 4,
+    "createdAt": "2026-12-02T00:00:00.000Z",
+    "updatedAt": "2026-12-02T00:00:00.000Z"
+  },
+  {
+    "id": "cleanmyface",
+    "slug": "cleanmyface",
+    "title": "CleanMyFace",
+    "icon": "ShieldCheck",
+    "category": "Health & beauty",
+    "summary": "A premium skincare marketing site for CleanMyFace by Peerpharm.",
+    "details": "A polished marketing site for CleanMyFace by Peerpharm, built around two six-step dermocosmetic systems: Plump It Up for normal-to-dry skin and Stay Clear for oily-to-troubled skin.",
+    "challenge": "The brand needed a clear, premium home for two product systems and their supporting information.",
+    "solution": "A calm editorial landing page connects the product story, routines, and product detail pages.",
+    "features": [
+      "Landing page",
+      "Two product systems",
+      "Product detail pages",
+      "Legal pages",
+      "Responsive layout"
+    ],
+    "image": {
+      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/8f44d881-24d2-4853-87ef-fe9b5973d59f.jpg",
+      "alt": "CleanMyFace homepage"
+    },
+    "screenshots": [],
+    "url": "https://cleanmyface.vercel.app",
+    "isPublished": true,
+    "displayOrder": 5,
+    "createdAt": "2026-12-02T00:00:00.000Z",
+    "updatedAt": "2026-12-02T00:00:00.000Z"
+  },
+  {
+    "id": "leidi-bud-dentals",
+    "slug": "leidi-bud-dentals",
+    "title": "Leidi Bud Dentals",
+    "icon": "ShieldCheck",
+    "category": "Health & beauty",
+    "summary": "A dental clinic website with services, appointment requests, and patient FAQs.",
+    "details": "A clinic website for Leidi Bud Dentals covering treatments, patient information, appointment requests, and confirmation emails.",
+    "challenge": "Patients needed one clear place to understand treatments and request an appointment.",
+    "solution": "A friendly service-led site with a simple booking request flow and automatic confirmation.",
+    "features": [
+      "Treatment and service pages",
+      "Appointment requests",
+      "Confirmation emails",
+      "Patient FAQs",
+      "Responsive layout"
+    ],
+    "image": {
+      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/6f8d42f1-59b9-4bc4-af4f-1dd5e0024256.jpg",
+      "alt": "Leidi Bud Dentals homepage"
+    },
+    "screenshots": [],
+    "url": "https://leidibuddentals.vercel.app",
+    "isPublished": true,
+    "displayOrder": 6,
+    "createdAt": "2026-12-02T00:00:00.000Z",
+    "updatedAt": "2026-12-02T00:00:00.000Z"
+  },
+  {
+    "id": "melbourne-photobooth",
+    "slug": "melbourne-photobooth",
+    "title": "Melbourne Photobooth Hire",
+    "icon": "Globe",
+    "category": "Marketing website",
+    "summary": "A photobooth marketing site with packages, gallery, FAQs, and a custom CMS.",
+    "details": "An SEO-focused marketing site for a Melbourne photobooth business, with service and package pages, a gallery, FAQs, and a booking inquiry flow. A custom CMS lets the business manage content.",
+    "challenge": "The business needed a polished, search-friendly site it could update without a developer.",
+    "solution": "A content-led marketing site pairs clear package pages with a custom admin for ongoing updates.",
+    "features": [
+      "Service and package pages",
+      "Gallery",
+      "FAQ and business information",
+      "Booking inquiries",
+      "Custom CMS"
+    ],
+    "image": {
+      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/03f15377-2bcb-4d4a-a7f9-f446339ecb82.jpg",
+      "alt": "Melbourne Photobooth Hire homepage"
+    },
+    "screenshots": [],
+    "url": "https://www.melbournephotoboothhire.com.au",
+    "isPublished": true,
+    "displayOrder": 7,
+    "createdAt": "2026-12-02T00:00:00.000Z",
+    "updatedAt": "2026-12-02T00:00:00.000Z"
+  },
+  {
+    "id": "sydney-photobooth",
+    "slug": "sydney-photobooth",
+    "title": "Sydney Photobooth Hire",
+    "icon": "Images",
+    "category": "Marketing website",
+    "summary": "A one-page photobooth hire site for Sydney events, packages, and enquiries.",
+    "details": "A one-page marketing site for Sydney Photobooth Hire, covering three services, nine packages, a gallery, and an enquiry flow. It is built with semantic HTML, CSS, and browser JavaScript.",
+    "challenge": "The business needed a fast, focused page that makes packages and enquiry paths obvious.",
+    "solution": "A single scrolling page groups services, package comparison, gallery, and a short enquiry form.",
+    "features": [
+      "Service and package catalogue",
+      "Photo gallery",
+      "Enquiry form",
+      "Responsive layout",
+      "SEO metadata"
+    ],
+    "image": {
+      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/c382cb59-9651-4263-9a41-5e06eaa13484.jpg",
+      "alt": "Sydney Photobooth Hire homepage"
+    },
+    "screenshots": [],
+    "url": "https://photoboothsydneyhire.com.au",
+    "isPublished": true,
+    "displayOrder": 8,
+    "createdAt": "2026-12-02T00:00:00.000Z",
+    "updatedAt": "2026-12-02T00:00:00.000Z"
+  },
+  {
+    "id": "shot-and-prints",
+    "slug": "shot-and-prints",
+    "title": "Shot and Prints",
+    "icon": "Images",
+    "category": "Marketing website",
+    "summary": "A photobooth hire website for Melbourne events, with packages and a gallery.",
+    "details": "A photobooth and 360 booth hire site for Melbourne events, with service pages, package details, a gallery, FAQs, and contact information. It is built with Astro and deployed as a static site.",
+    "challenge": "Event bookers needed a clear view of booth options and what each package includes.",
+    "solution": "A fast static site leads with the event atmosphere, then makes packages, gallery, and contact easy to scan.",
+    "features": [
+      "Booth and 360 hire pages",
+      "Package details",
+      "Event gallery",
+      "FAQ and contact pages",
+      "Static Astro build"
+    ],
+    "image": {
+      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/25f1001a-94a0-46cc-85f0-fc34cc4bf050.jpg",
+      "alt": "Shot and Prints homepage"
+    },
+    "screenshots": [],
+    "url": "https://shotandprints.com.au",
+    "isPublished": true,
+    "displayOrder": 9,
+    "createdAt": "2026-12-02T00:00:00.000Z",
+    "updatedAt": "2026-12-02T00:00:00.000Z"
+  },
+  {
+    "id": "moments-in-blooms",
+    "slug": "moments-in-blooms",
+    "title": "Moments in Blooms",
+    "icon": "Globe",
+    "category": "Marketing website",
+    "summary": "A luxury event styling website with services, gallery, and inquiry flows.",
+    "details": "A marketing site for Moments in Blooms, a Melbourne event styling business. It presents floral styling, thoughtful details, gallery work, and an enquiry path in a restrained editorial layout.",
+    "challenge": "The studio needed a site that felt as considered as its event styling work.",
+    "solution": "An editorial layout uses generous space, a serif type scale, and quiet motion to frame the work.",
+    "features": [
+      "Service overview",
+      "Gallery",
+      "Enquiry flow",
+      "Editorial layout",
+      "Responsive design"
+    ],
+    "image": {
+      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/18a39dac-10a5-4fc5-b557-439b1e613ed8.jpg",
+      "alt": "Moments in Blooms homepage"
+    },
+    "screenshots": [],
+    "url": "https://momentsinblooms.com.au",
+    "isPublished": true,
+    "displayOrder": 10,
+    "createdAt": "2026-12-02T00:00:00.000Z",
+    "updatedAt": "2026-12-02T00:00:00.000Z"
+  },
+  {
+    "id": "sanhs-website",
+    "slug": "sanhs-website",
+    "title": "SANHS Website",
+    "icon": "Lightbulb",
+    "category": "Education",
+    "summary": "A school website for San Antonio National High School.",
+    "details": "A public website for San Antonio National High School in San Antonio, Quezon, covering enrollment, academic programs, announcements, and school events.",
+    "challenge": "Students, parents, and staff needed one reliable source for school information.",
+    "solution": "A clear school site groups enrollment, programs, announcements, and events into simple paths.",
+    "features": [
+      "Enrollment information",
+      "Academic programs",
+      "Announcements",
+      "School events",
+      "Responsive layout"
+    ],
+    "image": {
+      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/99b0fed0-5c58-41a7-98c9-643e94236ef7.jpg",
+      "alt": "San Antonio National High School homepage"
+    },
+    "screenshots": [],
+    "url": "https://sanhs301385-edu.vercel.app",
+    "isPublished": true,
+    "displayOrder": 11,
+    "createdAt": "2026-12-02T00:00:00.000Z",
+    "updatedAt": "2026-12-02T00:00:00.000Z"
+  },
+  {
+    "id": "classic-english",
+    "slug": "classic-english",
+    "title": "Classic English",
+    "icon": "Lightbulb",
+    "category": "Education",
+    "summary": "A classic literature site with story summaries, analysis, and interactive content.",
+    "details": "A literature learning site that presents classic stories with summaries, analysis, and interactive content designed to make the texts engaging.",
+    "challenge": "Classic literature can feel distant; readers needed an accessible way into each story.",
+    "solution": "A reading-focused site pairs each text with summaries, analysis, and interactive prompts.",
+    "features": [
+      "Story summaries",
+      "Literary analysis",
+      "Interactive content",
+      "Reading-focused layout",
+      "Responsive design"
+    ],
+    "image": {
+      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/0d29c91c-c2b3-44e6-a74c-b07cde04074c.jpg",
+      "alt": "Classic English homepage"
+    },
+    "screenshots": [],
+    "url": "https://classic-english.vercel.app",
+    "isPublished": true,
+    "displayOrder": 12,
+    "createdAt": "2026-12-02T00:00:00.000Z",
+    "updatedAt": "2026-12-02T00:00:00.000Z"
+  },
+  {
+    "id": "church-attendance",
+    "slug": "church-attendance",
+    "title": "Sabbath School Attendance",
+    "icon": "UsersRound",
+    "category": "Community",
+    "summary": "A Sabbath School attendance tracker for quick weekly recording and reporting.",
+    "details": "A web app for Sabbath School attendance at SASDA, built to record weekly attendance by class and review the history.",
+    "challenge": "Weekly attendance was tedious to record and hard to review across classes.",
+    "solution": "A simple sign-in workspace records attendance quickly and keeps a clear weekly history.",
+    "features": [
+      "Class attendance entry",
+      "Member records",
+      "Attendance dashboard",
+      "Session history",
+      "Responsive staff layout"
+    ],
+    "image": {
+      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/76f3d316-2ebf-4aa7-9cb9-24949db27b46.jpg",
+      "alt": "Sabbath School Attendance sign-in screen"
+    },
+    "screenshots": [],
+    "url": "https://sabbath-school-attendance-sasda.vercel.app",
+    "isPublished": true,
+    "displayOrder": 13,
+    "createdAt": "2026-12-02T00:00:00.000Z",
+    "updatedAt": "2026-12-02T00:00:00.000Z"
+  },
+  {
+    "id": "azer-aiza",
+    "slug": "azer-aiza",
+    "title": "Azer & Aiza Wedding",
+    "icon": "CalendarCheck",
+    "category": "Wedding",
+    "summary": "A romantic wedding invitation with schedule, attire, venue, and RSVP details.",
+    "details": "A wedding invitation site for Azer and Aiza with an opening invitation, wedding details, countdown, venue maps, program, entourage, attire guide, and gift guide.",
+    "challenge": "Guests needed the wedding details, schedule, and venue information in one shareable place.",
+    "solution": "A single invitation site opens with a personal welcome, then guides guests through the day.",
+    "features": [
+      "Opening invitation",
+      "Wedding details and countdown",
+      "Venue maps",
+      "Program and entourage",
+      "Attire and gift guides"
+    ],
+    "image": {
+      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/0dfb9c87-9a9f-4cfa-9b1d-5fa9b72bdcc3.jpg",
+      "alt": "Azer and Aiza wedding invitation hero"
+    },
+    "screenshots": [],
+    "url": "https://azer-aiza-wedding.vercel.app",
+    "isPublished": true,
+    "displayOrder": 14,
+    "createdAt": "2026-12-02T00:00:00.000Z",
+    "updatedAt": "2026-12-02T00:00:00.000Z"
+  },
+  {
+    "id": "hk-wedding",
+    "slug": "hk-wedding",
+    "title": "Harthwel & Khatrina",
+    "icon": "CalendarCheck",
+    "category": "Wedding",
+    "summary": "A gated wedding invitation with an animated envelope, schedule, and RSVP.",
+    "details": "A mobile-first wedding invitation for Harthwel and Khatrina, with a courtesy access code, an animated envelope reveal, music, venue details, the programme, entourage, and gift information.",
+    "challenge": "The couple wanted a private-feeling invitation that still gave guests every practical detail.",
+    "solution": "An access-code gate opens into an animated invitation with the schedule, venues, and RSVP path.",
+    "features": [
+      "Access-code gate",
+      "Animated envelope reveal",
+      "Music and motion",
+      "Venue and programme details",
+      "RSVP hand-off"
+    ],
+    "image": {
+      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/5b447a94-ef2f-4b35-b09b-b88bf6f68049.jpg",
+      "alt": "Harthwel and Khatrina wedding invitation hero"
+    },
+    "screenshots": [],
+    "url": "https://harth-and-kath-wedding-invitation.vercel.app",
+    "isPublished": true,
+    "displayOrder": 15,
+    "createdAt": "2026-12-02T00:00:00.000Z",
+    "updatedAt": "2026-12-02T00:00:00.000Z"
+  },
+  {
+    "id": "dos-cuisine",
+    "slug": "dos-cuisine",
+    "title": "Dos Cuisine",
+    "icon": "Compass",
+    "category": "Restaurant",
+    "summary": "A dark, gold-accented restaurant website with menu, story, and contact pages.",
+    "details": "A responsive restaurant website for Dos Cuisine with a dark theme and gold accents, covering the menu, the restaurant's story, and contact information.",
+    "challenge": "The restaurant needed an elegant site that made its menu and story easy to explore.",
+    "solution": "A dark, gold-accented layout pairs food imagery with clear menu and contact paths.",
+    "features": [
+      "Home and menu",
+      "Restaurant story",
+      "Contact details",
+      "Responsive layout",
+      "Food-led photography"
+    ],
+    "image": {
+      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/d55ba43e-c3fb-4772-a0ef-10ec280b95b5.jpg",
+      "alt": "Dos Cuisine homepage"
+    },
+    "screenshots": [],
+    "url": "https://dos-cuisine.vercel.app",
+    "isPublished": true,
+    "displayOrder": 16,
+    "createdAt": "2026-12-02T00:00:00.000Z",
+    "updatedAt": "2026-12-02T00:00:00.000Z"
+  },
+  {
+    "id": "ordacy-portfolio",
+    "slug": "ordacy-portfolio",
+    "title": "Ordacy Portfolio",
+    "icon": "Code",
+    "category": "Portfolio",
+    "summary": "The Ordacy website: services, pricing, projects, and client inquiries.",
+    "details": "The public Ordacy site, built with React, Vite, and Supabase. It presents services, pricing, a project showcase, testimonials, and a contact flow backed by a small admin CMS.",
+    "challenge": "Ordacy needed a site that explained its services and made starting a conversation easy.",
+    "solution": "A structured marketing site pairs clear service and pricing pages with a project showcase and an inquiry form.",
+    "features": [
+      "Service and pricing pages",
+      "Project showcase",
+      "Testimonials",
+      "Contact inquiries",
+      "Admin CMS"
+    ],
+    "image": {
+      "src": "https://gthrfzmwjpmqdwnkswyk.supabase.co/storage/v1/object/public/media/projects/928e6eec-beef-4401-93f4-897f48905d95.jpg",
+      "alt": "Ordacy homepage hero"
+    },
+    "screenshots": [],
+    "url": "https://ordacy.vercel.app",
+    "isPublished": true,
+    "displayOrder": 17,
+    "createdAt": "2026-12-02T00:00:00.000Z",
+    "updatedAt": "2026-12-02T10:37:07.998Z"
+  }
+]

@@ -92,7 +92,6 @@ create table public.projects (
   id text primary key,
   slug text not null unique,
   title text not null,
-  type text not null check (type in ('client-project', 'concept-demo')),
   icon text not null,
   category text not null,
   summary text not null,

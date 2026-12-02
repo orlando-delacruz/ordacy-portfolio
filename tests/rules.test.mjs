@@ -137,7 +137,6 @@ test('record payload validation accepts complete records', () => {
       id: 'project',
       slug: 'project',
       title: 'Project',
-      type: 'client-project',
       icon: 'Globe',
       category: 'Web',
       summary: 'Summary',
@@ -169,13 +168,6 @@ test('record payload validation rejects missing or mistyped fields', () => {
   assert.match(
     validateRecord('services', { ...validService, id: '../escape' }),
     /id has an invalid value/,
-  )
-  assert.match(
-    validateRecord('projects', {
-      ...validProject(),
-      type: 'sample',
-    }),
-    /type has an invalid value/,
   )
   assert.match(
     validateRecord('testimonials', {
@@ -274,7 +266,6 @@ function validProject() {
     id: 'project',
     slug: 'project',
     title: 'Project',
-    type: 'client-project',
     icon: 'Globe',
     category: 'Web',
     summary: 'Summary',

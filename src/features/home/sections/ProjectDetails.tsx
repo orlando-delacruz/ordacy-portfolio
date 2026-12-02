@@ -64,11 +64,7 @@ export function ProjectDetails({
         </S.DetailGallery>
 
         <S.DetailContent>
-          <S.DetailCategory>
-            {project.type === 'concept-demo'
-              ? `Concept demo · ${project.category}`
-              : project.category}
-          </S.DetailCategory>
+          <S.DetailCategory>{project.category}</S.DetailCategory>
           {/* Same description as the project card. */}
           <S.DetailText>{project.summary}</S.DetailText>
 

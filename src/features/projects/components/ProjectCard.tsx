@@ -28,10 +28,7 @@ export function ProjectCard({
   onDetails,
 }: ProjectCardProps) {
   const ProjectIcon = project.icon
-  // Concept projects have no live site yet: preview the first prototype screen
-  // until a real URL is added in the admin.
-  const websiteHref = project.url ?? project.screenshots[0]?.src ?? null
-  const isConcept = project.type === 'concept-demo'
+  const websiteHref = project.url
 
   if (layout === 'grid') {
     return (
@@ -49,7 +46,6 @@ export function ProjectCard({
             <ProjectIcon size={12} strokeWidth={2.5} aria-hidden="true" />
             <S.CategoryLabel>{project.category}</S.CategoryLabel>
           </S.Category>
-          {isConcept && <S.ConceptTag>Concept</S.ConceptTag>}
         </S.GridMedia>
 
         <S.GridBody>
@@ -60,12 +56,7 @@ export function ProjectCard({
                 href={websiteHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={
-                  project.url
-                    ? `Visit website: ${project.title} (opens in a new tab)`
-                    : `View website prototype: ${project.title} (opens in a new tab)`
-                }
-                title={project.url ? undefined : 'Prototype preview only'}
+                aria-label={`Visit website: ${project.title} (opens in a new tab)`}
               >
                 <Globe size={16} strokeWidth={2} aria-hidden="true" />
                 Visit
@@ -115,12 +106,7 @@ export function ProjectCard({
                   href={websiteHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={
-                    project.url
-                      ? `Visit website: ${project.title} (opens in a new tab)`
-                      : `View website prototype: ${project.title} (opens in a new tab)`
-                  }
-                  title={project.url ? undefined : 'Prototype preview only'}
+                  aria-label={`Visit website: ${project.title} (opens in a new tab)`}
                 >
                   <Globe size={16} strokeWidth={2} aria-hidden="true" />
                   Visit
@@ -164,9 +150,7 @@ export function ProjectCard({
       <S.Scrim />
       <S.Category>
         <ProjectIcon size={12} strokeWidth={2.5} aria-hidden="true" />
-        <S.CategoryLabel>
-          {isConcept ? `Concept · ${project.category}` : project.category}
-        </S.CategoryLabel>
+        <S.CategoryLabel>{project.category}</S.CategoryLabel>
       </S.Category>
 
       <S.Overlay>
@@ -177,12 +161,7 @@ export function ProjectCard({
               href={websiteHref}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={
-                project.url
-                  ? `Visit website: ${project.title} (opens in a new tab)`
-                  : `View website prototype: ${project.title} (opens in a new tab)`
-              }
-              title={project.url ? undefined : 'Prototype preview only'}
+              aria-label={`Visit website: ${project.title} (opens in a new tab)`}
             >
               <Globe size={16} strokeWidth={2} aria-hidden="true" />
               <S.VisitShort>Visit</S.VisitShort>

@@ -9,17 +9,15 @@ import {
   Images,
   Link2,
   Plus,
-  Shapes,
   Tag,
   Type,
 } from 'lucide-react'
 import { useState } from 'react'
-import type { ProjectRecord, ProjectShot, ProjectType } from '@/data'
+import type { ProjectRecord, ProjectShot } from '@/data'
 import { projectsService, saveOrder } from '@/services'
 import { AdminPage } from '../components/AdminPage'
 import { ConfirmDialog } from '../components/ConfirmDialog'
 import { DialogPanel, IconField } from '../components/DialogKit'
-import { Dropdown } from '../components/Dropdown'
 import { FileField } from '../components/FileField'
 import { FormDialog } from '../components/FormDialog'
 import type { FieldErrors } from '../components/FormDialog'
@@ -37,16 +35,6 @@ type Dialog =
   | { kind: 'edit'; record: ProjectRecord | null; trigger: HTMLButtonElement }
   | { kind: 'delete'; record: ProjectRecord; trigger: HTMLButtonElement }
   | null
-
-const projectTypeLabels: Record<ProjectType, string> = {
-  'client-project': 'Client project',
-  'concept-demo': 'Concept demo',
-}
-
-const projectTypeOptions = [
-  { value: 'client-project', label: 'Client project (shown with permission)' },
-  { value: 'concept-demo', label: 'Concept demo (labeled as concept work)' },
-]
 
 /** Shots travel through FormData as a JSON array (see ShotsField). */
 const parseShots = (value: string): ProjectShot[] => {
@@ -91,7 +79,6 @@ export function ProjectsAdminPage() {
     const fields = {
       title,
       slug,
-      type: text(data, 'type') as ProjectType,
       icon: text(data, 'icon'),
       category: text(data, 'category'),
       summary: text(data, 'summary'),
@@ -139,7 +126,7 @@ export function ProjectsAdminPage() {
         <EmptyState
           icon={FolderKanban}
           title="No projects yet."
-          text="Add a client project you have permission to show, or a clearly labeled concept demo."
+          text="Add a client project you have permission to show."
         />
       )}
       {status === 'ready' && projects.length > 0 && (
@@ -148,7 +135,6 @@ export function ProjectsAdminPage() {
             <thead>
               <tr>
                 <th scope="col">Project</th>
-                <th scope="col">Type</th>
                 <th scope="col">Category</th>
                 <th scope="col">Published</th>
                 <th scope="col">Updated</th>
@@ -165,11 +151,6 @@ export function ProjectsAdminPage() {
                       <strong>{project.title}</strong>
                       <span>/{project.slug}</span>
                     </U.CellStrong>
-                  </td>
-                  <td data-label="Type">
-                    <U.Badge $tone={project.type === 'concept-demo' ? 'warning' : 'info'}>
-                      {projectTypeLabels[project.type]}
-                    </U.Badge>
                   </td>
                   <td data-label="Category">{project.category}</td>
                   <td data-label="Published">
@@ -230,7 +211,7 @@ export function ProjectsAdminPage() {
           subtitle={
             dialog.record
               ? `Last updated ${formatDateTime(dialog.record.updatedAt)}`
-              : 'New client project or concept demo'
+              : 'New client project'
           }
           validate={(data) =>
             validate(data, projects.filter((project) => project.id !== dialog.record?.id))
@@ -292,23 +273,6 @@ function ProjectFields({ record, errors, categories }: ProjectFieldsProps) {
               defaultValue={record?.slug}
               error={errors.slug}
             />
-          </IconField>
-          <IconField icon={Shapes}>
-            <F.Field>
-              <F.Label htmlFor="project-type">
-                <span>
-                  Type
-                  <F.Required aria-hidden="true">*</F.Required>
-                  <F.SrOnly>required</F.SrOnly>
-                </span>
-              </F.Label>
-              <Dropdown
-                id="project-type"
-                name="type"
-                defaultValue={record?.type ?? 'client-project'}
-                options={projectTypeOptions}
-              />
-            </F.Field>
           </IconField>
           <IconField icon={Tag}>
             <F.Field>

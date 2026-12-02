@@ -167,13 +167,10 @@ export type ProjectShot = {
   alt: string
 }
 
-export type ProjectType = 'client-project' | 'concept-demo'
-
 export type ProjectRecord = {
   id: string
   slug: string
   title: string
-  type: ProjectType
   /** Shown in the card's category badge. */
   icon: string
   category: string

@@ -394,7 +394,6 @@ const RECORD_FIELDS = {
     id: [isRecordId],
     slug: [isText],
     title: [isText],
-    type: [(value) => value === 'client-project' || value === 'concept-demo'],
     icon: [isKnownIcon],
     category: [isText],
     summary: [isText],

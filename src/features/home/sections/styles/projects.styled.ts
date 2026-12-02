@@ -394,7 +394,7 @@ export const Image = styled.img`
   object-fit: cover;
 `
 
-// Frosted pill shared by the category and concept badges.
+// Frosted pill for the category badge.
 const badgeBase = css`
   position: absolute;
   top: var(--inset);
@@ -454,10 +454,9 @@ export const Category = styled.span`
   left: var(--inset);
   ${badgeBase}
 
-  /* Concept-demo grid cards carry a Concept tag on the right, so the category
-     yields room instead of running underneath it. */
+  /* Grid cards use a slightly smaller label than the carousel. */
   ${Card}[data-layout='grid'] & {
-    max-width: calc(100% - 2 * var(--inset) - 5.5rem);
+    max-width: calc(100% - 2 * var(--inset));
     font-size: calc(${({ theme }) => theme.typography.fontSizes.xs} * 0.92);
     letter-spacing: 0.02em;
   }
@@ -466,45 +465,6 @@ export const Category = styled.span`
   @container (max-width: 22rem) {
     ${Card}[data-layout='grid'] & {
       font-size: ${fluidFont(0.625)};
-    }
-  }
-
-  /* Phones drop the Concept tag on concept-demo cards, so the category can use
-     the full width instead of truncating. */
-  @container (max-width: 20.75rem) {
-    ${Card}[data-layout='grid'] & {
-      max-width: calc(100% - 2 * var(--inset));
-    }
-  }
-`
-
-// Concept-demo cards carry this tag so the concept-work label stays per card
-// without squeezing the category into a truncated "Concept · ..." string.
-export const ConceptTag = styled.span`
-  --inset: clamp(
-    ${({ theme }) => theme.spacing.sm},
-    5cqi,
-    ${({ theme }) => theme.spacing.md}
-  );
-  right: var(--inset);
-  ${badgeBase}
-
-  ${Card}[data-layout='grid'] & {
-    font-size: calc(${({ theme }) => theme.typography.fontSizes.xs} * 0.92);
-    letter-spacing: 0.06em;
-  }
-
-  @container (max-width: 22rem) {
-    ${Card}[data-layout='grid'] & {
-      padding-inline: ${({ theme }) => theme.spacing.sm};
-      font-size: ${fluidFont(0.625)};
-      letter-spacing: 0.04em;
-    }
-  }
-
-  @container (max-width: 20.75rem) {
-    ${Card}[data-layout='grid'] & {
-      display: none;
     }
   }
 `
