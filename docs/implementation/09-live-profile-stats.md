@@ -70,8 +70,8 @@ and its pending admin review.
 - [x] Direct `/projects` load recorded one session; repeating the same visitor did not.
 - [x] Throttle: 12 new visitor rows were accepted, then the count stayed flat while the
   endpoint kept returning `200`. All test rows were deleted afterwards.
-- [x] Production: the live hero shows the counter (`Views 1`), and a reload does not
-  increment it; the console was clean.
+- [x] Production: the live hero shows the live counter, and a reload in the same
+  30-minute bucket does not increment it; the console was clean.
 - [ ] Admin Settings save with the slimmer stats document (requires the owner's TOTP
   session). The rules test covers the dropped `projects` field; a live save is still
   pending.
