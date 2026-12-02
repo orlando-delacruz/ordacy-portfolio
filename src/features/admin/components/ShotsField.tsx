@@ -86,7 +86,8 @@ export function ShotsField({ name, label, defaultValue, error: formError }: Shot
         ref={hiddenRef}
         type="hidden"
         name={name}
-        defaultValue={JSON.stringify(shots)}
+        value={JSON.stringify(shots)}
+        readOnly
       />
       {shots.length > 0 && (
         <S.Shots>

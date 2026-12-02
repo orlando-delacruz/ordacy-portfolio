@@ -114,7 +114,8 @@ export function FileField({
         ref={hiddenRef}
         type="hidden"
         name={name}
-        defaultValue={defaultValue ?? ''}
+        value={current}
+        readOnly
       />
       <S.MediaCard>
         <S.MediaPreview $empty={!current}>
