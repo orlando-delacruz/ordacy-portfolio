@@ -25,7 +25,7 @@ const processSteps = ['one', 'two', 'three', 'four']
 const faqRows = ['one', 'two', 'three', 'four', 'five']
 
 /**
- * Home page skeleton: profile hero, plans, project carousel, the testimonial
+ * Home page skeleton: profile hero, project carousel, plans, the testimonial
  * marquee when testimonials exist, process rail, FAQ list and closing CTA. The
  * section compositions reuse the real section styles so the placeholder keeps
  * the page rhythm.
@@ -34,8 +34,8 @@ export function HomeSkeleton() {
   return (
     <SkeletonPage label="Loading home page">
       <SkeletonHomeHero />
-      <SkeletonPlanCards />
       <SkeletonProjectCarousel />
+      <SkeletonPlanCards />
 
       {testimonials.length > 0 && (
         <Section.Wrapper>

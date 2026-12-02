@@ -27,8 +27,8 @@ export function HomePage() {
       skeleton={<HomeSkeleton />}
       empty={false}
     >
-      {plans.length > 0 && <Pricing />}
       <Projects />
+      {plans.length > 0 && <Pricing />}
       {hasTestimonials && <Testimonials />}
       {steps.length > 0 && <Process />}
       {faqs.length > 0 && <Faq />}
