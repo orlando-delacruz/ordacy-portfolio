@@ -1,12 +1,24 @@
-import { ArrowDown, ArrowUp, Ellipsis, Layers, Pencil } from 'lucide-react'
+import {
+  ArrowDown,
+  ArrowUp,
+  Ellipsis,
+  Eye,
+  Layers,
+  ListChecks,
+  Pencil,
+  Shapes,
+  Type,
+} from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type { ServiceRecord } from '@/data'
 import { saveOrder, servicesService } from '@/services'
 import { AdminPage } from '../components/AdminPage'
+import { DialogPanel, IconField } from '../components/DialogKit'
 import { FormDialog } from '../components/FormDialog'
 import type { FieldErrors } from '../components/FormDialog'
 import { DataIcon, IconSelect } from '../components/RecordControls'
 import { EmptyState, ErrorState, LoadingState } from '../components/States'
+import * as D from '../components/styles/dialog.styled'
 import * as F from '../components/styles/form.styled'
 import * as U from '../components/styles/admin-ui.styled'
 import { TextField } from '../components/TextField'
@@ -209,7 +221,9 @@ export function ServicesAdminPage() {
 
       {editing && (
         <FormDialog
-          title={`Edit ${editing.record.title}`}
+          title="Edit service"
+          icon={<Layers size={24} strokeWidth={2} aria-hidden="true" />}
+          subtitle={`Editing ${editing.record.title}`}
           validate={validate}
           onClose={() => setEditing(null)}
           returnFocusTo={editing.trigger}
@@ -231,68 +245,89 @@ export function ServicesAdminPage() {
           }
         >
           {(errors) => (
-            <>
-              <TextField idPrefix="service" name="title" label="Title" defaultValue={editing.record.title} error={errors.title} />
-              <TextField
-                idPrefix="service"
-                name="description"
-                label="Description"
-                multiline
-                softLimit={160}
-                hint="One or two sentences shown under the title."
-                defaultValue={editing.record.description}
-                error={errors.description}
-              />
-              <TextField
-                idPrefix="service"
-                name="problem"
-                label="Problem it solves"
-                multiline
-                rows={3}
-                defaultValue={editing.record.problem}
-                error={errors.problem}
-              />
-              <F.Grid>
+            <D.Sections>
+              <DialogPanel id="service-panel-content" icon={Layers} title="Service">
+                <IconField icon={Type}>
+                  <TextField idPrefix="service" name="title" label="Title" required defaultValue={editing.record.title} error={errors.title} />
+                </IconField>
                 <TextField
                   idPrefix="service"
-                  name="capabilities"
-                  label="Capabilities"
+                  name="description"
+                  label="Description"
+                  required
                   multiline
-                  hint="One per line. Only what Ordacy can deliver."
-                  defaultValue={editing.record.capabilities.join('\n')}
-                  error={errors.capabilities}
+                  softLimit={160}
+                  hint="One or two sentences shown under the title."
+                  defaultValue={editing.record.description}
+                  error={errors.description}
                 />
                 <TextField
                   idPrefix="service"
-                  name="useCases"
-                  label="Typical use cases"
-                  optional
+                  name="problem"
+                  label="Problem it solves"
+                  required
                   multiline
-                  hint="One per line."
-                  defaultValue={editing.record.useCases.join('\n')}
+                  rows={3}
+                  defaultValue={editing.record.problem}
+                  error={errors.problem}
                 />
-                <TextField
-                  idPrefix="service"
-                  name="audience"
-                  label="Who it is for"
-                  defaultValue={editing.record.audience}
-                  wide
-                />
-              </F.Grid>
-              <F.Grid>
-                <F.Field>
-                  <F.Label htmlFor="service-icon">Icon</F.Label>
-                  <IconSelect id="service-icon" name="icon" defaultValue={editing.record.icon} />
-                </F.Field>
-                <F.Field>
-                  <F.Label as="span">Visibility</F.Label>
-                  <F.Switch>
-                    <input type="checkbox" name="isPublished" defaultChecked={editing.record.isPublished} />
-                    Show on the public site
-                  </F.Switch>
-                </F.Field>
-              </F.Grid>
-            </>
+              </DialogPanel>
+              <DialogPanel id="service-panel-details" icon={ListChecks} title="Details">
+                <D.Grid>
+                  <TextField
+                    idPrefix="service"
+                    name="capabilities"
+                    label="Capabilities"
+                    required
+                    multiline
+                    hint="One per line. Only what Ordacy can deliver."
+                    defaultValue={editing.record.capabilities.join('\n')}
+                    error={errors.capabilities}
+                  />
+                  <TextField
+                    idPrefix="service"
+                    name="useCases"
+                    label="Typical use cases"
+                    optional
+                    multiline
+                    hint="One per line."
+                    defaultValue={editing.record.useCases.join('\n')}
+                  />
+                  <TextField
+                    idPrefix="service"
+                    name="audience"
+                    label="Who it is for"
+                    required
+                    defaultValue={editing.record.audience}
+                    wide
+                  />
+                </D.Grid>
+              </DialogPanel>
+              <DialogPanel id="service-panel-presentation" icon={Shapes} title="Presentation">
+                <D.Grid>
+                  <IconField icon={Shapes}>
+                    <F.Field>
+                      <F.Label htmlFor="service-icon">
+                        <span>
+                          Icon
+                          <F.Required aria-hidden="true">*</F.Required>
+                        </span>
+                      </F.Label>
+                      <IconSelect id="service-icon" name="icon" defaultValue={editing.record.icon} />
+                    </F.Field>
+                  </IconField>
+                  <IconField icon={Eye}>
+                    <F.Field>
+                      <F.Label as="span">Visibility</F.Label>
+                      <F.Switch>
+                        <input type="checkbox" name="isPublished" defaultChecked={editing.record.isPublished} />
+                        Show on the public site
+                      </F.Switch>
+                    </F.Field>
+                  </IconField>
+                </D.Grid>
+              </DialogPanel>
+            </D.Sections>
           )}
         </FormDialog>
       )}

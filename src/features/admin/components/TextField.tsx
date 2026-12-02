@@ -74,13 +74,12 @@ export function TextField({
       <F.Label htmlFor={id}>
         <span>
           {label}
-          {required && <F.Optional aria-hidden="true"> *</F.Optional>}
+          {required && (
+            <F.Required aria-hidden="true">*</F.Required>
+          )}
+          {optional && <F.Optional>(Optional)</F.Optional>}
         </span>
-        {badge ? (
-          <F.Optional>{badge}</F.Optional>
-        ) : (
-          optional && <F.Optional>Optional</F.Optional>
-        )}
+        {badge && <F.Optional>{badge}</F.Optional>}
       </F.Label>
       {multiline ? (
         <F.Textarea {...shared} rows={rows} />

@@ -1,14 +1,26 @@
-import { MessagesSquare, Plus } from 'lucide-react'
+import {
+  Briefcase,
+  Building2,
+  CircleCheck,
+  Eye,
+  MessagesSquare,
+  Plus,
+  Quote,
+  Star,
+  UserRound,
+} from 'lucide-react'
 import { useState } from 'react'
 import type { TestimonialRecord, TestimonialStatus } from '@/data'
 import { createId, saveOrder, testimonialsService } from '@/services'
 import { AdminPage } from '../components/AdminPage'
 import { ConfirmDialog } from '../components/ConfirmDialog'
+import { DialogPanel, IconField } from '../components/DialogKit'
 import { Dropdown } from '../components/Dropdown'
 import { FormDialog } from '../components/FormDialog'
 import type { FieldErrors } from '../components/FormDialog'
 import { EditDeleteButtons, OrderButtons } from '../components/RecordControls'
 import { EmptyState, ErrorState, LoadingState } from '../components/States'
+import * as D from '../components/styles/dialog.styled'
 import * as F from '../components/styles/form.styled'
 import * as U from '../components/styles/admin-ui.styled'
 import { TextField } from '../components/TextField'
@@ -186,59 +198,95 @@ export function TestimonialsAdminPage() {
         <FormDialog
           title={dialog.record ? 'Edit testimonial' : 'Add testimonial'}
           submitLabel={dialog.record ? 'Save changes' : 'Add testimonial'}
+          icon={<MessagesSquare size={24} strokeWidth={2} aria-hidden="true" />}
+          subtitle={
+            dialog.record
+              ? `Editing ${dialog.record.name}'s testimonial`
+              : 'New client testimonial'
+          }
           validate={validate}
           onSave={(data) => save(dialog.record, data)}
           onClose={() => setDialog(null)}
           returnFocusTo={dialog.trigger}
         >
           {(errors) => (
-            <>
-              <F.Grid>
-                <TextField idPrefix="testimonial" name="name" label="Client name" defaultValue={dialog.record?.name} error={errors.name} />
-                <TextField idPrefix="testimonial" name="role" label="Role" defaultValue={dialog.record?.role} error={errors.role} />
-                <TextField idPrefix="testimonial" name="company" label="Company" defaultValue={dialog.record?.company} error={errors.company} wide />
+            <D.Sections>
+              <DialogPanel id="testimonial-panel-client" icon={UserRound} title="Client">
+                <D.Grid>
+                  <IconField icon={UserRound}>
+                    <TextField idPrefix="testimonial" name="name" label="Client name" required defaultValue={dialog.record?.name} error={errors.name} />
+                  </IconField>
+                  <IconField icon={Briefcase}>
+                    <TextField idPrefix="testimonial" name="role" label="Role" required defaultValue={dialog.record?.role} error={errors.role} />
+                  </IconField>
+                  <IconField icon={Building2} wide>
+                    <TextField idPrefix="testimonial" name="company" label="Company" required defaultValue={dialog.record?.company} error={errors.company} />
+                  </IconField>
+                </D.Grid>
+              </DialogPanel>
+              <DialogPanel id="testimonial-panel-quote" icon={Quote} title="Testimonial">
                 <TextField
                   idPrefix="testimonial"
                   name="quote"
                   label="Quote"
+                  required
                   multiline
                   rows={5}
                   softLimit={320}
                   hint="The client's own words, unedited apart from typos."
                   defaultValue={dialog.record?.quote}
                   error={errors.quote}
-                  wide
                 />
-                <F.Field>
-                  <F.Label htmlFor="testimonial-rating">Rating</F.Label>
-                  <Dropdown
-                    id="testimonial-rating"
-                    name="rating"
-                    defaultValue={String(dialog.record?.rating ?? '')}
-                    options={ratingOptions}
-                  />
-                </F.Field>
-                <F.Field>
-                  <F.Label htmlFor="testimonial-status">Status</F.Label>
-                  <Dropdown
-                    id="testimonial-status"
-                    name="status"
-                    defaultValue={dialog.record?.status ?? 'pending'}
-                    options={statusOptions}
-                  />
-                </F.Field>
-                <F.Field data-wide>
-                  <F.Switch>
-                    <input
-                      type="checkbox"
-                      name="isPublished"
-                      defaultChecked={dialog.record?.isPublished ?? false}
-                    />
-                    Publish on the website (approved testimonials only)
-                  </F.Switch>
-                </F.Field>
-              </F.Grid>
-            </>
+              </DialogPanel>
+              <DialogPanel id="testimonial-panel-publishing" icon={Eye} title="Publishing">
+                <D.Grid>
+                  <IconField icon={Star}>
+                    <F.Field>
+                      <F.Label htmlFor="testimonial-rating">
+                        <span>
+                          Rating
+                          <F.Optional>(Optional)</F.Optional>
+                        </span>
+                      </F.Label>
+                      <Dropdown
+                        id="testimonial-rating"
+                        name="rating"
+                        defaultValue={String(dialog.record?.rating ?? '')}
+                        options={ratingOptions}
+                      />
+                    </F.Field>
+                  </IconField>
+                  <IconField icon={CircleCheck}>
+                    <F.Field>
+                      <F.Label htmlFor="testimonial-status">
+                        <span>
+                          Status
+                          <F.Required aria-hidden="true">*</F.Required>
+                        </span>
+                      </F.Label>
+                      <Dropdown
+                        id="testimonial-status"
+                        name="status"
+                        defaultValue={dialog.record?.status ?? 'pending'}
+                        options={statusOptions}
+                      />
+                    </F.Field>
+                  </IconField>
+                  <IconField icon={Eye} wide>
+                    <F.Field>
+                      <F.Switch>
+                        <input
+                          type="checkbox"
+                          name="isPublished"
+                          defaultChecked={dialog.record?.isPublished ?? false}
+                        />
+                        Publish on the website (approved testimonials only)
+                      </F.Switch>
+                    </F.Field>
+                  </IconField>
+                </D.Grid>
+              </DialogPanel>
+            </D.Sections>
           )}
         </FormDialog>
       )}

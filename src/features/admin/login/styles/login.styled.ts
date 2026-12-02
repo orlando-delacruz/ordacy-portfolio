@@ -173,6 +173,41 @@ export const Input = styled.input<{ $invalid?: boolean; $code?: boolean }>`
   }
 `
 
+export const PasswordWrap = styled.div`
+  position: relative;
+  display: grid;
+
+  ${Input} {
+    padding-right: 3rem;
+  }
+`
+
+export const PasswordToggle = styled.button`
+  position: absolute;
+  top: 50%;
+  right: ${({ theme }) => theme.spacing.xs};
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: ${({ theme }) => theme.radii.sm};
+  background: transparent;
+  color: ${({ theme }) => theme.colors.text.secondary};
+  cursor: pointer;
+  transform: translateY(-50%);
+
+  &:hover {
+    color: ${({ theme }) => theme.colors.text.accent};
+  }
+
+  &:focus-visible {
+    outline: 2px solid ${({ theme }) => theme.colors.border.focus};
+    outline-offset: 2px;
+  }
+`
+
 export const Hint = styled.p`
   margin: 0;
   color: ${({ theme }) => theme.colors.text.secondary};

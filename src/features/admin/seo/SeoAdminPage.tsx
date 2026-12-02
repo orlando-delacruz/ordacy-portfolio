@@ -1,12 +1,24 @@
-import { Globe, Pencil, Search } from 'lucide-react'
+import {
+  Eye,
+  Globe,
+  Image as ImageIcon,
+  Link2,
+  Pencil,
+  Search,
+  Share2,
+  Type,
+} from 'lucide-react'
 import { useState } from 'react'
 import { site } from '@/data'
 import type { SeoRecord } from '@/data'
 import { seoService } from '@/services'
 import { AdminPage } from '../components/AdminPage'
+import { DialogPanel, IconField } from '../components/DialogKit'
+import { FileField } from '../components/FileField'
 import { FormDialog } from '../components/FormDialog'
 import type { FieldErrors } from '../components/FormDialog'
 import { EmptyState, ErrorState, LoadingState } from '../components/States'
+import * as D from '../components/styles/dialog.styled'
 import * as F from '../components/styles/form.styled'
 import * as U from '../components/styles/admin-ui.styled'
 import { TextField } from '../components/TextField'
@@ -49,7 +61,7 @@ const validate = (data: FormData): FieldErrors => {
   const errors: FieldErrors = {}
   if (!text(data, 'title')) errors.title = 'Enter a page title.'
   if (!text(data, 'description')) errors.description = 'Enter a meta description.'
-  for (const key of ['canonical', 'ogImage']) {
+  for (const key of ['canonical']) {
     const value = text(data, key)
     if (value && !isHttpUrl(value)) errors[key] = 'Enter a full URL (https://…) or leave it empty.'
   }
@@ -246,7 +258,7 @@ export function SeoAdminPage() {
                     hint={
                       active.ogImage
                         ? '1200 × 630 recommended.'
-                        : 'Add a 1200 × 630 image URL when one is available.'
+                        : 'Upload a 1200 × 630 image when one is available.'
                     }
                     mono={!!active.ogImage}
                   />
@@ -260,6 +272,8 @@ export function SeoAdminPage() {
       {editing && (
         <FormDialog
           title={`SEO for ${editing.record.path === '*' ? 'the 404 page' : editing.record.path}`}
+          icon={<Search size={24} strokeWidth={2} aria-hidden="true" />}
+          subtitle="Search and social sharing metadata"
           validate={validate}
           onClose={() => setEditing(null)}
           returnFocusTo={editing.trigger}
@@ -282,14 +296,16 @@ export function SeoAdminPage() {
           {(errors) => {
             const r = editing.record
             return (
-              <>
-                <F.Fieldset>
-                  <legend>Search results</legend>
-                  <TextField idPrefix="seo" name="title" label="SEO title" softLimit={60} defaultValue={r.title} error={errors.title} />
+              <D.Sections>
+                <DialogPanel id="seo-panel-search" icon={Search} title="Search results">
+                  <IconField icon={Type}>
+                    <TextField idPrefix="seo" name="title" label="SEO title" required softLimit={60} defaultValue={r.title} error={errors.title} />
+                  </IconField>
                   <TextField
                     idPrefix="seo"
                     name="description"
                     label="Meta description"
+                    required
                     multiline
                     rows={3}
                     softLimit={160}
@@ -297,25 +313,32 @@ export function SeoAdminPage() {
                     error={errors.description}
                   />
                   {r.path !== '*' && (
-                    <TextField
-                      idPrefix="seo"
-                      name="canonical"
-                      label="Canonical URL"
-                      type="url"
-                      optional
-                      hint={`Default: ${autoCanonical(r.path)}`}
-                      defaultValue={r.canonical}
-                      error={errors.canonical}
-                    />
+                    <IconField icon={Link2}>
+                      <TextField
+                        idPrefix="seo"
+                        name="canonical"
+                        label="Canonical URL"
+                        type="url"
+                        optional
+                        hint={`Default: ${autoCanonical(r.path)}`}
+                        defaultValue={r.canonical}
+                        error={errors.canonical}
+                      />
+                    </IconField>
                   )}
-                  <F.Switch>
-                    <input type="checkbox" name="noindex" defaultChecked={!!r.noindex} />
-                    Hide from search engines (noindex)
-                  </F.Switch>
-                </F.Fieldset>
-                <F.Fieldset>
-                  <legend>Social sharing (Open Graph)</legend>
-                  <TextField idPrefix="seo" name="ogTitle" label="Open Graph title" optional hint="Defaults to the SEO title." defaultValue={r.ogTitle} />
+                  <IconField icon={Eye}>
+                    <F.Field>
+                      <F.Switch>
+                        <input type="checkbox" name="noindex" defaultChecked={!!r.noindex} />
+                        Hide from search engines (noindex)
+                      </F.Switch>
+                    </F.Field>
+                  </IconField>
+                </DialogPanel>
+                <DialogPanel id="seo-panel-social" icon={Share2} title="Social sharing">
+                  <IconField icon={Type}>
+                    <TextField idPrefix="seo" name="ogTitle" label="Open Graph title" optional hint="Defaults to the SEO title." defaultValue={r.ogTitle} />
+                  </IconField>
                   <TextField
                     idPrefix="seo"
                     name="ogDescription"
@@ -326,22 +349,24 @@ export function SeoAdminPage() {
                     hint="Defaults to the meta description."
                     defaultValue={r.ogDescription}
                   />
-                  <TextField
-                    idPrefix="seo"
-                    name="ogImage"
-                    label="Open Graph image URL"
-                    type="url"
-                    optional
-                    hint={
-                      r.ogImage
-                        ? '1200 × 630 px recommended.'
-                        : '1200 × 630 px recommended. None is set yet.'
-                    }
-                    defaultValue={r.ogImage}
-                    error={errors.ogImage}
-                  />
-                </F.Fieldset>
-              </>
+                  <IconField icon={ImageIcon}>
+                    <FileField
+                      name="ogImage"
+                      label="Open Graph image"
+                      folder="seo"
+                      optional
+                      removable
+                      hint={
+                        r.ogImage
+                          ? '1200 × 630 px recommended.'
+                          : '1200 × 630 px recommended. None is set yet.'
+                      }
+                      defaultValue={r.ogImage}
+                      error={errors.ogImage}
+                    />
+                  </IconField>
+                </DialogPanel>
+              </D.Sections>
             )
           }}
         </FormDialog>

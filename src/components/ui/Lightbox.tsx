@@ -15,8 +15,10 @@ type LightboxProps = {
   bare?: boolean
   /** Optional visible description, announced to screen readers. */
   caption?: string
-  /** Dialog width: md (default) for content, sm for confirmations. */
-  size?: 'md' | 'sm'
+  /** Dialog width: md (default) for content, sm for confirmations, lg for forms. */
+  size?: 'md' | 'sm' | 'lg'
+  /** Branded banner header: icon tile, subtitle, and wave ribbons. */
+  feature?: { icon: ReactNode; subtitle?: string }
 }
 
 export function Lightbox({
@@ -28,6 +30,7 @@ export function Lightbox({
   bare = false,
   caption,
   size = 'md',
+  feature,
 }: LightboxProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
@@ -108,6 +111,7 @@ export function Lightbox({
       type="button"
       aria-label={closeLabel}
       $bare={bare}
+      $banner={!!feature}
       onClick={requestClose}
     >
       <X size={bare ? 22 : 20} strokeWidth={2} aria-hidden="true" />
@@ -150,15 +154,43 @@ export function Lightbox({
       aria-labelledby="lightbox-title"
       $closing={closing}
       $size={size}
+      $feature={!!feature}
       onClose={onClose}
       onClick={handleBackdropClick}
       onKeyDown={trapFocus}
     >
-      <S.Header>
-        <S.Title id="lightbox-title">{title}</S.Title>
-        {closeButton}
-      </S.Header>
-      <S.Body>{children}</S.Body>
+      {feature ? (
+        <S.FeatureHeader>
+          <S.FeatureIcon aria-hidden="true">{feature.icon}</S.FeatureIcon>
+          <S.FeatureHeading>
+            <S.FeatureTitle id="lightbox-title">{title}</S.FeatureTitle>
+            {feature.subtitle && (
+              <S.FeatureSubtitle>{feature.subtitle}</S.FeatureSubtitle>
+            )}
+          </S.FeatureHeading>
+          {closeButton}
+          <S.FeatureWave aria-hidden="true">
+            <svg viewBox="0 0 520 140" preserveAspectRatio="none" focusable="false">
+              <path
+                d="M0 92 C 90 46, 170 132, 260 96 S 430 48, 520 74 L 520 140 L 0 140 Z"
+                fill="currentColor"
+                opacity="0.18"
+              />
+              <path
+                d="M0 118 C 110 78, 200 142, 300 112 S 460 76, 520 94 L 520 140 L 0 140 Z"
+                fill="currentColor"
+                opacity="0.12"
+              />
+            </svg>
+          </S.FeatureWave>
+        </S.FeatureHeader>
+      ) : (
+        <S.Header>
+          <S.Title id="lightbox-title">{title}</S.Title>
+          {closeButton}
+        </S.Header>
+      )}
+      <S.Body $feature={!!feature}>{children}</S.Body>
     </S.Dialog>,
     document.body,
   )

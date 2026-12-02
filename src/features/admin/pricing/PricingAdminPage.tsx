@@ -3,11 +3,18 @@ import {
   ArrowUp,
   CheckCircle2,
   CircleAlert,
+  Coins,
+  CreditCard,
   Ellipsis,
+  Eye,
   Info,
   Layers,
+  MousePointerClick,
   Pencil,
   Plus,
+  Shapes,
+  Tags,
+  Text,
   Trash2,
 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
@@ -15,11 +22,13 @@ import type { PlanRecord } from '@/data'
 import { createId, pagesService, plansService, saveOrder } from '@/services'
 import { AdminPage } from '../components/AdminPage'
 import { ConfirmDialog } from '../components/ConfirmDialog'
+import { DialogPanel, IconField } from '../components/DialogKit'
 import { Dropdown } from '../components/Dropdown'
 import { FormDialog } from '../components/FormDialog'
 import type { FieldErrors } from '../components/FormDialog'
 import { DataIcon, IconSelect } from '../components/RecordControls'
 import { EmptyState, ErrorState, LoadingState } from '../components/States'
+import * as D from '../components/styles/dialog.styled'
 import * as F from '../components/styles/form.styled'
 import * as U from '../components/styles/admin-ui.styled'
 import { TextField } from '../components/TextField'
@@ -161,8 +170,14 @@ export function PricingAdminPage() {
 
       {dialog?.kind === 'edit' && (
         <FormDialog
-          title={dialog.record ? `Edit ${dialog.record.name} plan` : 'Add plan'}
+          title={dialog.record ? 'Edit pricing plan' : 'Add plan'}
           submitLabel={dialog.record ? 'Save changes' : 'Add plan'}
+          icon={<CreditCard size={24} strokeWidth={2} aria-hidden="true" />}
+          subtitle={
+            dialog.record
+              ? `Editing the ${dialog.record.name} plan`
+              : 'New pricing plan'
+          }
           validate={validate}
           onSave={(data) => save(dialog.record, data)}
           onClose={() => setDialog(null)}
@@ -306,131 +321,162 @@ function PlanFields({ record, errors }: PlanFieldsProps) {
   )
 
   return (
-    <F.Grid>
-      <F.Field>
-        <F.Label htmlFor="plan-icon">Plan icon</F.Label>
-        <IconSelect
-          id="plan-icon"
-          name="icon"
-          defaultValue={record?.icon ?? 'Layers'}
-        />
-      </F.Field>
-      <TextField
-        idPrefix="plan"
-        name="name"
-        label="Plan name"
-        required
-        defaultValue={record?.name}
-        error={errors.name}
-      />
-      <F.Field>
-        <F.Label htmlFor="plan-category">
-          <span>
-            Category
-            <F.Optional aria-hidden="true"> *</F.Optional>
-          </span>
-        </F.Label>
-        <Dropdown
-          id="plan-category"
-          value={category}
-          onChange={(next) => setCategory(next)}
-          options={categoryOptions}
-        />
-        {category === 'custom' ? (
-          <>
-            <F.Input
-              id="plan-custom-category"
-              name="category"
-              value={custom}
-              placeholder="Type the new category"
-              aria-label="Custom category"
-              $invalid={!!errors.category}
-              aria-invalid={errors.category ? true : undefined}
-              onChange={(event) => setCustom(event.target.value)}
+    <D.Sections>
+      <DialogPanel id="plan-panel-details" icon={CreditCard} title="Plan">
+        <D.Grid>
+          <IconField icon={Shapes}>
+            <F.Field>
+              <F.Label htmlFor="plan-icon">
+                <span>
+                  Plan icon
+                  <F.Required aria-hidden="true">*</F.Required>
+                </span>
+              </F.Label>
+              <IconSelect
+                id="plan-icon"
+                name="icon"
+                defaultValue={record?.icon ?? 'Layers'}
+              />
+            </F.Field>
+          </IconField>
+          <IconField icon={CreditCard}>
+            <TextField
+              idPrefix="plan"
+              name="name"
+              label="Plan name"
+              required
+              defaultValue={record?.name}
+              error={errors.name}
             />
-            {errors.category ? (
-              <F.ErrorText>
-                <CircleAlert size={14} strokeWidth={2.25} aria-hidden="true" />
-                {errors.category}
-              </F.ErrorText>
-            ) : (
-              <F.Hint>
-                <span>Type the new category name.</span>
-              </F.Hint>
-            )}
-          </>
-        ) : (
-          <input type="hidden" name="category" value={category} />
-        )}
-      </F.Field>
-      <F.Field data-wide>
-        <F.Switch>
-          <input
-            type="checkbox"
-            name="quoted"
-            checked={quoteOnly}
-            onChange={(event) => setQuoteOnly(event.target.checked)}
+          </IconField>
+          <IconField icon={Tags}>
+            <F.Field>
+              <F.Label htmlFor="plan-category">
+                <span>
+                  Category
+                  <F.Required aria-hidden="true">*</F.Required>
+                </span>
+              </F.Label>
+              <Dropdown
+                id="plan-category"
+                value={category}
+                onChange={(next) => setCategory(next)}
+                options={categoryOptions}
+              />
+              {category === 'custom' ? (
+                <>
+                  <F.Input
+                    id="plan-custom-category"
+                    name="category"
+                    value={custom}
+                    placeholder="Type the new category"
+                    aria-label="Custom category"
+                    $invalid={!!errors.category}
+                    aria-invalid={errors.category ? true : undefined}
+                    onChange={(event) => setCustom(event.target.value)}
+                  />
+                  {errors.category ? (
+                    <F.ErrorText>
+                      <CircleAlert size={14} strokeWidth={2.25} aria-hidden="true" />
+                      {errors.category}
+                    </F.ErrorText>
+                  ) : (
+                    <F.Hint>
+                      <span>Type the new category name.</span>
+                    </F.Hint>
+                  )}
+                </>
+              ) : (
+                <input type="hidden" name="category" value={category} />
+              )}
+            </F.Field>
+          </IconField>
+          <IconField icon={Coins} wide>
+            <F.Field>
+              <F.Switch>
+                <input
+                  type="checkbox"
+                  name="quoted"
+                  checked={quoteOnly}
+                  onChange={(event) => setQuoteOnly(event.target.checked)}
+                />
+                Quoted per project (no starting price shown)
+              </F.Switch>
+            </F.Field>
+          </IconField>
+          <IconField icon={Coins}>
+            <TextField
+              idPrefix="plan"
+              name="PHP"
+              label="Starting price (PHP)"
+              required
+              hint="Include the symbol, e.g. ₱10,000"
+              defaultValue={record?.prices.PHP}
+              disabled={quoteOnly}
+              error={errors.PHP}
+            />
+          </IconField>
+          <IconField icon={Coins}>
+            <TextField
+              idPrefix="plan"
+              name="USD"
+              label="Starting price (USD)"
+              required
+              hint="Include the symbol, e.g. $500"
+              defaultValue={record?.prices.USD}
+              disabled={quoteOnly}
+              error={errors.USD}
+            />
+          </IconField>
+        </D.Grid>
+      </DialogPanel>
+
+      <DialogPanel id="plan-panel-positioning" icon={Text} title="Positioning">
+        <TextField
+          idPrefix="plan"
+          name="positioning"
+          label="Who it's for"
+          required
+          defaultValue={record?.positioning}
+          error={errors.positioning}
+          wide
+        />
+        <TextField
+          idPrefix="plan"
+          name="fits"
+          label="Good fit for"
+          required
+          multiline
+          hint="One item per line. List only approved inclusions."
+          defaultValue={record?.fits.join('\n')}
+        />
+        <IconField icon={MousePointerClick}>
+          <TextField
+            idPrefix="plan"
+            name="cta"
+            label="Button label"
+            required
+            defaultValue={record?.cta}
+            error={errors.cta}
           />
-          Quoted per project (no starting price shown)
-        </F.Switch>
-      </F.Field>
-      <TextField
-        idPrefix="plan"
-        name="PHP"
-        label="Starting price (PHP)"
-        required
-        hint="Include the symbol, e.g. ₱10,000"
-        defaultValue={record?.prices.PHP}
-        disabled={quoteOnly}
-        error={errors.PHP}
-      />
-      <TextField
-        idPrefix="plan"
-        name="USD"
-        label="Starting price (USD)"
-        required
-        hint="Include the symbol, e.g. $500"
-        defaultValue={record?.prices.USD}
-        disabled={quoteOnly}
-        error={errors.USD}
-      />
-      <TextField
-        idPrefix="plan"
-        name="positioning"
-        label="Who it's for"
-        required
-        defaultValue={record?.positioning}
-        error={errors.positioning}
-        wide
-      />
-      <TextField
-        idPrefix="plan"
-        name="fits"
-        label="Good fit for"
-        required
-        multiline
-        hint="One item per line. List only approved inclusions."
-        defaultValue={record?.fits.join('\n')}
-      />
-      <TextField
-        idPrefix="plan"
-        name="cta"
-        label="Button label"
-        required
-        defaultValue={record?.cta}
-        error={errors.cta}
-      />
-      <F.Field data-wide>
-        <F.Switch>
-          <input
-            type="checkbox"
-            name="isPublished"
-            defaultChecked={record?.isPublished ?? true}
-          />
-          Show this plan on the website
-        </F.Switch>
-      </F.Field>
-    </F.Grid>
+        </IconField>
+      </DialogPanel>
+
+      <DialogPanel id="plan-panel-visibility" icon={Eye} title="Visibility">
+        <IconField icon={Eye}>
+          <F.Field>
+            <F.Switch>
+              <input
+                type="checkbox"
+                name="isPublished"
+                defaultChecked={record?.isPublished ?? true}
+              />
+              Show this plan on the website
+            </F.Switch>
+          </F.Field>
+        </IconField>
+      </DialogPanel>
+    </D.Sections>
   )
 }
 

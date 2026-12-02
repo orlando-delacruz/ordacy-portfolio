@@ -1,17 +1,28 @@
-import { CloudUpload, Images, Plus } from 'lucide-react'
+import {
+  Accessibility,
+  Eye,
+  Image as ImageIcon,
+  Images,
+  Plus,
+  Text,
+  Type,
+} from 'lucide-react'
 import { useState } from 'react'
 import type { GalleryImageRecord } from '@/data'
 import { createId, galleryService, saveOrder } from '@/services'
 import { AdminPage } from '../components/AdminPage'
 import { ConfirmDialog } from '../components/ConfirmDialog'
+import { DialogPanel, IconField } from '../components/DialogKit'
+import { FileField } from '../components/FileField'
 import { FormDialog } from '../components/FormDialog'
 import type { FieldErrors } from '../components/FormDialog'
 import { EditDeleteButtons, OrderButtons } from '../components/RecordControls'
 import { EmptyState, ErrorState, LoadingState } from '../components/States'
+import * as D from '../components/styles/dialog.styled'
 import * as F from '../components/styles/form.styled'
 import * as U from '../components/styles/admin-ui.styled'
 import { TextField } from '../components/TextField'
-import { byOrder, isHttpUrl, move, nextOrder, text } from '../format'
+import { byOrder, formatDate, move, nextOrder, text } from '../format'
 import { useCollection } from '../hooks/useCollection'
 import * as S from './styles/gallery.styled'
 
@@ -22,7 +33,7 @@ type Dialog =
 
 const validate = (data: FormData): FieldErrors => {
   const errors: FieldErrors = {}
-  if (!isHttpUrl(text(data, 'src'))) errors.src = 'Enter a full image URL (https://…).'
+  if (!text(data, 'src')) errors.src = 'Upload an image.'
   if (!text(data, 'title')) errors.title = 'Enter a title.'
   if (text(data, 'alt').length < 5) errors.alt = 'Describe what the image shows.'
   return errors
@@ -65,21 +76,10 @@ export function GalleryAdminPage() {
           onClick={(event) => setDialog({ kind: 'edit', record: null, trigger: event.currentTarget })}
         >
           <Plus size={16} strokeWidth={2} aria-hidden="true" />
-          Add image by URL
+          Add image
         </U.PrimaryAction>
       }
     >
-      <S.UploadPlaceholder>
-        <CloudUpload size={24} strokeWidth={2} aria-hidden="true" />
-        <div>
-          <strong>File uploads are not available yet.</strong>
-          <p>
-            Uploading needs a storage service, which is not connected. Add
-            images by URL for now.
-          </p>
-        </div>
-      </S.UploadPlaceholder>
-
       {status === 'loading' && <LoadingState label="Loading gallery…" />}
       {status === 'error' && <ErrorState onRetry={refresh} />}
       {status === 'ready' && images.length === 0 && (
@@ -140,44 +140,70 @@ export function GalleryAdminPage() {
 
       {dialog?.kind === 'edit' && (
         <FormDialog
-          title={dialog.record ? 'Edit image details' : 'Add image by URL'}
+          title={dialog.record ? 'Edit image details' : 'Add image'}
           submitLabel={dialog.record ? 'Save changes' : 'Add image'}
+          icon={<Images size={24} strokeWidth={2} aria-hidden="true" />}
+          subtitle={
+            dialog.record
+              ? `Added ${formatDate(dialog.record.createdAt)}`
+              : 'New gallery image'
+          }
           validate={validate}
           onSave={(data) => save(dialog.record, data)}
           onClose={() => setDialog(null)}
           returnFocusTo={dialog.trigger}
         >
           {(errors) => (
-            <>
-              <TextField
-                idPrefix="image"
-                name="src"
-                label="Image URL"
-                type="url"
-                hint="A publicly reachable https:// address."
-                defaultValue={dialog.record?.src}
-                error={errors.src}
-              />
-              <TextField idPrefix="image" name="title" label="Title" defaultValue={dialog.record?.title} error={errors.title} />
-              <TextField
-                idPrefix="image"
-                name="alt"
-                label="Alt text"
-                softLimit={125}
-                hint="What the image shows, for screen reader users."
-                defaultValue={dialog.record?.alt}
-                error={errors.alt}
-              />
-              <TextField idPrefix="image" name="caption" label="Caption" optional defaultValue={dialog.record?.caption} />
-              <F.Switch>
-                <input
-                  type="checkbox"
-                  name="isPublished"
-                  defaultChecked={dialog.record?.isPublished ?? true}
-                />
-                Visible
-              </F.Switch>
-            </>
+            <D.Sections>
+              <DialogPanel id="image-panel-image" icon={Images} title="Image">
+                <IconField icon={ImageIcon}>
+                  <FileField
+                    name="src"
+                    label="Image"
+                    folder="gallery"
+                    required
+                    defaultValue={dialog.record?.src}
+                    hint="Upload the image you own or have permission to use."
+                    error={errors.src}
+                  />
+                </IconField>
+              </DialogPanel>
+              <DialogPanel id="image-panel-details" icon={Text} title="Details">
+                <D.Grid>
+                  <IconField icon={Type}>
+                    <TextField idPrefix="image" name="title" label="Title" required defaultValue={dialog.record?.title} error={errors.title} />
+                  </IconField>
+                  <IconField icon={Accessibility}>
+                    <TextField
+                      idPrefix="image"
+                      name="alt"
+                      label="Alt text"
+                      required
+                      softLimit={125}
+                      hint="What the image shows, for screen reader users."
+                      defaultValue={dialog.record?.alt}
+                      error={errors.alt}
+                    />
+                  </IconField>
+                  <IconField icon={Text}>
+                    <TextField idPrefix="image" name="caption" label="Caption" optional defaultValue={dialog.record?.caption} />
+                  </IconField>
+                  <IconField icon={Eye}>
+                    <F.Field>
+                      <F.Label as="span">Visibility</F.Label>
+                      <F.Switch>
+                        <input
+                          type="checkbox"
+                          name="isPublished"
+                          defaultChecked={dialog.record?.isPublished ?? true}
+                        />
+                        Visible
+                      </F.Switch>
+                    </F.Field>
+                  </IconField>
+                </D.Grid>
+              </DialogPanel>
+            </D.Sections>
           )}
         </FormDialog>
       )}

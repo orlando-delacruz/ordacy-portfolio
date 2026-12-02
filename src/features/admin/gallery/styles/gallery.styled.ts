@@ -1,31 +1,5 @@
 import styled from 'styled-components'
 
-export const UploadPlaceholder = styled.div`
-  display: flex;
-  align-items: flex-start;
-  gap: ${({ theme }) => theme.spacing.md};
-  padding: ${({ theme }) => theme.spacing.lg};
-  border: 1px dashed ${({ theme }) => theme.colors.border.default};
-  border-radius: ${({ theme }) => theme.radii.md};
-  background: ${({ theme }) => theme.colors.surface.subtle};
-  color: ${({ theme }) => theme.colors.text.secondary};
-  font-size: ${({ theme }) => theme.typography.fontSizes.sm};
-
-  svg {
-    flex: none;
-    color: ${({ theme }) => theme.colors.text.accent};
-  }
-
-  strong {
-    color: ${({ theme }) => theme.colors.text.primary};
-  }
-
-  p {
-    margin: 0.25rem 0 0;
-    line-height: ${({ theme }) => theme.typography.lineHeights.relaxed};
-  }
-`
-
 export const Grid = styled.ol`
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));

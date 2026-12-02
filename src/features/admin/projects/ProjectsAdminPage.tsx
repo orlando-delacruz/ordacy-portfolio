@@ -1,18 +1,36 @@
-import { FolderKanban, Plus } from 'lucide-react'
+import {
+  Accessibility,
+  Eye,
+  FileText,
+  FolderKanban,
+  Frame,
+  Globe,
+  Image as ImageIcon,
+  Images,
+  Link2,
+  Plus,
+  Shapes,
+  Tag,
+  Type,
+} from 'lucide-react'
 import { useState } from 'react'
 import type { ProjectRecord, ProjectShot, ProjectType } from '@/data'
 import { projectsService, saveOrder } from '@/services'
 import { AdminPage } from '../components/AdminPage'
 import { ConfirmDialog } from '../components/ConfirmDialog'
+import { DialogPanel, IconField } from '../components/DialogKit'
 import { Dropdown } from '../components/Dropdown'
+import { FileField } from '../components/FileField'
 import { FormDialog } from '../components/FormDialog'
 import type { FieldErrors } from '../components/FormDialog'
 import { EditDeleteButtons, IconSelect, OrderButtons } from '../components/RecordControls'
+import { ShotsField } from '../components/ShotsField'
 import { EmptyState, ErrorState, LoadingState } from '../components/States'
+import * as D from '../components/styles/dialog.styled'
 import * as F from '../components/styles/form.styled'
 import * as U from '../components/styles/admin-ui.styled'
 import { TextField } from '../components/TextField'
-import { byOrder, formatDate, isHttpUrl, lines, move, nextOrder, slugify, text } from '../format'
+import { byOrder, formatDate, formatDateTime, isHttpUrl, lines, move, nextOrder, slugify, text } from '../format'
 import { useCollection } from '../hooks/useCollection'
 
 type Dialog =
@@ -30,15 +48,15 @@ const projectTypeOptions = [
   { value: 'concept-demo', label: 'Concept demo (labeled as concept work)' },
 ]
 
-/** "url | alt text" per line. */
-const parseShots = (value: string): ProjectShot[] =>
-  lines(value).map((line) => {
-    const [src = '', alt = ''] = line.split('|').map((part) => part.trim())
-    return { src, alt }
-  })
-
-const shotsToText = (shots: readonly ProjectShot[]) =>
-  shots.map((shot) => `${shot.src} | ${shot.alt}`).join('\n')
+/** Shots travel through FormData as a JSON array (see ShotsField). */
+const parseShots = (value: string): ProjectShot[] => {
+  try {
+    const parsed = JSON.parse(value)
+    return Array.isArray(parsed) ? parsed : []
+  } catch {
+    return []
+  }
+}
 
 function validate(data: FormData, others: ProjectRecord[]): FieldErrors {
   const errors: FieldErrors = {}
@@ -50,13 +68,13 @@ function validate(data: FormData, others: ProjectRecord[]): FieldErrors {
   }
   if (!text(data, 'category')) errors.category = 'Enter a category.'
   if (text(data, 'summary').length < 20) errors.summary = 'Write a summary (at least 20 characters).'
-  if (!isHttpUrl(text(data, 'imageSrc'))) errors.imageSrc = 'Enter a full image URL (https://…).'
+  if (!text(data, 'imageSrc')) errors.imageSrc = 'Upload a thumbnail image.'
   if (!text(data, 'imageAlt')) errors.imageAlt = 'Describe the image for screen reader users.'
   const url = text(data, 'url')
   if (url && !isHttpUrl(url)) errors.url = 'Enter a full URL (https://…) or leave it empty.'
   const shots = parseShots(text(data, 'screenshots'))
-  if (shots.some((shot) => !(isHttpUrl(shot.src) || shot.src.startsWith('/')) || !shot.alt)) {
-    errors.screenshots = 'Each line needs an image URL or /path, a "|", and alt text.'
+  if (shots.some((shot) => !shot.src || !shot.alt)) {
+    errors.screenshots = 'Every screenshot needs alt text.'
   }
   return errors
 }
@@ -206,8 +224,14 @@ export function ProjectsAdminPage() {
 
       {dialog?.kind === 'edit' && (
         <FormDialog
-          title={dialog.record ? `Edit ${dialog.record.title}` : 'Add project'}
+          title={dialog.record ? 'Edit project' : 'Add project'}
           submitLabel={dialog.record ? 'Save changes' : 'Add project'}
+          icon={<FolderKanban size={24} strokeWidth={2} aria-hidden="true" />}
+          subtitle={
+            dialog.record
+              ? `Last updated ${formatDateTime(dialog.record.updatedAt)}`
+              : 'New client project or concept demo'
+          }
           validate={(data) =>
             validate(data, projects.filter((project) => project.id !== dialog.record?.id))
           }
@@ -252,69 +276,103 @@ type ProjectFieldsProps = {
 function ProjectFields({ record, errors, categories }: ProjectFieldsProps) {
   const p = 'project'
   return (
-    <>
-      <F.Fieldset>
-        <legend>Basics</legend>
-        <F.Grid>
-          <TextField idPrefix={p} name="title" label="Title" defaultValue={record?.title} error={errors.title} />
-          <TextField
-            idPrefix={p}
-            name="slug"
-            label="Slug"
-            optional
-            hint="Generated from the title when empty."
-            defaultValue={record?.slug}
-            error={errors.slug}
-          />
-          <F.Field>
-            <F.Label htmlFor="project-type">Type</F.Label>
-            <Dropdown
-              id="project-type"
-              name="type"
-              defaultValue={record?.type ?? 'client-project'}
-              options={projectTypeOptions}
-            />
-          </F.Field>
-          <F.Field>
+    <D.Sections>
+      <DialogPanel id="project-panel-basics" icon={FolderKanban} title="Basics">
+        <D.Grid>
+          <IconField icon={Type}>
+            <TextField idPrefix={p} name="title" label="Title" required defaultValue={record?.title} error={errors.title} />
+          </IconField>
+          <IconField icon={Link2}>
             <TextField
               idPrefix={p}
-              name="category"
-              label="Category"
-              hint="Used for the filter on the Projects page."
-              defaultValue={record?.category}
-              error={errors.category}
-              list="project-categories"
+              name="slug"
+              label="Slug"
+              optional
+              hint="Generated from the title when empty."
+              defaultValue={record?.slug}
+              error={errors.slug}
             />
-            <datalist id="project-categories">
-              {categories.map((category) => (
-                <option key={category} value={category} />
-              ))}
-            </datalist>
-          </F.Field>
-          <F.Field>
-            <F.Label htmlFor="project-icon">Category icon</F.Label>
-            <IconSelect id="project-icon" name="icon" defaultValue={record?.icon ?? 'FolderKanban'} />
-          </F.Field>
-          <F.Field>
-            <F.Label as="span">Visibility</F.Label>
-            <F.Switch>
-              <input
-                type="checkbox"
-                name="isPublished"
-                defaultChecked={record?.isPublished ?? false}
+          </IconField>
+          <IconField icon={Shapes}>
+            <F.Field>
+              <F.Label htmlFor="project-type">
+                <span>
+                  Type
+                  <F.Required aria-hidden="true">*</F.Required>
+                </span>
+              </F.Label>
+              <Dropdown
+                id="project-type"
+                name="type"
+                defaultValue={record?.type ?? 'client-project'}
+                options={projectTypeOptions}
               />
-              Published on the site
-            </F.Switch>
-          </F.Field>
-        </F.Grid>
-      </F.Fieldset>
+            </F.Field>
+          </IconField>
+          <IconField icon={Tag}>
+            <F.Field>
+              <TextField
+                idPrefix={p}
+                name="category"
+                label="Category"
+                required
+                hint="Used for the filter on the Projects page."
+                defaultValue={record?.category}
+                error={errors.category}
+                list="project-categories"
+              />
+              <datalist id="project-categories">
+                {categories.map((category) => (
+                  <option key={category} value={category} />
+                ))}
+              </datalist>
+            </F.Field>
+          </IconField>
+          <IconField icon={Frame}>
+            <F.Field>
+              <F.Label htmlFor="project-icon">
+                <span>
+                  Category icon
+                  <F.Required aria-hidden="true">*</F.Required>
+                </span>
+              </F.Label>
+              <IconSelect id="project-icon" name="icon" defaultValue={record?.icon ?? 'FolderKanban'} />
+            </F.Field>
+          </IconField>
+          <IconField icon={Eye}>
+            <F.Field>
+              <F.Label as="span">Visibility</F.Label>
+              <F.Switch>
+                <input
+                  type="checkbox"
+                  name="isPublished"
+                  defaultChecked={record?.isPublished ?? false}
+                />
+                Published on the site
+              </F.Switch>
+            </F.Field>
+          </IconField>
+          <IconField icon={Globe} wide>
+            <TextField
+              idPrefix={p}
+              name="url"
+              label="Live project URL"
+              type="url"
+              optional
+              hint="Leave empty to hide the Visit button."
+              defaultValue={record?.url}
+              error={errors.url}
+            />
+          </IconField>
+        </D.Grid>
+      </DialogPanel>
 
-      <F.Fieldset>
-        <legend>Description</legend>
+      <DialogPanel id="project-panel-description" icon={FileText} title="Description">
         <TextField
           idPrefix={p}
           name="summary"
           label="Summary"
+          required
           multiline
           rows={2}
           softLimit={110}
@@ -350,37 +408,32 @@ function ProjectFields({ record, errors, categories }: ProjectFieldsProps) {
           hint="One feature per line."
           defaultValue={record?.features.join('\n')}
         />
-      </F.Fieldset>
+      </DialogPanel>
 
-      <F.Fieldset>
-        <legend>Images and link</legend>
-        <F.Grid>
-          <TextField idPrefix={p} name="imageSrc" label="Thumbnail URL" type="url" defaultValue={record?.image.src} error={errors.imageSrc} />
-          <TextField idPrefix={p} name="imageAlt" label="Thumbnail alt text" defaultValue={record?.image.alt} error={errors.imageAlt} />
-          <TextField
-            idPrefix={p}
-            name="screenshots"
-            label="Gallery screenshots"
-            optional
-            multiline
-            hint="One per line: image URL or /path | alt text"
-            defaultValue={record ? shotsToText(record.screenshots) : ''}
-            error={errors.screenshots}
-            wide
-          />
-          <TextField
-            idPrefix={p}
-            name="url"
-            label="Live project URL"
-            type="url"
-            optional
-            hint="Leave empty to hide the Visit button."
-            defaultValue={record?.url}
-            error={errors.url}
-            wide
-          />
-        </F.Grid>
-      </F.Fieldset>
-    </>
+      <DialogPanel id="project-panel-media" icon={Images} title="Images">
+        <D.Grid>
+          <IconField icon={ImageIcon}>
+            <FileField
+              name="imageSrc"
+              label="Thumbnail"
+              folder="projects"
+              required
+              hideHint
+              defaultValue={record?.image.src}
+              error={errors.imageSrc}
+            />
+          </IconField>
+          <IconField icon={Accessibility}>
+            <TextField idPrefix={p} name="imageAlt" label="Thumbnail alt text" required defaultValue={record?.image.alt} error={errors.imageAlt} />
+          </IconField>
+        </D.Grid>
+        <ShotsField
+          name="screenshots"
+          label="Gallery screenshots"
+          defaultValue={record?.screenshots ?? []}
+          error={errors.screenshots}
+        />
+      </DialogPanel>
+    </D.Sections>
   )
 }

@@ -1,7 +1,7 @@
 import { CircleAlert, Save, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
-import { Lightbox } from '@/components/ui/Lightbox'
+import { AdminDialog } from './AdminDialog'
 import * as F from './styles/form.styled'
 import * as U from './styles/admin-ui.styled'
 
@@ -17,9 +17,12 @@ type FormDialogProps = {
   onClose: () => void
   returnFocusTo: HTMLButtonElement | null
   children: (errors: FieldErrors) => ReactNode
+  /** Banner icon tile; every admin dialog carries one. */
+  icon: ReactNode
+  subtitle?: string
 }
 
-/** Create/edit dialog: native dialog + uncontrolled form + validation. */
+/** Create/edit dialog: admin shell + uncontrolled form + validation. */
 export function FormDialog({
   title,
   submitLabel = 'Save changes',
@@ -28,6 +31,8 @@ export function FormDialog({
   onClose,
   returnFocusTo,
   children,
+  icon,
+  subtitle,
 }: FormDialogProps) {
   const [errors, setErrors] = useState<FieldErrors>({})
   const [busy, setBusy] = useState(false)
@@ -69,35 +74,47 @@ export function FormDialog({
   }
 
   const errorCount = Object.keys(errors).length
+  const formId = 'admin-dialog-form'
+
+  const alert =
+    errorCount > 0 ? (
+      <F.ErrorText role="alert">
+        <CircleAlert size={14} strokeWidth={2.25} aria-hidden="true" />
+        Fix {errorCount === 1 ? 'the highlighted field' : `${errorCount} highlighted fields`} to save.
+      </F.ErrorText>
+    ) : null
+
+  const actions = (
+    <>
+      <U.SecondaryAction type="button" onClick={onClose} disabled={busy}>
+        <X size={16} strokeWidth={2} aria-hidden="true" />
+        Cancel
+      </U.SecondaryAction>
+      <U.PrimaryAction
+        type="submit"
+        form={formId}
+        disabled={busy || !dirty}
+      >
+        <Save size={16} strokeWidth={2} aria-hidden="true" />
+        {busy ? 'Saving…' : submitLabel}
+      </U.PrimaryAction>
+    </>
+  )
 
   return (
-    <Lightbox
+    <AdminDialog
       title={title}
+      icon={icon}
+      subtitle={subtitle}
       closeLabel="Close without saving"
       onClose={onClose}
       returnFocusTo={returnFocusTo}
+      footer={actions}
     >
-      <U.DialogBody>
-        <F.Form ref={formRef} onSubmit={submit} noValidate>
-          {errorCount > 0 && (
-            <F.ErrorText role="alert">
-              <CircleAlert size={14} strokeWidth={2.25} aria-hidden="true" />
-              Fix {errorCount === 1 ? 'the highlighted field' : `${errorCount} highlighted fields`} to save.
-            </F.ErrorText>
-          )}
-          {children(errors)}
-          <F.Actions>
-            <U.SecondaryAction type="button" onClick={onClose} disabled={busy}>
-              <X size={16} strokeWidth={2} aria-hidden="true" />
-              Cancel
-            </U.SecondaryAction>
-            <U.PrimaryAction type="submit" disabled={busy || !dirty}>
-              <Save size={16} strokeWidth={2} aria-hidden="true" />
-              {busy ? 'Saving…' : submitLabel}
-            </U.PrimaryAction>
-          </F.Actions>
-        </F.Form>
-      </U.DialogBody>
-    </Lightbox>
+      <F.Form id={formId} ref={formRef} onSubmit={submit} noValidate>
+        {alert}
+        {children(errors)}
+      </F.Form>
+    </AdminDialog>
   )
 }

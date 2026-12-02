@@ -33,8 +33,16 @@ const cardOut = keyframes`
   }
 `
 
-export const Dialog = styled.dialog<{ $closing: boolean; $size: 'md' | 'sm' }>`
-  width: min(92vw, ${({ $size }) => ($size === 'sm' ? '30rem' : '56rem')});
+export const Dialog = styled.dialog<{
+  $closing: boolean
+  $size: 'md' | 'sm' | 'lg'
+  $feature?: boolean
+}>`
+  width: min(
+    92vw,
+    ${({ $size }) =>
+      $size === 'sm' ? '30rem' : $size === 'lg' ? '60rem' : '56rem'}
+  );
   max-height: 90vh;
   max-height: 90dvh;
   margin: auto;
@@ -48,12 +56,32 @@ export const Dialog = styled.dialog<{ $closing: boolean; $size: 'md' | 'sm' }>`
   overflow: auto;
   animation: ${cardIn} 220ms ease-out;
 
+  /* Feature dialogs keep the banner fixed and scroll the body instead. */
+  ${({ $feature }) =>
+    $feature &&
+    css`
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      overflow: hidden;
+    `}
+
   &::backdrop {
     background: rgba(0, 20, 32, 0.72);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
     animation: ${backdropIn} 220ms ease-out;
   }
+
+  /* Feature dialogs sit in a deeper, softer focus field. */
+  ${({ $feature }) =>
+    $feature &&
+    css`
+      &::backdrop {
+        background: rgba(0, 20, 32, 0.8);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+    `}
 
   ${({ $closing }) =>
     $closing &&
@@ -218,7 +246,128 @@ export const Title = styled.h2`
   font-weight: ${({ theme }) => theme.typography.fontWeights.semibold};
 `
 
-export const CloseButton = styled.button<{ $bare?: boolean }>`
+/* ---------- Feature dialogs (admin) ---------- */
+
+// Deep teal brand banner: readable white type in both themes, with wave
+// ribbons on the right like the reference admin dialogs.
+export const FeatureHeader = styled.div`
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: ${({ theme }) => theme.spacing.md};
+  padding: ${({ theme }) => theme.spacing.lg};
+  overflow: hidden;
+  background:
+    radial-gradient(
+      120% 180% at 100% 0%,
+      color-mix(
+          in srgb,
+          ${({ theme }) => theme.colors.brand.secondary} 18%,
+          transparent
+        )
+        0%,
+      transparent 60%
+    ),
+    linear-gradient(
+      115deg,
+      color-mix(
+          in srgb,
+          ${({ theme }) => theme.colors.brand.navy} 80%,
+          ${({ theme }) => theme.colors.brand.secondary} 20%
+        )
+        0%,
+      color-mix(
+          in srgb,
+          ${({ theme }) => theme.colors.brand.navy} 92%,
+          ${({ theme }) => theme.colors.brand.secondary} 8%
+        )
+        58%,
+      ${({ theme }) => theme.colors.brand.navy} 100%
+    );
+
+  @media (min-width: ${({ theme }) => theme.breakpoints.md}) {
+    padding: ${({ theme }) => theme.spacing.lg}
+      ${({ theme }) => theme.spacing.xl};
+  }
+`
+
+export const FeatureIcon = styled.span`
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 1px solid
+    color-mix(
+      in srgb,
+      ${({ theme }) => theme.colors.brand.primary} 38%,
+      transparent
+    );
+  border-radius: ${({ theme }) => theme.radii.md};
+  background: linear-gradient(
+    150deg,
+    color-mix(
+      in srgb,
+      ${({ theme }) => theme.colors.brand.secondary} 26%,
+      ${({ theme }) => theme.colors.brand.navy}
+    ),
+    ${({ theme }) => theme.colors.brand.navy}
+  );
+  color: ${({ theme }) => theme.colors.brand.primary};
+  box-shadow: inset 0 1px 0
+    color-mix(
+      in srgb,
+      ${({ theme }) => theme.colors.brand.white} 14%,
+      transparent
+    );
+`
+
+export const FeatureHeading = styled.div`
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: ${({ theme }) => theme.spacing.xs};
+  min-width: 0;
+  margin-right: auto;
+`
+
+export const FeatureTitle = styled.h2`
+  margin: 0;
+  color: ${({ theme }) => theme.colors.brand.white};
+  font-size: ${({ theme }) => theme.typography.fontSizes['2xl']};
+  font-weight: ${({ theme }) => theme.typography.fontWeights.bold};
+  line-height: ${({ theme }) => theme.typography.lineHeights.tight};
+  overflow-wrap: anywhere;
+`
+
+export const FeatureSubtitle = styled.p`
+  margin: 0;
+  color: color-mix(
+    in srgb,
+    ${({ theme }) => theme.colors.brand.white} 78%,
+    transparent
+  );
+  font-size: ${({ theme }) => theme.typography.fontSizes.md};
+`
+
+export const FeatureWave = styled.span`
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  width: 55%;
+  color: ${({ theme }) => theme.colors.brand.primary};
+  pointer-events: none;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+`
+
+export const CloseButton = styled.button<{ $bare?: boolean; $banner?: boolean }>`
   display: grid;
   place-items: center;
   width: 2.75rem;
@@ -242,6 +391,28 @@ export const CloseButton = styled.button<{ $bare?: boolean }>`
     transform: scale(0.96);
   }
 
+  /* Feature banner: a quiet dark ring on the teal band. */
+  ${({ $banner, theme }) =>
+    $banner &&
+    css`
+      position: relative;
+      z-index: 1;
+      flex: none;
+      border-color: rgba(254, 254, 254, 0.28);
+      background: rgba(0, 20, 32, 0.28);
+      color: ${theme.colors.brand.white};
+
+      &:hover {
+        background: rgba(254, 254, 254, 0.16);
+        color: ${theme.colors.brand.white};
+      }
+
+      &:focus-visible {
+        outline: 2px solid ${theme.colors.brand.white};
+        outline-offset: 2px;
+      }
+    `}
+
   /* Bare viewer: light-on-dark control in the slim top bar. */
   ${({ $bare, theme }) =>
     $bare &&
@@ -263,8 +434,18 @@ export const CloseButton = styled.button<{ $bare?: boolean }>`
     `}
 `
 
-export const Body = styled.div`
+export const Body = styled.div<{ $feature?: boolean }>`
   display: grid;
   place-items: center;
   padding: ${({ theme }) => theme.spacing.lg};
+
+  ${({ $feature }) =>
+    $feature &&
+    css`
+      display: grid;
+      place-items: stretch;
+      min-height: 0;
+      padding: 0;
+      overflow: hidden;
+    `}
 `

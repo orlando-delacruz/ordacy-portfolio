@@ -1,4 +1,20 @@
-import { Ellipsis, Pencil, Plus, Trash2, Users } from 'lucide-react'
+import {
+  Accessibility,
+  Briefcase,
+  Ellipsis,
+  Eye,
+  FileText,
+  Image as ImageIcon,
+  Link2,
+  Moon,
+  Pencil,
+  Plus,
+  ScrollText,
+  Trash2,
+  Type,
+  UserRound,
+  Users,
+} from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type {
   TeamCertificationRecord,
@@ -11,10 +27,13 @@ import type {
 import { createId, saveOrder, teamService } from '@/services'
 import { AdminPage } from '../components/AdminPage'
 import { ConfirmDialog } from '../components/ConfirmDialog'
+import { DialogPanel, IconField } from '../components/DialogKit'
+import { FileField } from '../components/FileField'
 import { FormDialog } from '../components/FormDialog'
 import type { FieldErrors } from '../components/FormDialog'
 import { OrderButtons } from '../components/RecordControls'
 import { EmptyState, ErrorState, LoadingState } from '../components/States'
+import * as D from '../components/styles/dialog.styled'
 import * as F from '../components/styles/form.styled'
 import * as U from '../components/styles/admin-ui.styled'
 import { TextField } from '../components/TextField'
@@ -117,7 +136,7 @@ function validate(data: FormData, others: TeamMemberRecord[]): FieldErrors {
   if (text(data, 'summary').length < 20) errors.summary = 'Write a summary (at least 20 characters).'
   const avatarSrc = text(data, 'avatarSrc')
   if (avatarSrc && !isAssetRef(avatarSrc)) {
-    errors.avatarSrc = 'Enter a full image URL (https://…) or a /path, or leave it empty.'
+    errors.avatarSrc = 'Upload a photo, or leave it empty.'
   }
   if (avatarSrc && !text(data, 'avatarAlt')) {
     errors.avatarAlt = 'Describe the photo for screen reader users.'
@@ -126,7 +145,7 @@ function validate(data: FormData, others: TeamMemberRecord[]): FieldErrors {
   if (avatarDarkSrc && !avatarSrc) {
     errors.avatarDarkSrc = 'Add the photo URL above before the dark-mode photo.'
   } else if (avatarDarkSrc && !isAssetRef(avatarDarkSrc)) {
-    errors.avatarDarkSrc = 'Enter a full image URL (https://…) or a /path, or leave it empty.'
+    errors.avatarDarkSrc = 'Upload a dark-mode photo, or leave it empty.'
   }
   const resumeUrl = text(data, 'resumeUrl')
   if (resumeUrl && !isAssetRef(resumeUrl)) {
@@ -338,8 +357,14 @@ export function TeamAdminPage() {
 
       {dialog?.kind === 'edit' && (
         <FormDialog
-          title={dialog.record ? `Edit ${dialog.record.name}` : 'Add team member'}
+          title={dialog.record ? 'Edit team member' : 'Add team member'}
           submitLabel={dialog.record ? 'Save changes' : 'Add member'}
+          icon={<UserRound size={24} strokeWidth={2} aria-hidden="true" />}
+          subtitle={
+            dialog.record
+              ? `Editing ${dialog.record.name}`
+              : 'New team member profile'
+          }
           validate={(data) =>
             validate(data, members.filter((member) => member.id !== dialog.record?.id))
           }
@@ -474,94 +499,111 @@ type MemberFieldsProps = {
 function MemberFields({ record, errors }: MemberFieldsProps) {
   const p = 'member'
   return (
-    <>
-      <F.Fieldset>
-        <legend>Basics</legend>
-        <F.Grid>
-          <TextField idPrefix={p} name="name" label="Name" defaultValue={record?.name} error={errors.name} />
-          <TextField idPrefix={p} name="role" label="Role" defaultValue={record?.role} error={errors.role} />
-          <TextField
-            idPrefix={p}
-            name="slug"
-            label="Slug"
-            optional
-            hint="Profile URL: /team/<slug>. Generated from the name when empty."
-            defaultValue={record?.slug}
-            error={errors.slug}
-          />
-          <TextField
-            idPrefix={p}
-            name="initials"
-            label="Initials"
-            hint="Shown in the circle when there is no photo."
-            defaultValue={record?.initials}
-            error={errors.initials}
-          />
-          <TextField
-            idPrefix={p}
-            name="resumeUrl"
-            label="Resume URL"
-            optional
-            type="url"
-            hint="PDF path or full URL. Shows a Resume button beside Contact."
-            defaultValue={record?.resumeUrl ?? ''}
-            error={errors.resumeUrl}
-          />
-          <F.Field>
-            <F.Label as="span">Visibility</F.Label>
-            <F.Switch>
-              <input
-                type="checkbox"
-                name="isPublished"
-                defaultChecked={record?.isPublished ?? true}
-              />
-              Published on the site
-            </F.Switch>
-          </F.Field>
-        </F.Grid>
-      </F.Fieldset>
+    <D.Sections>
+      <DialogPanel id="member-panel-basics" icon={UserRound} title="Basics">
+        <D.Grid>
+          <IconField icon={UserRound}>
+            <TextField idPrefix={p} name="name" label="Name" required defaultValue={record?.name} error={errors.name} />
+          </IconField>
+          <IconField icon={Briefcase}>
+            <TextField idPrefix={p} name="role" label="Role" required defaultValue={record?.role} error={errors.role} />
+          </IconField>
+          <IconField icon={Link2}>
+            <TextField
+              idPrefix={p}
+              name="slug"
+              label="Slug"
+              optional
+              hint="Profile URL: /team/<slug>. Generated from the name when empty."
+              defaultValue={record?.slug}
+              error={errors.slug}
+            />
+          </IconField>
+          <IconField icon={Type}>
+            <TextField
+              idPrefix={p}
+              name="initials"
+              label="Initials"
+              required
+              hint="Shown in the circle when there is no photo."
+              defaultValue={record?.initials}
+              error={errors.initials}
+            />
+          </IconField>
+          <IconField icon={FileText}>
+            <FileField
+              name="resumeUrl"
+              label="Resume"
+              folder="resumes"
+              optional
+              removable
+              hint="PDF, up to 4 MB. Shows a Resume button beside Contact."
+              defaultValue={record?.resumeUrl ?? ''}
+              error={errors.resumeUrl}
+            />
+          </IconField>
+          <IconField icon={Eye}>
+            <F.Field>
+              <F.Label as="span">Visibility</F.Label>
+              <F.Switch>
+                <input
+                  type="checkbox"
+                  name="isPublished"
+                  defaultChecked={record?.isPublished ?? true}
+                />
+                Published on the site
+              </F.Switch>
+            </F.Field>
+          </IconField>
+        </D.Grid>
+      </DialogPanel>
 
-      <F.Fieldset>
-        <legend>Photo</legend>
-        <F.Grid>
-          <TextField
-            idPrefix={p}
-            name="avatarSrc"
-            label="Photo URL"
-            optional
-            type="url"
-            hint="Full URL or /path. Empty shows the initials instead."
-            defaultValue={record?.avatar?.src}
-            error={errors.avatarSrc}
-          />
-          <TextField
-            idPrefix={p}
-            name="avatarDarkSrc"
-            label="Dark-mode photo URL"
-            optional
-            type="url"
-            hint="Shown in dark theme. Empty uses the photo above."
-            defaultValue={record?.avatar?.darkSrc}
-            error={errors.avatarDarkSrc}
-          />
-          <TextField
-            idPrefix={p}
-            name="avatarAlt"
-            label="Photo alt text"
-            optional
-            hint="Required when a photo is set."
-            defaultValue={record?.avatar?.alt}
-            error={errors.avatarAlt}
-          />
-        </F.Grid>
-      </F.Fieldset>
+      <DialogPanel id="member-panel-photo" icon={ImageIcon} title="Photo">
+        <D.Grid>
+          <IconField icon={ImageIcon}>
+            <FileField
+              name="avatarSrc"
+              label="Photo"
+              folder="team"
+              optional
+              removable
+              hint="Empty shows the initials instead."
+              defaultValue={record?.avatar?.src}
+              error={errors.avatarSrc}
+            />
+          </IconField>
+          <IconField icon={Moon}>
+            <FileField
+              name="avatarDarkSrc"
+              label="Dark-mode photo"
+              folder="team"
+              optional
+              removable
+              hint="Shown in dark theme. Empty uses the photo above."
+              defaultValue={record?.avatar?.darkSrc}
+              error={errors.avatarDarkSrc}
+            />
+          </IconField>
+          <IconField icon={Accessibility}>
+            <TextField
+              idPrefix={p}
+              name="avatarAlt"
+              label="Photo alt text"
+              optional
+              hint="Required when a photo is set."
+              defaultValue={record?.avatar?.alt}
+              error={errors.avatarAlt}
+            />
+          </IconField>
+        </D.Grid>
+      </DialogPanel>
 
-      <F.Fieldset>
-        <legend>Profile</legend>
+      <DialogPanel id="member-panel-profile" icon={FileText} title="Profile">
         <TextField
           idPrefix={p}
           name="headline"
           label="Headline"
+          required
           multiline
           rows={2}
           softLimit={160}
@@ -573,6 +615,7 @@ function MemberFields({ record, errors }: MemberFieldsProps) {
           idPrefix={p}
           name="summary"
           label="Summary"
+          required
           multiline
           rows={4}
           hint="Two to four sentences for the resume profile."
@@ -590,10 +633,9 @@ function MemberFields({ record, errors }: MemberFieldsProps) {
           defaultValue={record ? factsToText(record.facts) : ''}
           error={errors.facts}
         />
-      </F.Fieldset>
+      </DialogPanel>
 
-      <F.Fieldset>
-        <legend>Resume</legend>
+      <DialogPanel id="member-panel-resume" icon={ScrollText} title="Resume">
         <TextField
           idPrefix={p}
           name="skills"
@@ -658,8 +700,8 @@ function MemberFields({ record, errors }: MemberFieldsProps) {
           hint="One language per line."
           defaultValue={record ? joinLines(record.languages) : ''}
         />
-      </F.Fieldset>
-    </>
+      </DialogPanel>
+    </D.Sections>
   )
 }
 

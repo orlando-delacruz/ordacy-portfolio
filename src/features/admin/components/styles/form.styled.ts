@@ -52,8 +52,16 @@ export const Label = styled.label`
 `
 
 export const Optional = styled.span`
+  margin-left: ${({ theme }) => theme.spacing.xs};
   color: ${({ theme }) => theme.colors.text.secondary};
   font-weight: ${({ theme }) => theme.typography.fontWeights.regular};
+`
+
+// Required marker: a red asterisk beside the label title.
+export const Required = styled.span`
+  margin-left: ${({ theme }) => theme.spacing.xs};
+  color: ${({ theme }) => theme.colors.danger.text};
+  font-weight: ${({ theme }) => theme.typography.fontWeights.semibold};
 `
 
 const control = css<{ $invalid?: boolean }>`
@@ -181,6 +189,8 @@ export const Actions = styled.div`
   padding-top: ${({ theme }) => theme.spacing.md};
   border-top: 1px solid ${({ theme }) => theme.colors.border.default};
 `
+
+/* ---------- Feature dialog shell ---------- */
 
 export const Search = styled.div`
   position: relative;

@@ -1,6 +1,8 @@
 import {
   ArrowLeft,
   CircleAlert,
+  Eye,
+  EyeOff,
   Loader2,
   LockKeyhole,
   LogIn,
@@ -82,6 +84,7 @@ export function LoginPage() {
   const [checking, setChecking] = useState(true)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [showPassword, setShowPassword] = useState(false)
   const codeRef = useRef<HTMLInputElement>(null)
   const navigate = useNavigate()
 
@@ -295,14 +298,28 @@ export function LoginPage() {
               </S.Field>
               <S.Field>
                 <S.Label htmlFor="login-password">Password</S.Label>
-                <S.Input
-                  id="login-password"
-                  name="password"
-                  type="password"
-                  autoComplete="current-password"
-                  required
-                  aria-invalid={Boolean(error)}
-                />
+                <S.PasswordWrap>
+                  <S.Input
+                    id="login-password"
+                    name="password"
+                    type={showPassword ? 'text' : 'password'}
+                    autoComplete="current-password"
+                    required
+                    aria-invalid={Boolean(error)}
+                  />
+                  <S.PasswordToggle
+                    type="button"
+                    onClick={() => setShowPassword((visible) => !visible)}
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    aria-pressed={showPassword}
+                  >
+                    {showPassword ? (
+                      <EyeOff size={20} strokeWidth={2} aria-hidden="true" />
+                    ) : (
+                      <Eye size={20} strokeWidth={2} aria-hidden="true" />
+                    )}
+                  </S.PasswordToggle>
+                </S.PasswordWrap>
               </S.Field>
               {error && (
                 <S.Alert id="login-error" role="alert">

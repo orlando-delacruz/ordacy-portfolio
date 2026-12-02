@@ -4,6 +4,7 @@ import {
   BookOpen,
   CircleHelp,
   Ellipsis,
+  Eye,
   EyeOff,
   Headphones,
   Home,
@@ -15,6 +16,7 @@ import {
   Play,
   Plus,
   Search,
+  Shapes,
   ShieldCheck,
   Tag,
   Trash2,
@@ -27,12 +29,14 @@ import type { FaqRecord } from '@/data'
 import { createId, faqsService, saveOrder } from '@/services'
 import { AdminPage } from '../components/AdminPage'
 import { ConfirmDialog } from '../components/ConfirmDialog'
+import { DialogPanel, IconField } from '../components/DialogKit'
 import { Dropdown } from '../components/Dropdown'
 import { FormDialog } from '../components/FormDialog'
 import type { FieldErrors } from '../components/FormDialog'
 import { Pagination } from '../components/Pagination'
 import { DataIcon, IconSelect } from '../components/RecordControls'
 import { EmptyState, ErrorState, LoadingState } from '../components/States'
+import * as D from '../components/styles/dialog.styled'
 import * as F from '../components/styles/form.styled'
 import * as U from '../components/styles/admin-ui.styled'
 import { TextField } from '../components/TextField'
@@ -540,83 +544,109 @@ export function FaqsAdminPage() {
         <FormDialog
           title={dialog.record ? 'Edit FAQ' : 'Add FAQ'}
           submitLabel={dialog.record ? 'Save changes' : 'Add FAQ'}
+          icon={<CircleHelp size={24} strokeWidth={2} aria-hidden="true" />}
+          subtitle={
+            dialog.record
+              ? 'Update the question and placement'
+              : 'New question for the public FAQ list'
+          }
           validate={validate}
           onSave={(data) => save(dialog.record, data)}
           onClose={() => setDialog(null)}
           returnFocusTo={dialog.trigger}
         >
           {(errors) => (
-            <>
-              <TextField
-                idPrefix="faq"
-                name="question"
-                label="Question"
-                defaultValue={dialog.record?.question}
-                error={errors.question}
-              />
-              <TextField
-                idPrefix="faq"
-                name="answer"
-                label="Answer"
-                multiline
-                rows={5}
-                defaultValue={dialog.record?.answer}
-                error={errors.answer}
-              />
-              <F.Grid>
-                <F.Field>
+            <D.Sections>
+              <DialogPanel id="faq-panel-content" icon={CircleHelp} title="Question">
+                <IconField icon={CircleHelp}>
                   <TextField
                     idPrefix="faq"
-                    name="category"
-                    label="Category"
-                    hint="Groups the question in the full FAQ list."
-                    defaultValue={dialog.record?.category}
-                    error={errors.category}
-                    list="faq-categories"
+                    name="question"
+                    label="Question"
+                    required
+                    defaultValue={dialog.record?.question}
+                    error={errors.question}
                   />
-                  <datalist id="faq-categories">
-                    {categories.map((value) => (
-                      <option key={value} value={value} />
-                    ))}
-                  </datalist>
-                </F.Field>
-                <F.Field>
-                  <F.Label htmlFor="faq-icon">Icon</F.Label>
-                  <IconSelect
-                    id="faq-icon"
-                    name="icon"
-                    defaultValue={dialog.record?.icon ?? 'CircleHelp'}
-                  />
-                </F.Field>
-                <F.Fieldset>
-                  <legend>Where it appears</legend>
-                  <F.Switch>
-                    <input
-                      type="checkbox"
-                      name="isPublished"
-                      defaultChecked={dialog.record?.isPublished ?? true}
-                    />
-                    Published
-                  </F.Switch>
-                  <F.Switch>
-                    <input
-                      type="checkbox"
-                      name="featured"
-                      defaultChecked={dialog.record?.featured ?? false}
-                    />
-                    Homepage FAQ section
-                  </F.Switch>
-                  <F.Switch>
-                    <input
-                      type="checkbox"
-                      name="pricingPage"
-                      defaultChecked={dialog.record?.pricingPage ?? false}
-                    />
-                    Pricing page FAQ
-                  </F.Switch>
-                </F.Fieldset>
-              </F.Grid>
-            </>
+                </IconField>
+                <TextField
+                  idPrefix="faq"
+                  name="answer"
+                  label="Answer"
+                  required
+                  multiline
+                  rows={5}
+                  defaultValue={dialog.record?.answer}
+                  error={errors.answer}
+                />
+              </DialogPanel>
+              <DialogPanel id="faq-panel-placement" icon={LayoutGrid} title="Placement">
+                <D.Grid>
+                  <IconField icon={Tag}>
+                    <F.Field>
+                      <TextField
+                        idPrefix="faq"
+                        name="category"
+                        label="Category"
+                        required
+                        hint="Groups the question in the full FAQ list."
+                        defaultValue={dialog.record?.category}
+                        error={errors.category}
+                        list="faq-categories"
+                      />
+                      <datalist id="faq-categories">
+                        {categories.map((value) => (
+                          <option key={value} value={value} />
+                        ))}
+                      </datalist>
+                    </F.Field>
+                  </IconField>
+                  <IconField icon={Shapes}>
+                    <F.Field>
+                      <F.Label htmlFor="faq-icon">
+                        <span>
+                          Icon
+                          <F.Required aria-hidden="true">*</F.Required>
+                        </span>
+                      </F.Label>
+                      <IconSelect
+                        id="faq-icon"
+                        name="icon"
+                        defaultValue={dialog.record?.icon ?? 'CircleHelp'}
+                      />
+                    </F.Field>
+                  </IconField>
+                  <IconField icon={Eye}>
+                    <F.Field>
+                      <F.Label as="span">Where it appears</F.Label>
+                      <F.Switch>
+                        <input
+                          type="checkbox"
+                          name="isPublished"
+                          defaultChecked={dialog.record?.isPublished ?? true}
+                        />
+                        Published
+                      </F.Switch>
+                      <F.Switch>
+                        <input
+                          type="checkbox"
+                          name="featured"
+                          defaultChecked={dialog.record?.featured ?? false}
+                        />
+                        Homepage FAQ section
+                      </F.Switch>
+                      <F.Switch>
+                        <input
+                          type="checkbox"
+                          name="pricingPage"
+                          defaultChecked={dialog.record?.pricingPage ?? false}
+                        />
+                        Pricing page FAQ
+                      </F.Switch>
+                    </F.Field>
+                  </IconField>
+                </D.Grid>
+              </DialogPanel>
+            </D.Sections>
           )}
         </FormDialog>
       )}
