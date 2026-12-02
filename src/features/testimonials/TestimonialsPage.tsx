@@ -11,11 +11,13 @@ import {
   steps,
   testimonials,
 } from '@/data'
+import type { Testimonial } from '@/data'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { useScrollReveal } from '@/hooks/useScrollReveal'
 import { FeedbackDialog } from './components/FeedbackDialog'
 import { Journey } from './components/Journey'
 import { TestimonialCard } from './components/TestimonialCard'
+import { TestimonialLightbox } from './components/TestimonialLightbox'
 import { TestimonialsHero } from './components/TestimonialsHero'
 import { TestimonialsSkeleton } from './skeletons/TestimonialsSkeleton'
 import * as F from './styles/feedback.styled'
@@ -26,11 +28,17 @@ const PAGE_SIZE = 4
 const header = pageHeader('testimonials')
 const cta = closingCta('testimonials', 'cta')
 
+type ReaderState = {
+  index: number
+  trigger: HTMLButtonElement
+} | null
+
 export function TestimonialsPage() {
   usePageMeta(seo.testimonials)
   useScrollReveal()
 
   const [page, setPage] = useState(1)
+  const [reader, setReader] = useState<ReaderState>(null)
   const [feedbackOpen, setFeedbackOpen] = useState(false)
   const [feedbackTrigger, setFeedbackTrigger] =
     useState<HTMLButtonElement | null>(null)
@@ -49,6 +57,38 @@ export function TestimonialsPage() {
     setPage(next)
     document.getElementById('feedback')?.scrollIntoView()
   }
+
+  const openTestimonial = (
+    testimonial: Testimonial,
+    trigger: HTMLButtonElement,
+  ) => {
+    const index = items.findIndex((item) => item.id === testimonial.id)
+    if (index >= 0) setReader({ index, trigger })
+  }
+
+  const closeReader = () => setReader(null)
+
+  const previousReader = () =>
+    setReader((current) =>
+      current
+        ? {
+            ...current,
+            index: (current.index - 1 + items.length) % items.length,
+          }
+        : null,
+    )
+
+  const nextReader = () =>
+    setReader((current) =>
+      current
+        ? {
+            ...current,
+            index: (current.index + 1) % items.length,
+          }
+        : null,
+    )
+
+  const currentReader = reader ? items[reader.index] : null
 
   return (
     <S.Page>
@@ -75,6 +115,7 @@ export function TestimonialsPage() {
                   key={testimonial.id}
                   testimonial={testimonial}
                   layout="grid"
+                  onOpen={openTestimonial}
                 />
               ))}
             </S.Grid>
@@ -142,6 +183,18 @@ export function TestimonialsPage() {
         <FeedbackDialog
           onClose={() => setFeedbackOpen(false)}
           returnFocusTo={feedbackTrigger}
+        />
+      )}
+
+      {reader && currentReader && (
+        <TestimonialLightbox
+          testimonial={currentReader}
+          index={reader.index}
+          total={items.length}
+          onPrevious={previousReader}
+          onNext={nextReader}
+          onClose={closeReader}
+          returnFocusTo={reader.trigger}
         />
       )}
 

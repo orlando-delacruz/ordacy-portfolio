@@ -22,7 +22,6 @@ import * as Service from '../styles/service-explorer.styled'
 const problems = ['one', 'two', 'three', 'four', 'five']
 const services = ['one', 'two', 'three', 'four', 'five', 'six']
 const principles = ['one', 'two', 'three', 'four', 'five']
-const processSteps = ['one', 'two', 'three', 'four']
 const audiences = ['one', 'two', 'three', 'four']
 const expectations = ['one', 'two', 'three', 'four', 'five', 'six']
 const purposeLines = ['100%', '92%', '70%', '100%', '88%', '52%']
@@ -30,8 +29,8 @@ const serviceDots = ['one', 'two', 'three', 'four', 'five', 'six']
 
 /**
  * About page skeleton: hero, purpose, problem/service explorer, principles,
- * process, audience, expectations and closing CTA. It follows the page's
- * desktop/mobile composition switch so each width matches the real layout.
+ * audience, expectations and closing CTA. It follows the page's desktop/mobile
+ * composition switch so each width matches the real layout.
  */
 export function AboutSkeleton() {
   const theme = useTheme()
@@ -191,20 +190,6 @@ export function AboutSkeleton() {
             </AboutSections.PrincipleCard>
           ))}
         </AboutSections.PrinciplesList>
-      </About.Block>
-
-      <About.Block>
-        <SkeletonSectionHead />
-        <AboutSections.ProcessList>
-          {processSteps.map((step) => (
-            <AboutSections.ProcessStep key={step}>
-              <SkeletonCircle $size="2.5rem" />
-              <SkeletonLine $w="70%" $h="1rem" />
-              <SkeletonLine $w="100%" $h="0.75rem" />
-              <SkeletonLine $w="80%" $h="0.75rem" />
-            </AboutSections.ProcessStep>
-          ))}
-        </AboutSections.ProcessList>
       </About.Block>
 
       <About.Block>

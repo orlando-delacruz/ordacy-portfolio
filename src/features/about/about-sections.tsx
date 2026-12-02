@@ -8,7 +8,7 @@ import {
   Rocket,
   Target,
 } from 'lucide-react'
-import type { ContentItem, Step } from '@/data'
+import type { ContentItem } from '@/data'
 import * as S from './styles/about-sections.styled'
 
 const principleIcons = [
@@ -41,26 +41,6 @@ export function Principles({ items }: { items: readonly ContentItem[] }) {
         )
       })}
     </S.PrinciplesList>
-  )
-}
-
-export function ProcessPath({ steps }: { steps: readonly Step[] }) {
-  return (
-    <S.ProcessList>
-      {steps.map((step) => {
-        const Icon = step.icon
-
-        return (
-          <S.ProcessStep key={step.id}>
-            <S.ProcessIcon>
-              <Icon size={24} aria-hidden="true" />
-            </S.ProcessIcon>
-            <S.ProcessTitle>{step.title}</S.ProcessTitle>
-            <S.ProcessText>{step.description}</S.ProcessText>
-          </S.ProcessStep>
-        )
-      })}
-    </S.ProcessList>
   )
 }
 

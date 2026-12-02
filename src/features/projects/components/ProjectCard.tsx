@@ -1,4 +1,4 @@
-import { ArrowUpRight, Globe, Info } from 'lucide-react'
+import { Globe, Info } from 'lucide-react'
 import type { MouseEvent } from 'react'
 import type { ShowcaseProject } from '@/features/home/home.data'
 import * as S from '@/features/home/sections/styles/projects.styled'
@@ -60,9 +60,6 @@ export function ProjectCard({
               >
                 <Globe size={16} strokeWidth={2} aria-hidden="true" />
                 Visit
-                <S.VisitArrow aria-hidden="true">
-                  <ArrowUpRight size={14} strokeWidth={2.5} />
-                </S.VisitArrow>
               </S.PrimaryAnchor>
             )}
             <S.GridDetailsButton
@@ -110,9 +107,6 @@ export function ProjectCard({
                 >
                   <Globe size={16} strokeWidth={2} aria-hidden="true" />
                   Visit
-                  <S.VisitArrow aria-hidden="true">
-                    <ArrowUpRight size={14} strokeWidth={2.5} />
-                  </S.VisitArrow>
                 </S.PrimaryAnchor>
               )}
               <S.GridDetailsButton

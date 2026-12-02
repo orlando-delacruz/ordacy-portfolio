@@ -290,10 +290,6 @@ export const GridActions = styled.div`
   }
 `
 
-export const VisitArrow = styled.span`
-  display: inline-grid;
-`
-
 // Light outline Details button for white cards (the frosted DetailsButton
 // below is for the dark carousel overlay only). Icon-only on small cards so
 // Visit keeps room; icon + label once the card is wide.

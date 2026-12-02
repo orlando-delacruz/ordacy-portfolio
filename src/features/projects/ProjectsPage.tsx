@@ -58,6 +58,23 @@ const filters: ReadonlyArray<readonly [string, LucideIcon, number]> = [
 
 const MOBILE_PAGE_SIZE = 3
 
+type PageToken = number | 'ellipsis-start' | 'ellipsis-end'
+
+// Keep the mobile pager compact: first, current, and last only.
+function getPageItems(current: number, total: number): PageToken[] {
+  if (total <= 3) {
+    return Array.from({ length: total }, (_, index) => index + 1)
+  }
+
+  const items: PageToken[] = [1]
+  if (current > 2) items.push('ellipsis-start')
+  if (current !== 1 && current !== total) items.push(current)
+  if (current < total - 1) items.push('ellipsis-end')
+  items.push(total)
+
+  return items
+}
+
 export function ProjectsPage() {
   usePageMeta(seo.projects)
   useScrollReveal()
@@ -111,10 +128,7 @@ export function ProjectsPage() {
     (currentPage - 1) * MOBILE_PAGE_SIZE,
     currentPage * MOBILE_PAGE_SIZE,
   )
-  const pageNumbers = Array.from(
-    { length: totalPages },
-    (_, index) => index + 1,
-  )
+  const pageItems = getPageItems(currentPage, totalPages)
 
   const goToPage = (next: number) => {
     setPage(next)
@@ -297,18 +311,26 @@ export function ProjectsPage() {
                       aria-hidden="true"
                     />
                   </S.PageButton>
-                  {pageNumbers.map((number) => (
-                    <S.PageButton
-                      key={number}
-                      type="button"
-                      aria-label={`Page ${number}`}
-                      aria-current={number === currentPage ? 'page' : undefined}
-                      $active={number === currentPage}
-                      onClick={() => goToPage(number)}
-                    >
-                      {number}
-                    </S.PageButton>
-                  ))}
+                  {pageItems.map((token) =>
+                    typeof token === 'number' ? (
+                      <S.PageButton
+                        key={token}
+                        type="button"
+                        aria-label={`Page ${token}`}
+                        aria-current={
+                          token === currentPage ? 'page' : undefined
+                        }
+                        $active={token === currentPage}
+                        onClick={() => goToPage(token)}
+                      >
+                        {token}
+                      </S.PageButton>
+                    ) : (
+                      <S.PaginationEllipsis key={token} aria-hidden="true">
+                        …
+                      </S.PaginationEllipsis>
+                    ),
+                  )}
                   <S.PageButton
                     type="button"
                     aria-label="Next page"

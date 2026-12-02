@@ -559,8 +559,22 @@ export const Pagination = styled.nav`
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: ${({ theme }) => theme.spacing.sm};
+  gap: ${({ theme }) => theme.spacing.xs};
   margin-top: ${({ theme }) => theme.spacing.lg};
+
+  @media (min-width: ${({ theme }) => theme.breakpoints.sm}) {
+    gap: ${({ theme }) => theme.spacing.sm};
+  }
+`
+
+export const PaginationEllipsis = styled.span`
+  display: inline-grid;
+  place-items: center;
+  min-width: 0.75rem;
+  min-height: 2.75rem;
+  color: ${({ theme }) => theme.colors.text.secondary};
+  font-size: ${({ theme }) => theme.typography.fontSizes.sm};
+  font-weight: ${({ theme }) => theme.typography.fontWeights.bold};
 `
 
 // 44px circles; the current page is navy filled, the rest are subtle.

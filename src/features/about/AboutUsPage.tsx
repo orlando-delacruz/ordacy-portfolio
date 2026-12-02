@@ -7,7 +7,7 @@ import { PageHero } from '@/components/ui/PageHero'
 import { SectionHead } from '@/components/ui/SectionHead'
 import { usePublicPreviewState } from '@/components/state/usePublicPreviewState'
 import * as Hero from '@/components/ui/styles/page-hero.styled'
-import { closingCta, getSection, pageHeader, seo, services, steps } from '@/data'
+import { closingCta, getSection, pageHeader, seo, services } from '@/data'
 import type { PageSectionRecord } from '@/data'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { usePageMeta } from '@/hooks/usePageMeta'
@@ -17,12 +17,7 @@ import { AddressExplorer } from './AddressExplorer'
 import { MobileServices } from './MobileServices'
 import { MobileSystems } from './MobileSystems'
 import { ServiceExplorer } from './ServiceExplorer'
-import {
-  Audience,
-  Expectations,
-  Principles,
-  ProcessPath,
-} from './about-sections'
+import { Audience, Expectations, Principles } from './about-sections'
 import * as S from './styles/about.styled'
 
 const header = pageHeader('about')
@@ -30,7 +25,6 @@ const purpose = getSection('about', 'what-we-do')
 const address = getSection('about', 'services')
 const build = getSection('about', 'offerings')
 const approach = getSection('about', 'approach')
-const process = getSection('about', 'how-we-work')
 const who = getSection('about', 'who-we-help')
 const expectations = getSection('about', 'expectations')
 const closing = closingCta('about', 'work-with-us')
@@ -94,7 +88,6 @@ export function AboutUsPage() {
   const purposeText = sectionText(purpose, isDesktop)
   const buildText = sectionText(build, isDesktop)
   const approachText = sectionText(approach, isDesktop)
-  const processText = sectionText(process, isDesktop)
   const whoText = sectionText(who, isDesktop)
   const expectationsText = sectionText(expectations, isDesktop)
 
@@ -197,20 +190,6 @@ export function AboutUsPage() {
           />
           <div data-reveal="1">
             <Principles items={approach.items ?? []} />
-          </div>
-        </S.Block>
-
-        <S.Block id="how-we-work" aria-labelledby="how-we-work-title">
-          <SectionHead
-            id="how-we-work"
-            title={isDesktop ? process.title : processText.title}
-            description={
-              (isDesktop ? process.description : processText.description) ??
-              undefined
-            }
-          />
-          <div data-reveal="1">
-            <ProcessPath steps={steps} />
           </div>
         </S.Block>
 
