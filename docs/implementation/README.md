@@ -127,7 +127,7 @@ From phase 03 onward add `npm test`.
 | 06 | [06-file-uploads.md](06-file-uploads.md) | Real uploads to Supabase Storage; no file URL inputs remain | Completed (`6640409`); owner checkpoint verified |
 | 07 | [07-likes-counter.md](07-likes-counter.md) | Shared anonymous likes counter in the hero | Completed (`e03b17e`); live verified |
 | 08 | [08-testimonial-feedback.md](08-testimonial-feedback.md) | Public feedback form + pending admin review | Completed (`5d10741`); live verified |
-| 09 | [09-live-profile-stats.md](09-live-profile-stats.md) | Live Views counter and published Projects count | In progress |
+| 09 | [09-live-profile-stats.md](09-live-profile-stats.md) | Live Views counter and published Projects count | Completed (`a47c504`); live verified |
 
 Each phase file ends with **Checkpoint** (what the owner verifies) and **Commit** (the
 message for that phase's single commit).

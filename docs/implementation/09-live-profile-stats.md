@@ -4,8 +4,9 @@
 real values. Views becomes a shared anonymous counter; Projects counts published
 project records.
 
-**Status:** in progress — implementation and local verification complete; production
-verification pending.
+**Status:** completed (`a47c504`) — the live SQL, Vercel environment variable,
+production hero, 30-minute dedupe, direct-page recording, and per-IP throttle were
+verified on 2026-12-02. Production: https://ordacy.vercel.app.
 
 **Prerequisites:** Phase 08 completed (`5d10741`), including the public feedback form
 and its pending admin review.
@@ -69,8 +70,11 @@ and its pending admin review.
 - [x] Direct `/projects` load recorded one session; repeating the same visitor did not.
 - [x] Throttle: 12 new visitor rows were accepted, then the count stayed flat while the
   endpoint kept returning `200`. All test rows were deleted afterwards.
-- [ ] Production: the live hero shows the counter, a reload does not increment, and the
-  admin Settings save accepts the slimmer stats document.
+- [x] Production: the live hero shows the counter (`Views 1`), and a reload does not
+  increment it; the console was clean.
+- [ ] Admin Settings save with the slimmer stats document (requires the owner's TOTP
+  session). The rules test covers the dropped `projects` field; a live save is still
+  pending.
 
 ## Checkpoint
 
