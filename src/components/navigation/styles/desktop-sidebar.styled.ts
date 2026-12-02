@@ -247,6 +247,22 @@ export const ItemIcon = styled.span`
   width: 1.25rem;
   height: 1.25rem;
   color: inherit;
+  transition:
+    color ${({ theme }) => theme.transitions.base},
+    transform ${({ theme }) => theme.transitions.base};
+
+  ${NavItem}:hover &,
+  ${NavItem}:focus-visible & {
+    color: ${({ theme }) => theme.colors.text.accent};
+    transform: translateY(-1px) scale(1.08);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ${NavItem}:hover &,
+    ${NavItem}:focus-visible & {
+      transform: none;
+    }
+  }
 `
 
 export const Label = styled.span<{ $collapsed: boolean }>`
