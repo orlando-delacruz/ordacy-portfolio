@@ -118,16 +118,16 @@ export const Pipeline = styled.div`
 
 export const Track = styled.div`
   position: absolute;
-  top: 1.125rem;
+  top: calc(1.125rem - 1px);
   right: 12.5%;
   left: 12.5%;
-  height: 1px;
+  height: 2px;
   background: ${({ theme }) => theme.colors.border.default};
   transform: scaleX(0);
   transform-origin: left;
 
   @media (min-width: ${({ theme }) => theme.breakpoints.md}) {
-    top: 1.25rem;
+    top: calc(1.25rem - 1px);
   }
 `
 
