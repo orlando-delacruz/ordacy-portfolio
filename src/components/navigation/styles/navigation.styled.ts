@@ -40,17 +40,18 @@ export const desktopItemStyles = css<{ $collapsed: boolean }>`
   align-items: center;
   justify-content: ${({ $collapsed }) =>
     $collapsed ? 'center' : 'flex-start'};
-  gap: ${({ $collapsed, theme }) =>
-    $collapsed ? '0' : theme.spacing.md};
+  gap: ${({ $collapsed }) =>
+    $collapsed ? '0' : '0.75rem'};
   width: 100%;
-  min-height: 3rem;
-  padding: ${({ theme }) => theme.spacing.sm};
+  min-height: 2.75rem;
+  padding: ${({ $collapsed }) =>
+    $collapsed ? '0' : '0 0.75rem'};
   border: 1px solid transparent;
   border-radius: ${({ theme }) => theme.radii.md};
   background: transparent;
   color: ${({ theme }) => theme.colors.text.primary};
   font-family: inherit;
-  font-size: ${({ theme }) => theme.typography.fontSizes.sm};
+  font-size: ${({ theme }) => theme.typography.fontSizes.md};
   font-weight: ${({ theme }) => theme.typography.fontWeights.semibold};
   line-height: ${({ theme }) => theme.typography.lineHeights.normal};
   text-align: left;
@@ -58,42 +59,48 @@ export const desktopItemStyles = css<{ $collapsed: boolean }>`
   transition:
     background ${({ theme }) => theme.transitions.base},
     border-color ${({ theme }) => theme.transitions.base},
-    color ${({ theme }) => theme.transitions.base};
+    color ${({ theme }) => theme.transitions.base},
+    translate ${({ theme }) => theme.transitions.base};
 
   /* Hover previews a stronger active surface; bold stays active-only. */
   &:hover {
     border-color: color-mix(
       in srgb,
-      ${({ theme }) => theme.colors.text.accent} 22%,
+      ${({ theme }) => theme.colors.text.accent} 16%,
       ${({ theme }) => theme.colors.border.default}
     );
     background: color-mix(
       in srgb,
-      ${({ theme }) => theme.colors.text.accent} 10%,
-      ${({ theme }) => theme.colors.surface.default}
+      ${({ theme }) => theme.colors.text.accent} 8%,
+      ${({ theme }) => theme.colors.surface.subtle}
     );
     color: ${({ theme }) => theme.colors.text.accent};
+    translate: 2px 0;
+  }
+
+  &:active {
+    translate: 0 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:hover,
+    &:active {
+      translate: none;
+    }
   }
 
   ${({ $collapsed }) => $collapsed && compactTooltipStyles}
-
-  @media (min-width: ${({ theme }) => theme.breakpoints.lg}) {
-    /* Expanded items get breathing room on the left; collapsed items keep
-       symmetric padding so the icon stays centered in the rail. */
-    padding-left: ${({ $collapsed, theme }) =>
-      $collapsed ? theme.spacing.sm : '1.5rem'};
-  }
 `
 
 export const desktopItemActiveStyles = css`
   border-color: color-mix(
     in srgb,
-    ${({ theme }) => theme.colors.text.accent} 48%,
+    ${({ theme }) => theme.colors.text.accent} 28%,
     ${({ theme }) => theme.colors.border.default}
   );
   background: color-mix(
     in srgb,
-    ${({ theme }) => theme.colors.text.accent} 18%,
+    ${({ theme }) => theme.colors.text.accent} 10%,
     ${({ theme }) => theme.colors.surface.default}
   );
   color: ${({ theme }) => theme.colors.text.accent};

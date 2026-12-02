@@ -22,6 +22,16 @@ export type ProfileStats = {
   likes: string
 }
 
+export type SocialPlatform =
+  | 'facebook'
+  | 'instagram'
+  | 'github'
+  | 'linkedin'
+  | 'tiktok'
+
+/** Profile URLs shown in the sidebar; a blank value hides that icon. */
+export type SocialLinks = Record<SocialPlatform, string>
+
 export type SiteRecord = {
   name: string
   tagline: string
@@ -31,6 +41,8 @@ export type SiteRecord = {
   footerTagline: string
   /** Profile stats shown in the homepage hero; edited in Settings. */
   profileStats: ProfileStats
+  /** Social profile URLs; edited in Settings. */
+  socials: SocialLinks
   contact: {
     email: PendingValue
     phone: PendingValue

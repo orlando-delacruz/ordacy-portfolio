@@ -168,7 +168,7 @@ export function Hero() {
 
   return (
     <S.HeroSection aria-labelledby="profile-name">
-      <S.CoverBleed>
+      <S.CoverBleed data-intro-reveal="hero-cover">
         <S.CoverButton
           type="button"
           aria-haspopup="dialog"
@@ -178,7 +178,7 @@ export function Hero() {
           <S.Cover $photo aria-hidden="true" />
         </S.CoverButton>
       </S.CoverBleed>
-      <S.ProfileRow>
+      <S.ProfileRow data-intro-reveal="hero-profile">
         <S.AvatarButton
           type="button"
           aria-haspopup="dialog"

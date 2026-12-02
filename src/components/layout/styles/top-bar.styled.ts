@@ -38,6 +38,19 @@ export const BrandLink = styled(Link)`
   }
 `
 
+export const BrandMark = styled.span`
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+
+  img {
+    width: 100%;
+    height: 100%;
+  }
+`
+
 export const Title = styled.p`
   display: none;
   min-width: 0;

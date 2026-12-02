@@ -192,6 +192,72 @@ export const GlobalStyles = createGlobalStyle`
       opacity: 1;
       translate: none;
     }
+
+    /*
+     * Entry-intro handoff (BootIntro): the shell waits behind the veil, then
+     * fades in as the mark lands in the rail. The hidden state only exists
+     * while html.is-booting is present, so a skipped intro reveals instantly.
+     */
+    html.is-booting [data-intro-reveal] {
+      opacity: 0;
+      translate: 0 10px;
+    }
+
+    html.is-booting [data-intro-reveal='rail-brand'],
+    html.is-booting [data-intro-reveal='rail-social'],
+    html.is-booting [data-intro-reveal='rail-nav'] {
+      translate: -12px 0;
+    }
+
+    [data-intro-reveal] {
+      transition:
+        opacity 500ms ease-out,
+        translate 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    [data-intro-reveal='topbar'] {
+      transition-delay: 0ms;
+    }
+
+    [data-intro-reveal='hero-cover'] {
+      transition-delay: 60ms;
+    }
+
+    [data-intro-reveal='hero-profile'] {
+      transition-delay: 120ms;
+    }
+
+    [data-intro-reveal='rail-brand'] {
+      transition-delay: 160ms;
+    }
+
+    [data-intro-reveal='rail-social'] {
+      transition-delay: 220ms;
+    }
+
+    [data-intro-reveal='rail-nav'] {
+      transition-delay: 280ms;
+    }
+
+    html.is-booting [data-intro-reveal='rail-nav'] > * {
+      opacity: 0;
+    }
+
+    [data-intro-reveal='rail-nav'] > * {
+      transition: opacity 400ms ease-out;
+    }
+
+    [data-intro-reveal='rail-nav'] > *:nth-child(1) {
+      transition-delay: 320ms;
+    }
+
+    [data-intro-reveal='rail-nav'] > *:nth-child(2) {
+      transition-delay: 380ms;
+    }
+
+    [data-intro-reveal='rail-nav'] > *:nth-child(3) {
+      transition-delay: 440ms;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

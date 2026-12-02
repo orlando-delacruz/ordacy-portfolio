@@ -1,5 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { hideBootVeil } from '@/app/boot'
 import { AppThemeProvider } from '@/app/ThemeProvider'
 import { RouteErrorPage } from '@/app/RouteErrorPage'
 import { RouteLoading } from '@/app/RouteLoading'
@@ -48,6 +49,7 @@ async function bootstrap() {
     // Any bootstrap failure: content or the app itself could not load, and a
     // first visit has no cached copy to fall back to.
     console.error('Failed to load site content.', error)
+    hideBootVeil()
     root.render(
       <AppThemeProvider>
         <GlobalStyles />

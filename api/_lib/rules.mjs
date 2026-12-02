@@ -544,6 +544,14 @@ function requireHttpsUrl(value, label) {
   return value
 }
 
+function optionalHttpsUrl(value, label) {
+  if (typeof value !== 'string') {
+    throw new TypeError(`${label} must be a string`)
+  }
+  const trimmed = value.trim()
+  return trimmed === '' ? '' : requireHttpsUrl(trimmed, label)
+}
+
 function rebuildPendingValue(value, label) {
   if (!isPlainObject(value)) {
     throw new TypeError(`${label} must be an object`)
@@ -569,6 +577,9 @@ export function sanitizeSiteDocument(value) {
   if (!isPlainObject(value.contact)) {
     throw new TypeError('site.contact must be an object')
   }
+  if (!isPlainObject(value.socials)) {
+    throw new TypeError('site.socials must be an object')
+  }
 
   return {
     name: requireString(value.name, 'site.name'),
@@ -583,6 +594,19 @@ export function sanitizeSiteDocument(value) {
     profileStats: {
       views: requireString(value.profileStats.views, 'site.profileStats.views'),
       likes: requireString(value.profileStats.likes, 'site.profileStats.likes'),
+    },
+    socials: {
+      facebook: optionalHttpsUrl(value.socials.facebook, 'site.socials.facebook'),
+      instagram: optionalHttpsUrl(
+        value.socials.instagram,
+        'site.socials.instagram',
+      ),
+      github: optionalHttpsUrl(value.socials.github, 'site.socials.github'),
+      linkedin: optionalHttpsUrl(
+        value.socials.linkedin,
+        'site.socials.linkedin',
+      ),
+      tiktok: optionalHttpsUrl(value.socials.tiktok, 'site.socials.tiktok'),
     },
     contact: {
       email: rebuildPendingValue(value.contact.email, 'site.contact.email'),

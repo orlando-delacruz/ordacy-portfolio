@@ -44,6 +44,13 @@ const validSite = {
   siteUrlPending: true,
   footerTagline: 'Footer',
   profileStats: { views: '1', projects: '2', likes: '3', _note: 'drop' },
+  socials: {
+    facebook: 'https://www.facebook.com/',
+    instagram: 'https://www.instagram.com/',
+    github: 'https://github.com/',
+    linkedin: 'https://www.linkedin.com/',
+    tiktok: 'https://www.tiktok.com/',
+  },
   contact: {
     email: { value: null, pending: true, _note: 'drop' },
     phone: { value: '+63 900 000 0000', pending: false },
@@ -215,6 +222,13 @@ test('site document is rebuilt field by field', () => {
     siteUrlPending: true,
     footerTagline: 'Footer',
     profileStats: { views: '1', likes: '3' },
+    socials: {
+      facebook: 'https://www.facebook.com/',
+      instagram: 'https://www.instagram.com/',
+      github: 'https://github.com/',
+      linkedin: 'https://www.linkedin.com/',
+      tiktok: 'https://www.tiktok.com/',
+    },
     contact: {
       email: { value: null, pending: true },
       phone: { value: '+63 900 000 0000', pending: false },
@@ -520,6 +534,49 @@ test('siteUrl must be an absolute https URL', () => {
   assert.throws(
     () => sanitizeSiteDocument({ ...validSite, siteUrl: '/local' }),
     /absolute https URL/,
+  )
+})
+
+test('social links accept https URLs and blanks', () => {
+  const clean = sanitizeSiteDocument(validSite)
+  assert.equal(clean.socials.facebook, 'https://www.facebook.com/')
+  assert.equal(clean.socials.tiktok, 'https://www.tiktok.com/')
+
+  const blank = sanitizeSiteDocument({
+    ...validSite,
+    socials: {
+      ...validSite.socials,
+      linkedin: '   ',
+      unknown: 'https://example.com/',
+    },
+  })
+  assert.equal(blank.socials.linkedin, '')
+  assert.equal('unknown' in blank.socials, false)
+})
+
+test('social links reject non-https values and a missing object', () => {
+  assert.throws(
+    () =>
+      sanitizeSiteDocument({
+        ...validSite,
+        socials: { ...validSite.socials, github: 'github.com/ordacy' },
+      }),
+    /site\.socials\.github must be an absolute https URL/,
+  )
+  assert.throws(
+    () =>
+      sanitizeSiteDocument({
+        ...validSite,
+        socials: {
+          ...validSite.socials,
+          instagram: 'javascript:alert(1)',
+        },
+      }),
+    /site\.socials\.instagram must be an absolute https URL/,
+  )
+  assert.throws(
+    () => sanitizeSiteDocument({ ...validSite, socials: null }),
+    /site\.socials must be an object/,
   )
 })
 

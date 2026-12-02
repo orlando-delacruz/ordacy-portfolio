@@ -149,6 +149,6 @@ export function getPageTitle(pathname: string) {
 }
 
 export const sidebarWidths = {
-  expanded: '16.5rem',
+  expanded: '18.75rem',
   collapsed: '5.25rem',
 } as const

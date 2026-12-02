@@ -27,6 +27,7 @@ import testimonialsJson from '@data/testimonials.json'
 import type { LucideIcon } from 'lucide-react'
 import { createIconFallback } from './icon-fallback.mjs'
 import { resolveIcon } from './icons'
+import { resolveSocialLinks } from './socials'
 import type {
   AdminNavGroup,
   ClosingCtaData,
@@ -62,6 +63,11 @@ import type {
 
 export type * from './types'
 export { iconNames, resolveIcon } from './icons'
+export {
+  defaultSocialLinks,
+  resolveSocialLinks,
+  socialPlatforms,
+} from './socials'
 
 type SeoKey = keyof typeof seoJson
 
@@ -151,7 +157,10 @@ export let seo: Record<SeoKey, PageSeo> = seed.seo
  * once, for every collection. The API already filtered to published rows.
  */
 function hydratePublicContent(content: PublicContent) {
-  site = content.site
+  site = {
+    ...content.site,
+    socials: resolveSocialLinks(content.site.socials),
+  }
   pages = content.pages
   services = ordered(content.services).map((service) =>
     withIcon(service, 'services.icon'),

@@ -58,9 +58,11 @@ export function TopBar({ collapsed, onToggleSidebar }: TopBarProps) {
   return (
     <>
       <S.Header data-print-hide>
-        <S.Inner>
+        <S.Inner data-intro-reveal="topbar">
           <S.BrandLink to="/" aria-label="Ordacy home">
-            <BrandLogo />
+            <S.BrandMark data-boot-target>
+              <BrandLogo />
+            </S.BrandMark>
             <Wordmark />
           </S.BrandLink>
 

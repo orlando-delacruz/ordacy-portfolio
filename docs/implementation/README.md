@@ -2,8 +2,9 @@
 
 Design locked 2026-11-20. Phases 00–05 below turn the browser-local CMS into a real
 persistent backend; phase 06 adds real file uploads, phase 07 adds the public likes
-counter, phase 08 adds public testimonial submissions with admin review, and phase 09
-replaces the static hero Views and Projects figures with live values. Read this file
+counter, phase 08 adds public testimonial submissions with admin review, phase 09
+replaces the static hero Views and Projects figures with live values, and phase 10
+adds the studio rail, admin-managed social links, and the entry intro. Read this file
 first; each phase file is a self-contained, ordered procedure with its own checks and
 review criteria.
 
@@ -128,6 +129,7 @@ From phase 03 onward add `npm test`.
 | 07 | [07-likes-counter.md](07-likes-counter.md) | Shared anonymous likes counter in the hero | Completed (`e03b17e`); live verified |
 | 08 | [08-testimonial-feedback.md](08-testimonial-feedback.md) | Public feedback form + pending admin review | Completed (`5d10741`); live verified |
 | 09 | [09-live-profile-stats.md](09-live-profile-stats.md) | Live Views counter and published Projects count | Completed (`a47c504`); live verified |
+| 10 | [10-studio-rail-and-entry-intro.md](10-studio-rail-and-entry-intro.md) | Studio rail, admin-managed social links, brand entry intro | Implemented; deployment pending |
 
 Each phase file ends with **Checkpoint** (what the owner verifies) and **Commit** (the
 message for that phase's single commit).

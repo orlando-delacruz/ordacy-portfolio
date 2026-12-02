@@ -2,7 +2,8 @@ import { Database, HardDrive, KeyRound, Mail, Save } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
-import type { SettingsRecord, SiteRecord } from '@/data'
+import type { SettingsRecord, SiteRecord, SocialLinks } from '@/data'
+import { resolveSocialLinks, socialPlatforms } from '@/data'
 import { settingsService, siteService } from '@/services'
 import { probeStorage } from '@/services/uploads'
 import { AdminPage } from '../components/AdminPage'
@@ -64,6 +65,13 @@ export function SettingsAdminPage() {
     }
   }, [])
 
+  const site = siteDoc.value
+    ? {
+        ...siteDoc.value,
+        socials: resolveSocialLinks(siteDoc.value.socials),
+      }
+    : null
+
   const storage: Integration = {
     icon: HardDrive,
     name: 'File storage',
@@ -87,10 +95,11 @@ export function SettingsAdminPage() {
     <AdminPage navId="settings">
       {siteDoc.status === 'loading' && <LoadingState />}
       {siteDoc.status === 'error' && <ErrorState onRetry={() => window.location.reload()} />}
-      {siteDoc.value && (
+      {site && (
         <>
-          <SiteForm site={siteDoc.value} onSave={(next) => siteDoc.save(next, 'Site details saved.')} />
-          <ProfileStatsForm site={siteDoc.value} onSave={(next) => siteDoc.save(next, 'Profile stats saved.')} />
+          <SiteForm site={site} onSave={(next) => siteDoc.save(next, 'Site details saved.')} />
+          <SocialLinksForm site={site} onSave={(next) => siteDoc.save(next, 'Social links saved.')} />
+          <ProfileStatsForm site={site} onSave={(next) => siteDoc.save(next, 'Profile stats saved.')} />
         </>
       )}
 
@@ -186,6 +195,78 @@ function SiteForm({ site, onSave }: { site: SiteRecord; onSave: (next: SiteRecor
           <U.PrimaryAction type="submit" disabled={!dirty}>
             <Save size={16} strokeWidth={2} aria-hidden="true" />
             Save site details
+          </U.PrimaryAction>
+        </F.Actions>
+      </F.Form>
+    </U.Panel>
+  )
+}
+
+function SocialLinksForm({ site, onSave }: { site: SiteRecord; onSave: (next: SiteRecord) => Promise<boolean> }) {
+  const [errors, setErrors] = useState<FieldErrors>({})
+  const [busy, setBusy] = useState(false)
+  const [dirty, setDirty] = useState(false)
+  const socials = resolveSocialLinks(site.socials)
+
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const data = new FormData(event.currentTarget)
+    const found: FieldErrors = {}
+    const next = {} as SocialLinks
+
+    for (const platform of socialPlatforms) {
+      const value = text(data, platform.id)
+      if (value && !isHttpsUrl(value)) {
+        found[platform.id] =
+          'Enter the full https:// address or leave it blank.'
+      }
+      next[platform.id] = value
+    }
+
+    setErrors(found)
+    if (Object.keys(found).length > 0) return
+
+    setBusy(true)
+    const saved = await onSave({ ...site, socials: next })
+    setBusy(false)
+    if (saved) setDirty(false)
+  }
+
+  return (
+    <U.Panel aria-labelledby="settings-social">
+      <U.PanelHeader>
+        <U.PanelTitle id="settings-social">Social links</U.PanelTitle>
+      </U.PanelHeader>
+      <U.PanelText>
+        These icons appear under the brand in the desktop sidebar and open in a
+        new tab. Replace the placeholders with your profile URLs; leave a field
+        blank to hide that icon.
+      </U.PanelText>
+      <F.Form
+        onSubmit={submit}
+        noValidate
+        onInput={() => setDirty(true)}
+        onChange={() => setDirty(true)}
+      >
+        <F.Grid>
+          {socialPlatforms.map((platform) => (
+            <TextField
+              key={platform.id}
+              idPrefix="social"
+              name={platform.id}
+              label={platform.label}
+              type="url"
+              defaultValue={socials[platform.id]}
+              error={errors[platform.id]}
+              placeholder="https://…"
+              wide={platform.id === 'tiktok'}
+            />
+          ))}
+        </F.Grid>
+        <F.Actions>
+          <U.PrimaryAction type="submit" disabled={busy || !dirty}>
+            <Save size={16} strokeWidth={2} aria-hidden="true" />
+            {busy ? 'Saving…' : 'Save social links'}
           </U.PrimaryAction>
         </F.Actions>
       </F.Form>
