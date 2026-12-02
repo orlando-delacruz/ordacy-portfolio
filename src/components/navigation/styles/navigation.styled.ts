@@ -59,10 +59,9 @@ export const desktopItemStyles = css<{ $collapsed: boolean }>`
   transition:
     background ${({ theme }) => theme.transitions.base},
     border-color ${({ theme }) => theme.transitions.base},
-    color ${({ theme }) => theme.transitions.base},
-    translate ${({ theme }) => theme.transitions.base};
+    color ${({ theme }) => theme.transitions.base};
 
-  /* Hover previews a stronger active surface; bold stays active-only. */
+  /* Surface-only hover: shifting the item makes the vertical nav rail scroll. */
   &:hover {
     border-color: color-mix(
       in srgb,
@@ -75,18 +74,6 @@ export const desktopItemStyles = css<{ $collapsed: boolean }>`
       ${({ theme }) => theme.colors.surface.subtle}
     );
     color: ${({ theme }) => theme.colors.text.accent};
-    translate: 2px 0;
-  }
-
-  &:active {
-    translate: 0 0;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    &:hover,
-    &:active {
-      translate: none;
-    }
   }
 
   ${({ $collapsed }) => $collapsed && compactTooltipStyles}
