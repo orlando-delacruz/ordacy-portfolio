@@ -1,16 +1,13 @@
 import { useParams } from 'react-router-dom'
 import { NotFoundPage } from '@/app/NotFoundPage'
 import { PageState } from '@/components/state/PageState'
-import { ClosingCta } from '@/components/ui/ClosingCta'
-import { closingCta, seo, teamMemberBySlug } from '@/data'
+import { seo, teamMemberBySlug } from '@/data'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { useScrollReveal } from '@/hooks/useScrollReveal'
 import { personJsonLd } from './personJsonLd'
 import { TeamHero } from './sections/TeamHero'
 import { TeamResume } from './sections/TeamResume'
 import { TeamProfileSkeleton } from './skeletons/TeamProfileSkeleton'
-
-const cta = closingCta('team', 'cta')
 
 export function TeamMemberPage() {
   const { slug = '' } = useParams()
@@ -43,7 +40,6 @@ export function TeamMemberPage() {
       empty={false}
     >
       <TeamResume member={member} />
-      <ClosingCta id="cta" titleId="team-cta-title" {...cta} />
     </PageState>
   )
 }
