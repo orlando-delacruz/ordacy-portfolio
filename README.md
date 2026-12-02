@@ -22,9 +22,9 @@ Verified against `package.json` and the source code:
 | Lucide React | 1.66+ | Icons (most UI) |
 | Phosphor Icons | 2.1+ | Bottom-nav regular/fill icon pairs |
 | Plus Jakarta Sans | Google Fonts | Primary typeface (loaded in `index.html`) |
-| Supabase | — | Postgres content, inquiries, owner Auth (password + TOTP), private Storage backups |
+| Supabase | — | Postgres content, inquiries, owner Auth (password + TOTP), public media uploads, private Storage backups |
 | EmailJS | — | Server-side owner notification from `/api/inquiries` |
-| Vercel Functions | — | Node handlers in `api/` (content, admin, inquiries, keepalive, backup) |
+| Vercel Functions | — | Node handlers in `api/` (content, admin, inquiries, upload, keepalive, backup) |
 
 Package manager: **npm** (`package-lock.json` is committed). No UI library, animation library, state management library, or analytics package is installed.
 
@@ -55,9 +55,10 @@ ordacy-portfolio/
 │   ├── content.mjs            # public published payload (edge cached)
 │   ├── admin.mjs              # authenticated CRUD + documents
 │   ├── inquiries.mjs          # public contact submit, then EmailJS
+│   ├── upload.mjs             # authenticated media upload to Storage
 │   ├── keepalive.mjs          # daily Supabase activity ping
 │   ├── backup.mjs             # weekly private Storage dump
-│   └── _lib/                  # auth, rules, maps, HTTP, cron, backup helpers
+│   └── _lib/                  # auth, rules, maps, HTTP, cron, storage, upload helpers
 ├── data/
 │   ├── database/              # JSON seed and static-page source
 │   └── icons.json             # icon allowlist shared with the API
@@ -244,7 +245,7 @@ Never put a server-only value behind a `VITE_` name.
 | `INQUIRY_IP_SALT` | Server only | Any long random string; unset makes `/api/inquiries` fail closed |
 | `CRON_SECRET` | Server only | Any long random string; `api/keepalive.mjs` and `api/backup.mjs` fail closed with `401` without it. Vercel cron requests carry it automatically |
 
-Vercel needs every server name in Production, Preview, and Development, then a redeploy. The owner also needs to enable EmailJS's "API access from non-browser environments" setting and confirm the private Supabase Storage bucket `backups` exists. `api/backup.mjs` creates the bucket on first run, forces it private, uploads `backups/YYYY-MM-DD.json`, and keeps the newest 8 dated files.
+Vercel needs every server name in Production, Preview, and Development, then a redeploy. The owner also needs to enable EmailJS's "API access from non-browser environments" setting and confirm the private Supabase Storage bucket `backups` exists. `api/backup.mjs` creates the bucket on first run, forces it private, uploads `backups/YYYY-MM-DD.json`, and keeps the newest 8 dated files. The public `media` bucket is created on the first admin upload; files are capped at 4 MB, and `/api/upload` is authenticated with the same owner check as the admin API.
 
 ## Deployment
 
@@ -275,6 +276,7 @@ Verify the cron entries appear in the Vercel dashboard after deploying, then run
 | Pricing tiers, PHP/USD toggle | Implemented; verify prices before launch |
 | Project cards/modal, testimonials | Implemented; publish genuine content only |
 | Admin CMS (password + TOTP, CRUD) | Implemented |
+| File uploads (Supabase Storage `media`) | Implemented; real upload checkpoint pending |
 | Keep-alive and weekly backups | Implemented; bucket created and one local backup written; Vercel env/cron confirmation pending |
 | SEO (page tags, robots, sitemap) | Implemented; OG image and structured data missing |
 | Vercel config (SPA rewrite + crons) | Implemented; live cron verification pending |

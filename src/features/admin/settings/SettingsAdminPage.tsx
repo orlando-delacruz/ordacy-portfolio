@@ -1,9 +1,10 @@
 import { Database, HardDrive, KeyRound, Mail, Save } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import type { SettingsRecord, SiteRecord } from '@/data'
 import { settingsService, siteService } from '@/services'
+import { probeStorage } from '@/services/uploads'
 import { AdminPage } from '../components/AdminPage'
 import { Dropdown } from '../components/Dropdown'
 import type { FieldErrors } from '../components/FormDialog'
@@ -16,13 +17,15 @@ import { useDocument } from '../hooks/useCollection'
 import * as S from './styles/settings.styled'
 
 // Status is a read-only fact here. Update a row when its integration lands.
-const integrations: {
+type Integration = {
   icon: LucideIcon
   name: string
   status: string
   connected: boolean
   text: string
-}[] = [
+}
+
+const baseIntegrations: Integration[] = [
   {
     icon: KeyRound,
     name: 'Authentication',
@@ -44,18 +47,41 @@ const integrations: {
     connected: true,
     text: 'Inquiries are saved to the database first, then emailed through EmailJS. Sends are verified server-side; a failed notification never loses the inquiry.',
   },
-  {
-    icon: HardDrive,
-    name: 'File storage',
-    status: 'Not configured',
-    connected: false,
-    text: 'Image uploads are not available. Images are added by URL.',
-  },
 ]
 
 export function SettingsAdminPage() {
   const siteDoc = useDocument(siteService)
   const settingsDoc = useDocument(settingsService)
+  const [storageReady, setStorageReady] = useState<boolean | null>(null)
+
+  useEffect(() => {
+    let active = true
+    void probeStorage().then((ready) => {
+      if (active) setStorageReady(ready)
+    })
+    return () => {
+      active = false
+    }
+  }, [])
+
+  const storage: Integration = {
+    icon: HardDrive,
+    name: 'File storage',
+    status:
+      storageReady === null
+        ? 'Checking…'
+        : storageReady
+          ? 'Connected (Supabase Storage)'
+          : 'Not configured',
+    connected: storageReady === true,
+    text:
+      storageReady === null
+        ? 'Checking the media bucket…'
+        : storageReady
+          ? 'Images and the resume PDF upload to Supabase Storage from the admin. Files are limited to 4 MB.'
+          : 'The media bucket did not answer, so uploads are unavailable right now.',
+  }
+  const integrations = [...baseIntegrations, storage]
 
   return (
     <AdminPage navId="settings">
@@ -135,7 +161,7 @@ function SiteForm({ site, onSave }: { site: SiteRecord; onSave: (next: SiteRecor
         onChange={() => setDirty(true)}
       >
         <F.Grid>
-          <TextField idPrefix="site" name="name" label="Business name" defaultValue={site.name} error={errors.name} />
+          <TextField idPrefix="site" name="name" label="Business name" required defaultValue={site.name} error={errors.name} />
           <TextField idPrefix="site" name="tagline" label="Tagline" defaultValue={site.tagline} />
           <TextField idPrefix="site" name="description" label="Description" multiline rows={3} defaultValue={site.description} wide />
           <TextField
@@ -143,6 +169,7 @@ function SiteForm({ site, onSave }: { site: SiteRecord; onSave: (next: SiteRecor
             name="siteUrl"
             label="Site URL"
             type="url"
+            required
             hint="Used for canonical URLs and the sitemap."
             defaultValue={site.siteUrl}
             error={errors.siteUrl}

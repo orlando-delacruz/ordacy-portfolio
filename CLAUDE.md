@@ -2,7 +2,7 @@
 
 Front-end SPA plus Vercel functions: React 19, TypeScript 6 (strict), Vite 8, React Router 7, styled-components 6, `lucide-react` (+ `@phosphor-icons/react` for the mobile bottom nav only), Supabase Postgres and Auth. npm only.
 
-Not implemented: analytics, image uploads, CI config. The `/admin` CMS is authenticated with Supabase Auth (password + TOTP) and writes through the serverless API (see Admin).
+Not implemented: analytics, CI config. The `/admin` CMS is authenticated with Supabase Auth (password + TOTP), writes through the serverless API, and uploads files to Supabase Storage (see Admin).
 
 `AGENTS.md` holds the same conventions in more detail. If the two ever conflict, follow `AGENTS.md`. `README.md` is the setup and operations guide; `docs/implementation/` records the backend phases and their commits.
 
@@ -31,9 +31,9 @@ npm test
 - `data/database/*.json` is the seed and the source for static content (site, pages, seo, services, plans, faqs, projects, testimonials, team, gallery, inquiries, settings, admin-navigation, legal...). Records are CMS-shaped (stable `id`, `displayOrder`, `isPublished`/`status`, ISO timestamps). `src/data` (`@/data`) exposes `seed` (raw records) plus published, ordered, icon-resolved exports for the public site; types in `src/data/types.ts` (`*Record` = stored shape). JSON stores Lucide icon names, mapped in `src/data/icons.ts`; the API validates against `data/icons.json`. `@data/*` aliases the JSON folder. Pending business facts (email, phone, domain) are `pending: true` and hidden until set.
 - Public page copy (headers, section headings/intros, item lists like principles, expectations, pricing notes, contact steps, 404) lives in `pages.json`, read via `pageHeader()`, `sectionCopy()`, `getSection()`; item lists render with `components/ui/ContentItems` (`numbered` | `ruled` | `checklist`). Don't put copy back in JSX.
 - Public and admin content lives in Supabase Postgres. Public pages read `GET /api/content` through `@/data`; admin reads and writes go through `src/services` → `/api/admin` and require a Supabase session with the owner allowlist plus the pinned TOTP factor. `data/database/*.json` is the seed and the source for static content.
-- `src/services/` data access layer: `index.ts` (typed admin services, `queryInquiries`, `getInquiryStats`, `saveOrder`), `inquiries.ts` (`submitInquiry` → `POST /api/inquiries` plus the one-time legacy draft drain), and `supabase.ts` (lazy browser client + token). UI never touches storage or Supabase directly. Pre-phase-04 drafts in `ordacy-cms:v3:inquiries` are read-only legacy data, cleared only after the API confirms each one; the drain can be removed one release after phase 04.
-- `api/_lib/` holds the shared function rules: auth, inquiry validation/throttle/EmailJS body, row maps, HTTP helpers, and now `cron.mjs` (the `CRON_SECRET` gate) and `backup.mjs` (backup naming/retention). Scheduled endpoints: `api/keepalive.mjs` (daily Supabase ping) and `api/backup.mjs` (weekly private Storage dump, newest 8 kept).
-- `src/features/admin/`: `layout/` shell, `components/` shared admin UI (`AdminPage`, `FormDialog`, `TextField`, `ConfirmDialog`, `Pagination`, `Tabs`, `States` including `TableSkeleton`, toasts), `hooks/useCollection`, one folder per admin page. Website Content uses a split view (page list + editor).
+- `src/services/` data access layer: `index.ts` (typed admin services, `queryInquiries`, `getInquiryStats`, `saveOrder`), `uploads.ts` (`uploadFile` → `POST /api/upload`, `probeStorage`), `inquiries.ts` (`submitInquiry` → `POST /api/inquiries` plus the one-time legacy draft drain), and `supabase.ts` (lazy browser client + token). UI never touches storage or Supabase directly. Pre-phase-04 drafts in `ordacy-cms:v3:inquiries` are read-only legacy data, cleared only after the API confirms each one; the drain can be removed one release after phase 04.
+- `api/_lib/` holds the shared function rules: auth, inquiry validation/throttle/EmailJS body, row maps, HTTP helpers, upload rules (`upload.mjs`), and Storage REST helpers (`storage.mjs`), plus `cron.mjs` (the `CRON_SECRET` gate) and `backup.mjs` (backup naming/retention). Scheduled endpoints: `api/keepalive.mjs` (daily Supabase ping) and `api/backup.mjs` (weekly private Storage dump, newest 8 kept). `api/upload.mjs` handles authenticated media uploads.
+- `src/features/admin/`: `layout/` shell, `components/` shared admin UI (`AdminPage`, `AdminDialog` + `DialogKit` for every modal, `FormDialog`, `TextField`, `ConfirmDialog`, `Dropdown`, `FileField`, `ShotsField`, `Pagination`, `Tabs`, `States` including `TableSkeleton`, SweetAlert2 toasts), `hooks/useCollection`, one folder per admin page. Website Content uses a split view (page list + editor). File fields are upload-only: images (gallery, projects, team photos, OG image) and PDF resumes, 4 MB cap. Create/edit dialogs use `FormDialog`; read views use `AdminDialog` with `DialogPanel`/`DataRow`.
 - `src/features/<route>/` one folder per page. Page sections and sub-components stay inside it, not in `src/components`.
 - `src/features/team/`: `TeamMemberPage` (`/team/:slug`), `components/TeamStrip` (hero strip), `sections/TeamHero` + `TeamResume`. The `team` copy group in `pages.json` holds only profile resume headings (admin preview at `/#team`).
 - `src/features/home/`: `HomePage.tsx` composes `sections/*`; `home.data.ts` just re-exports `@/data`. Reuse `components/ui` and sections shared with other pages (`PricingPlans`, `Faq` props, `ProjectDetails`); don't duplicate.
@@ -95,7 +95,7 @@ npm test
 
 ## Admin
 
-- No "Demo mode" wording anywhere in the UI. The admin is authenticated by Supabase Auth (password + TOTP) and every API request is server-checked against `ADMIN_USER_ID` and `ADMIN_TOTP_FACTOR_ID`; Email notifications is "Connected (EmailJS)" after a verified real send, and File storage stays "Not configured" until uploads land.
+- No "Demo mode" wording anywhere in the UI. The admin is authenticated by Supabase Auth (password + TOTP) and every API request is server-checked against `ADMIN_USER_ID` and `ADMIN_TOTP_FACTOR_ID`; Email notifications is "Connected (EmailJS)" after a verified real send, and File storage is "Connected (Supabase Storage)" only after `/api/upload` confirms the media bucket.
 - Admin edits persist in Supabase through `/api/admin` and appear on the public site after the content cache refreshes. Inquiries are stored separately from content: the contact form posts to `/api/inquiries`, which saves the row before attempting the EmailJS notification. `ordacy-cms:v3:inquiries` holds only pre-phase-04 drafts and is drained once per public load, clearing each draft only after the API confirms it.
 - There are no sample records: only real client feedback and permissioned client
   projects are stored. Public testimonials require `status: approved` +
@@ -103,11 +103,11 @@ npm test
 - Projects are stored only for permissioned client work. Never present a project as
   client work without permission or attach results that were not provided.
 - Every admin view must have content on first load; empty collections show their empty states, and search/filter no-results use the local empty state. Dashboard figures are derived from records, never hardcoded.
-- Gallery has no upload storage: images are added by URL; the UI says so.
+- Uploads are real: gallery images, project thumbnails/screenshots, team photos, the resume PDF, and the OG image go through `/api/upload` (owner allowlist + TOTP pin + AAL2) into the public `media` bucket; the API deletes replaced files. Existing records may still hold external URLs, which keep rendering until re-uploaded.
 
 ## Known limitations
 
-- Image uploads are not connected; images are added by URL. EmailJS server-side sends are verified; inquiries save first and the member sees success even if a notification fails.
+- File uploads are connected: images and the resume PDF are stored in the public Supabase `media` bucket, capped at 4 MB per file, and cleaned up when replaced. EmailJS server-side sends are verified; inquiries save first and the member sees success even if a notification fails.
 - `vercel.json` rewrites all non-API paths to `/index.html` and schedules the two crons (daily keepalive, weekly backup) on Vercel Hobby. `robots.txt`/`sitemap.xml` assume `https://ordacy.com`.
 - Legal pages reference the Philippine Data Privacy Act of 2012 but have not been reviewed by a lawyer (no in-page notice). The legal pages keep a print-only `h1` inside `display: none`, so the visible heading count is one. The contact success panel says "Inquiry received."; email delivery is server-side and verified (EmailJS is enabled). No OG image yet.
 - `npm run preview` has no API handlers; content depends on the cached copy or shows the error page. Use `npm run dev` or a Vercel preview for end-to-end checks.

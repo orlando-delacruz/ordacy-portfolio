@@ -24,8 +24,12 @@ import {
   DOCUMENT_RESOURCES,
   orderRecords,
 } from './_lib/rules.mjs'
-
-const STORAGE_TIMEOUT_MS = 30000
+import {
+  deleteObject,
+  ensureBucket,
+  storageFetch,
+  uploadObject,
+} from './_lib/storage.mjs'
 
 function config() {
   const url = process.env.SUPABASE_URL?.trim()
@@ -68,124 +72,6 @@ async function readBackup(supabase) {
   }
 }
 
-function storageFetch(url, serviceRoleKey, path, init = {}) {
-  return fetch(`${url}/storage/v1${path}`, {
-    ...init,
-    headers: {
-      apikey: serviceRoleKey,
-      Authorization: `Bearer ${serviceRoleKey}`,
-      ...(init.headers ?? {}),
-    },
-    signal: AbortSignal.timeout(STORAGE_TIMEOUT_MS),
-  })
-}
-
-async function responseMessage(response) {
-  try {
-    const body = await response.json()
-    return typeof body?.message === 'string' ? body.message : ''
-  } catch {
-    return ''
-  }
-}
-
-async function responseError(response) {
-  try {
-    const body = await response.json()
-    return {
-      code: typeof body?.code === 'string' ? body.code : '',
-      message: typeof body?.message === 'string' ? body.message : '',
-    }
-  } catch {
-    return { code: '', message: '' }
-  }
-}
-
-const encodeKey = (key) =>
-  key
-    .split('/')
-    .map((segment) => encodeURIComponent(segment))
-    .join('/')
-
-/** Creates the private bucket when missing; keeps an existing one private. */
-async function ensureBucket(url, serviceRoleKey) {
-  const existing = await storageFetch(
-    url,
-    serviceRoleKey,
-    `/bucket/${BACKUP_BUCKET}`,
-  )
-  if (existing.ok) {
-    const bucket = await existing.json()
-    if (bucket?.public === false) return
-
-    const updated = await storageFetch(
-      url,
-      serviceRoleKey,
-      `/bucket/${BACKUP_BUCKET}`,
-      {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ public: false }),
-      },
-    )
-    if (!updated.ok) {
-      throw new Error(
-        `making the ${BACKUP_BUCKET} bucket private failed (${updated.status})`,
-      )
-    }
-    return
-  }
-
-  // Supabase Storage reports a missing bucket as HTTP 400 with a
-  // `NoSuchBucket` body, so the stable `code` field decides, not the status.
-  const missing = await responseError(existing)
-  if (
-    existing.status !== 404 &&
-    missing.code !== 'NoSuchBucket' &&
-    !/not found/i.test(missing.message)
-  ) {
-    throw new Error(
-      `reading the ${BACKUP_BUCKET} bucket failed (${existing.status})`,
-    )
-  }
-
-  const created = await storageFetch(url, serviceRoleKey, '/bucket', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      id: BACKUP_BUCKET,
-      name: BACKUP_BUCKET,
-      public: false,
-    }),
-  })
-  if (created.ok) return
-
-  const createdMessage = await responseMessage(created)
-  if (created.status === 400 && /already exists/i.test(createdMessage)) return
-  throw new Error(
-    `creating the ${BACKUP_BUCKET} bucket failed (${created.status})`,
-  )
-}
-
-async function uploadBackup(url, serviceRoleKey, key, payload) {
-  const response = await storageFetch(
-    url,
-    serviceRoleKey,
-    `/object/${BACKUP_BUCKET}/${encodeKey(key)}`,
-    {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-upsert': 'true',
-      },
-      body: JSON.stringify(payload),
-    },
-  )
-  if (!response.ok) {
-    throw new Error(`uploading ${key} failed (${response.status})`)
-  }
-}
-
 /** Storage list names are relative to the prefix; accept either form. */
 async function listBackups(url, serviceRoleKey) {
   const response = await storageFetch(
@@ -215,20 +101,10 @@ async function listBackups(url, serviceRoleKey) {
 }
 
 async function deleteBackups(url, serviceRoleKey, keys) {
-  const removed = []
   for (const key of keys) {
-    const response = await storageFetch(
-      url,
-      serviceRoleKey,
-      `/object/${BACKUP_BUCKET}/${encodeKey(key)}`,
-      { method: 'DELETE' },
-    )
-    if (!response.ok) {
-      throw new Error(`deleting ${key} failed (${response.status})`)
-    }
-    removed.push(key)
+    await deleteObject(url, serviceRoleKey, BACKUP_BUCKET, key)
   }
-  return removed
+  return keys
 }
 
 export default async function handler(req, res) {
@@ -247,10 +123,18 @@ export default async function handler(req, res) {
     })
 
     const payload = await readBackup(supabase)
-    await ensureBucket(url, serviceRoleKey)
+    await ensureBucket(url, serviceRoleKey, BACKUP_BUCKET, { public: false })
 
     const file = backupFileName(new Date())
-    await uploadBackup(url, serviceRoleKey, file, payload)
+    await uploadObject(
+      url,
+      serviceRoleKey,
+      BACKUP_BUCKET,
+      file,
+      JSON.stringify(payload),
+      'application/json',
+      { upsert: true },
+    )
 
     const names = await listBackups(url, serviceRoleKey)
     const removed = await deleteBackups(

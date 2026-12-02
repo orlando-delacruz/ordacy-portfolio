@@ -1,8 +1,9 @@
 # Backend integration — implementation docs
 
 Design locked 2026-11-20. Phases 00–05 below turn the browser-local CMS into a real
-persistent backend. Read this file first; each phase file is a self-contained, ordered
-procedure with its own checks and review criteria.
+persistent backend; phase 06 adds real file uploads and is implemented, with the
+owner's real-upload checkpoint pending. Read this file first; each phase file is a
+self-contained, ordered procedure with its own checks and review criteria.
 
 Current state at lock time: commit `c12a5bf` (public loading, empty, error, and success
 states). Content lives in `data/database/*.json`; admin edits persist in this browser's
@@ -121,12 +122,14 @@ From phase 03 onward add `npm test`.
 | 03 | [03-auth-and-admin-crud.md](03-auth-and-admin-crud.md) | Owner login with TOTP; admin persists through the API | Completed (`1bd1d92`) |
 | 04 | [04-contact-and-email.md](04-contact-and-email.md) | Real inquiries + EmailJS notification; spam protection | Completed (`30c5ff5`); server-side EmailJS send verified |
 | 05 | [05-keepalive-backups-cleanup.md](05-keepalive-backups-cleanup.md) | Keep-alive, backups, localStorage retired, final QA | Completed (`d128a99`) |
+| 06 | [06-file-uploads.md](06-file-uploads.md) | Real uploads to Supabase Storage; no file URL inputs remain | Implemented; owner checkpoint pending |
 
 Each phase file ends with **Checkpoint** (what the owner verifies) and **Commit** (the
 message for that phase's single commit).
 
 ## Non-goals
 
-No framework migration, no SSR, no realtime updates, no multi-admin roles, no image
-uploads this round (Supabase Storage is ready when that phase is requested), no email
-beyond the owner notification, no paid tiers, and no fabricated content at any point.
+No framework migration, no SSR, no realtime updates, no multi-admin roles, no paid
+tiers, and no fabricated content at any point. Phases 00–05 had no image uploads;
+phase 06 (implemented) adds them through the authenticated API, keeping Supabase
+Storage as the only file store.

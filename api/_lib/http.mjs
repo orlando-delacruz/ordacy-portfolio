@@ -39,3 +39,30 @@ export async function readJsonBody(req) {
   if (chunks.length === 0) return undefined
   return JSON.parse(Buffer.concat(chunks).toString('utf8'))
 }
+
+/**
+ * Reads a raw binary body from either Vercel's parsed `req.body` or the raw
+ * Node stream used by the dev plugin. Throws the shared "request body too
+ * large" error past `limit` bytes.
+ */
+export async function readBinaryBody(req, limit) {
+  if (Buffer.isBuffer(req.body)) {
+    if (req.body.length > limit) throw new Error('request body too large')
+    return req.body
+  }
+  if (typeof req.body === 'string') {
+    // Vercel leaves binary bodies as latin1 text when it parses them.
+    const body = Buffer.from(req.body, 'binary')
+    if (body.length > limit) throw new Error('request body too large')
+    return body
+  }
+
+  let size = 0
+  const chunks = []
+  for await (const chunk of req) {
+    size += chunk.length
+    if (size > limit) throw new Error('request body too large')
+    chunks.push(chunk)
+  }
+  return Buffer.concat(chunks)
+}
