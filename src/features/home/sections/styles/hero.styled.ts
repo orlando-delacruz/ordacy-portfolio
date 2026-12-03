@@ -151,8 +151,8 @@ export const VerifiedBadge = styled.span`
   display: inline-grid;
   flex: 0 0 auto;
   place-items: center;
-  width: 1.25em;
-  height: 1.25em;
+  width: 1em;
+  height: 1em;
   /* Owner-requested Facebook blue; the check is the theme's white. */
   color: #1877f2;
 
