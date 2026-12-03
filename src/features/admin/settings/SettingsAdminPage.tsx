@@ -299,9 +299,9 @@ function ProfileStatsForm({ site, onSave }: { site: SiteRecord; onSave: (next: S
         <U.PanelTitle id="settings-profile-stats">Profile stats</U.PanelTitle>
       </U.PanelHeader>
       <U.PanelText>
-        Views and likes are counted live. The values here are fallbacks shown
-        while a counter loads; a blank value hides that stat. Projects counts
-        published projects automatically.
+        Views and likes are counted live. The values here are fallbacks used
+        when a counter is unavailable; a blank value hides that stat. Projects
+        counts published projects automatically.
       </U.PanelText>
       <F.Form
         onSubmit={submit}
@@ -314,14 +314,14 @@ function ProfileStatsForm({ site, onSave }: { site: SiteRecord; onSave: (next: S
             idPrefix="sitestats"
             name="profileViews"
             label="Views fallback"
-            hint="Shown only while the live count loads. Leave blank to hide the Views stat."
+            hint="Used only if the live count is unavailable. Leave blank to hide the Views stat."
             defaultValue={site.profileStats.views}
           />
           <TextField
             idPrefix="sitestats"
             name="profileLikes"
             label="Likes fallback"
-            hint="Shown only while the live count loads. Leave blank to hide the Likes stat."
+            hint="Used only if the live count is unavailable. Leave blank to hide the Likes stat."
             defaultValue={site.profileStats.likes}
           />
         </F.Grid>
