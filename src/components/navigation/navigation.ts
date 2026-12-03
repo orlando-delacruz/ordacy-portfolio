@@ -61,7 +61,7 @@ const contact = {
 } satisfies NavigationItem
 
 const testimonials = {
-  label: 'Testimonials',
+  label: 'Reviews',
   to: '/testimonials',
   icon: MessagesSquare,
 } satisfies NavigationItem
@@ -103,7 +103,7 @@ export const mobileNavItems: readonly MobileNavigationItem[] = [
   { ...projects, mobileIcon: FolderSimpleIcon },
   { ...contact, mobileIcon: PhoneIcon },
   { ...pricing, mobileIcon: CurrencyCircleDollarIcon },
-  { ...testimonials, mobileIcon: ChatsCircleIcon, mobileLabel: 'Reviews' },
+  { ...testimonials, mobileIcon: ChatsCircleIcon },
 ]
 
 export const secondaryNavItems: readonly NavigationItem[] = [

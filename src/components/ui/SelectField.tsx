@@ -1,4 +1,5 @@
 import { ChevronDown } from 'lucide-react'
+import type { ChangeEventHandler } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import * as S from './styles/select-field.styled'
 
@@ -15,6 +16,8 @@ type SelectFieldProps = {
   icon: LucideIcon
   options: readonly SelectOption[]
   defaultValue?: string
+  value?: string
+  onChange?: ChangeEventHandler<HTMLSelectElement>
 }
 
 /**
@@ -29,6 +32,8 @@ export function SelectField({
   icon: Icon,
   options,
   defaultValue,
+  value,
+  onChange,
 }: SelectFieldProps) {
   return (
     <S.Field>
@@ -40,7 +45,13 @@ export function SelectField({
         <S.LeadingIcon aria-hidden="true">
           <Icon size={16} strokeWidth={2} />
         </S.LeadingIcon>
-        <S.Select id={id} name={name} defaultValue={defaultValue}>
+        <S.Select
+          id={id}
+          name={name}
+          {...(value === undefined
+            ? { defaultValue }
+            : { value, onChange })}
+        >
           {options.map((option) => (
             <option key={option.value} value={option.value}>
               {option.label}

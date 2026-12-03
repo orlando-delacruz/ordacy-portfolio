@@ -103,6 +103,58 @@ export const Tagline = styled.p`
   line-height: ${({ theme }) => theme.typography.lineHeights.relaxed};
 `
 
+export const SocialNav = styled.nav`
+  margin-top: ${({ theme }) => theme.spacing.xs};
+`
+
+export const SocialList = styled.ul`
+  display: flex;
+  flex-wrap: wrap;
+  gap: ${({ theme }) => theme.spacing.sm};
+  margin: 0;
+  padding: 0;
+  list-style: none;
+`
+
+export const SocialLink = styled.a`
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid ${({ theme }) => theme.colors.border.default};
+  border-radius: ${({ theme }) => theme.radii.round};
+  background: ${({ theme }) => theme.colors.surface.default};
+  color: ${({ theme }) => theme.colors.text.primary};
+  transition:
+    border-color ${({ theme }) => theme.transitions.fast},
+    background ${({ theme }) => theme.transitions.fast},
+    color ${({ theme }) => theme.transitions.fast},
+    transform 200ms ease;
+
+  &:hover {
+    border-color: ${({ theme }) => theme.colors.text.accent};
+    background: ${({ theme }) => theme.colors.surface.subtle};
+    color: ${({ theme }) => theme.colors.text.accent};
+    transform: translateY(-2px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid ${({ theme }) => theme.colors.border.focus};
+    outline-offset: 2px;
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:hover,
+    &:active {
+      transform: none;
+    }
+  }
+`
+
 export const NavGroup = styled.nav<{ $area: string; $index: number }>`
   display: grid;
   grid-area: ${({ $area }) => $area};

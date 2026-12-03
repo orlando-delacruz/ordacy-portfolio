@@ -1297,8 +1297,10 @@ export const SkillGroupHead = styled.div`
 `
 
 export const ProfileContactCard = styled.div`
+  ${contentColumn}
   display: grid;
   gap: ${({ theme }) => theme.spacing.md};
+  margin-top: ${({ theme }) => theme.spacing.xl};
   padding: ${({ theme }) => theme.spacing.lg};
   border: 1px solid
     color-mix(

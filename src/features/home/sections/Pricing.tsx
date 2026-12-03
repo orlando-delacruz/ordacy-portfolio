@@ -83,12 +83,18 @@ export function PricingPlans({
         {plans.map((plan, planIndex) => {
           const price = plan.prices[currency]
           const featured = plan.id === 'growth'
-          const Button = featured ? S.FeaturedButton : S.PrimaryButton
+          const Cta = featured ? S.FeaturedCta : S.CardCta
           const CtaIcon = plan.ctaIcon
           const PlanIcon = plan.icon
 
           return (
-            <S.Card key={plan.id} $featured={featured} $index={planIndex}>
+            <S.Card
+              key={plan.id}
+              to={`/contact?plan=${encodeURIComponent(plan.id)}#inquiry-form`}
+              aria-label={`${plan.name} plan — ${plan.cta}`}
+              $featured={featured}
+              $index={planIndex}
+            >
               <S.CardHeader>
                 <S.PlanIcon>
                   <PlanIcon size={24} strokeWidth={2} aria-hidden="true" />
@@ -126,10 +132,10 @@ export function PricingPlans({
 
               {/* Directly under the description, so the CTAs line up across plans. */}
               <S.CardAction>
-                <Button to="/contact">
+                <Cta>
                   <CtaIcon size={18} strokeWidth={2} aria-hidden="true" />
                   {plan.cta}
-                </Button>
+                </Cta>
               </S.CardAction>
 
               <S.FitList aria-label={`Good fit for ${plan.name}`}>

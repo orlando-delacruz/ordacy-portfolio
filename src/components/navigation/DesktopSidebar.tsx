@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { ChevronDown } from 'lucide-react'
-import { resolveSocialLinks, site, socialPlatforms } from '@/data'
+import { activeSocialLinks, site } from '@/data'
 import type { NavigationItem } from './navigation'
 import { primaryNavItems, secondaryNavItems } from './navigation'
 import { SocialIcon } from './SocialIcon'
@@ -12,11 +12,7 @@ type DesktopSidebarProps = {
 }
 
 export function DesktopSidebar({ collapsed }: DesktopSidebarProps) {
-  const socials = resolveSocialLinks(site.socials)
-  const socialLinks = socialPlatforms.flatMap(({ id, label }) => {
-    const href = socials[id].trim()
-    return href ? [{ id, label, href }] : []
-  })
+  const socialLinks = activeSocialLinks(site.socials)
   const navScrollRef = useRef<HTMLDivElement>(null)
   const [hasMoreLinks, setHasMoreLinks] = useState(false)
   const year = new Date().getFullYear()

@@ -505,10 +505,10 @@ const timelineEducation = ['one', 'two']
 const profilePills = ['5rem', '6rem', '4rem', '7rem', '5rem']
 const skillGroups = ['stack', 'tools', 'platforms', 'practices']
 const skillGroupPills = ['4rem', '5rem', '6rem']
-const skillCounts = ['1rem', '1rem', '1rem', '1rem']
 
 /**
- * Page hero, profile strip, resume columns, and the full-width skills band.
+ * Page hero, profile strip, resume columns, the full-width skills band, and the
+ * contact card below it.
  */
 export function SkeletonProfile() {
   return (
@@ -622,21 +622,6 @@ export function SkeletonProfile() {
               <SkeletonLine $w="35%" $h="0.75rem" />
             </S.CompareRow>
           </SkeletonCard>
-
-          <S.ProfileContactCard>
-            <S.BlockHead>
-              <S.BlockIcon />
-              <S.BlockHeadLine>
-                <SkeletonLine $w="55%" $h="1rem" />
-              </S.BlockHeadLine>
-            </S.BlockHead>
-            <SkeletonLine $w="100%" />
-            <SkeletonLine $w="80%" />
-            <S.ProfileContactActions>
-              <SkeletonButton />
-              <SkeletonButton />
-            </S.ProfileContactActions>
-          </S.ProfileContactCard>
         </S.ResumeSide>
       </S.Resume>
 
@@ -648,11 +633,10 @@ export function SkeletonProfile() {
           </S.BlockHeadLine>
         </S.BlockHead>
         <S.SkillsGrid>
-          {skillGroups.map((group, index) => (
+          {skillGroups.map((group) => (
             <S.SkillGroup key={group}>
               <S.SkillGroupHead>
                 <SkeletonLine $w="55%" $h="0.75rem" />
-                <SkeletonLine $w={skillCounts[index]} $h="0.75rem" />
               </S.SkillGroupHead>
               <S.Pills>
                 {skillGroupPills.map((pill) => (
@@ -663,6 +647,21 @@ export function SkeletonProfile() {
           ))}
         </S.SkillsGrid>
       </S.SkillsBand>
+
+      <S.ProfileContactCard>
+        <S.BlockHead>
+          <S.BlockIcon />
+          <S.BlockHeadLine>
+            <SkeletonLine $w="55%" $h="1rem" />
+          </S.BlockHeadLine>
+        </S.BlockHead>
+        <SkeletonLine $w="100%" />
+        <SkeletonLine $w="80%" />
+        <S.ProfileContactActions>
+          <SkeletonButton />
+          <SkeletonButton />
+        </S.ProfileContactActions>
+      </S.ProfileContactCard>
     </>
   )
 }

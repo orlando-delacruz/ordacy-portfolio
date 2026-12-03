@@ -101,7 +101,6 @@ function SkillGroup({ group, id }: SkillGroupProps) {
     <S.StackGroup>
       <S.StackHead>
         <S.StackLabel>{group.label}</S.StackLabel>
-        <S.StackCount aria-hidden="true">{group.items.length}</S.StackCount>
       </S.StackHead>
       <S.SkillClamp ref={clampRef} id={id} $open={open} $height={height}>
         <S.Pills>
@@ -296,30 +295,6 @@ export function TeamResume({ member }: TeamResumeProps) {
             </S.Block>
           )}
 
-          <S.ContactCard
-            aria-labelledby={sectionId('contact')}
-            data-reveal="3"
-          >
-            <S.BlockHead>
-              <S.BlockIcon aria-hidden="true">
-                <MessagesSquare size={18} strokeWidth={2} />
-              </S.BlockIcon>
-              <S.ContactTitle id={sectionId('contact')}>
-                {contact.title}
-              </S.ContactTitle>
-            </S.BlockHead>
-            <S.ContactText>{contact.description}</S.ContactText>
-            <S.ContactActions>
-              <PrimaryButton to="/contact">
-                <MessagesSquare size={18} strokeWidth={2} aria-hidden="true" />
-                Let's talk
-              </PrimaryButton>
-              <SecondaryButton to="/#team">
-                <ArrowLeft size={18} strokeWidth={2} aria-hidden="true" />
-                Team
-              </SecondaryButton>
-            </S.ContactActions>
-          </S.ContactCard>
         </S.Side>
       </S.Resume>
 
@@ -344,6 +319,33 @@ export function TeamResume({ member }: TeamResumeProps) {
           </S.StackGrid>
         </S.StackBand>
       )}
+
+      <S.ContactBand>
+        <S.ContactCard
+          aria-labelledby={sectionId('contact')}
+          data-reveal="1"
+        >
+          <S.BlockHead>
+            <S.BlockIcon aria-hidden="true">
+              <MessagesSquare size={18} strokeWidth={2} />
+            </S.BlockIcon>
+            <S.ContactTitle id={sectionId('contact')}>
+              {contact.title}
+            </S.ContactTitle>
+          </S.BlockHead>
+          <S.ContactText>{contact.description}</S.ContactText>
+          <S.ContactActions>
+            <PrimaryButton to="/contact">
+              <MessagesSquare size={18} strokeWidth={2} aria-hidden="true" />
+              Let's talk
+            </PrimaryButton>
+            <SecondaryButton to="/#team">
+              <ArrowLeft size={18} strokeWidth={2} aria-hidden="true" />
+              Team
+            </SecondaryButton>
+          </S.ContactActions>
+        </S.ContactCard>
+      </S.ContactBand>
     </>
   )
 }

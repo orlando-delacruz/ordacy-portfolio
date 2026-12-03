@@ -1,5 +1,9 @@
+import { Link } from 'react-router-dom'
 import styled, { css, keyframes } from 'styled-components'
-import { PrimaryButton } from '@/components/ui/styles/buttons.styled'
+import {
+  PrimaryButton,
+  primaryStyles,
+} from '@/components/ui/styles/buttons.styled'
 
 export { PrimaryButton } from '@/components/ui/styles/buttons.styled'
 
@@ -362,7 +366,7 @@ const featuredStyles = css`
 `
 
 // Desktop: each card spans 5 shared rows (subgrid) so prices, lists and buttons line up across plans.
-export const Card = styled.article<{ $featured: boolean; $index: number }>`
+export const Card = styled(Link)<{ $featured: boolean; $index: number }>`
   position: relative;
   display: flex;
   flex-direction: column;
@@ -372,6 +376,9 @@ export const Card = styled.article<{ $featured: boolean; $index: number }>`
   border: 1px solid ${({ theme }) => theme.colors.border.default};
   border-radius: ${({ theme }) => theme.radii.lg};
   background: ${({ theme }) => theme.colors.surface.default};
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
   transition:
     box-shadow ${({ theme }) => theme.transitions.slow},
     border-color ${({ theme }) => theme.transitions.slow};
@@ -379,6 +386,11 @@ export const Card = styled.article<{ $featured: boolean; $index: number }>`
   &:hover {
     border-color: ${({ theme }) => theme.colors.text.accent};
     box-shadow: ${({ theme }) => theme.shadows.md};
+  }
+
+  &:focus-visible {
+    outline: 2px solid ${({ theme }) => theme.colors.border.focus};
+    outline-offset: 3px;
   }
 
   ${noMotionPref} {
@@ -565,7 +577,7 @@ export const CardAction = styled.div`
   display: grid;
   align-content: end;
 
-  & > a {
+  & > span {
     width: 100%;
     /* Tighter side padding keeps long labels on one line in narrow cards. */
     padding-inline: ${({ theme }) => theme.spacing.md};
@@ -575,9 +587,13 @@ export const CardAction = styled.div`
   }
 `
 
+// The visual CTA inside the card link; the whole card is the real target.
+export const CardCta = styled.span`
+  ${primaryStyles}
+`
+
 // Growth's CTA stays primary but reads as the strongest action in the row.
-export const FeaturedButton = styled(PrimaryButton)`
-  position: relative;
+export const FeaturedCta = styled(CardCta)`
   isolation: isolate;
   box-shadow:
     0 0 0 2px ${({ theme }) => theme.colors.text.accent},
@@ -601,7 +617,7 @@ export const FeaturedButton = styled(PrimaryButton)`
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    &:hover {
+    ${Card}:hover & {
       transform: translateY(-1px);
       box-shadow:
         0 0 0 2px ${({ theme }) => theme.colors.text.accent},
@@ -611,7 +627,7 @@ export const FeaturedButton = styled(PrimaryButton)`
   }
 
   @media (prefers-reduced-motion: reduce) {
-    &:hover {
+    ${Card}:hover & {
       transform: none;
     }
   }

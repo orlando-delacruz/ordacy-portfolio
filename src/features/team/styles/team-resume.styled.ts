@@ -395,13 +395,6 @@ export const StackLabel = styled.h3`
   text-transform: uppercase;
 `
 
-export const StackCount = styled.span`
-  color: ${({ theme }) => theme.colors.text.secondary};
-  font-size: ${({ theme }) => theme.typography.fontSizes.xs};
-  font-variant-numeric: tabular-nums;
-  font-weight: ${({ theme }) => theme.typography.fontWeights.semibold};
-`
-
 export const MetaList = styled.ul`
   display: grid;
   gap: ${({ theme }) => theme.spacing.sm};
@@ -444,6 +437,11 @@ export const MetaDetail = styled.p`
   margin: 0;
   color: ${({ theme }) => theme.colors.text.secondary};
   font-size: ${({ theme }) => theme.typography.fontSizes.sm};
+`
+
+export const ContactBand = styled.div`
+  ${contentColumn}
+  margin-top: ${({ theme }) => theme.spacing.xl};
 `
 
 export const ContactCard = styled.section`
@@ -504,6 +502,7 @@ export const ContactTitle = styled.h2`
 `
 
 export const ContactText = styled.p`
+  max-width: 48rem;
   margin: 0;
   color: ${({ theme }) => theme.colors.text.secondary};
   font-size: ${({ theme }) => theme.typography.fontSizes.md};

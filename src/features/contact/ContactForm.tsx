@@ -14,6 +14,7 @@ import {
 } from 'lucide-react'
 import { useRef, useState } from 'react'
 import type { FormEvent } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import {
   contactSuccessCopy,
   plans,
@@ -40,11 +41,18 @@ const successCopy = contactSuccessCopy()
 const submitErrorCopy = sharedStateCopy('submitError')
 
 // Budget ranges come from the approved plan prices; nothing is converted.
-const budgetOptions = plans.map((plan) =>
-  plan.prices.PHP
+function budgetValue(plan: (typeof plans)[number]) {
+  return plan.prices.PHP
     ? `${plan.name}: ${plan.prices.PHP}`
-    : `${plan.name}: quote`,
-)
+    : `${plan.name}: quote`
+}
+
+const budgetOptions = plans.map(budgetValue)
+
+function budgetForPlan(planId: string | null) {
+  const plan = plans.find((item) => item.id === planId)
+  return plan ? budgetValue(plan) : ''
+}
 
 const projectTypeOptions = [
   { value: '', label: 'Not sure yet', icon: CircleHelp },
@@ -94,6 +102,8 @@ type ContactFormProps = {
 }
 
 export function ContactForm({ previewSuccess = false }: ContactFormProps) {
+  const [searchParams] = useSearchParams()
+  const [plan, setPlan] = useState(() => budgetForPlan(searchParams.get('plan')))
   const [errors, setErrors] = useState<Errors>({})
   const [status, setStatus] = useState<Status>(
     previewSuccess ? 'sent' : 'idle',
@@ -285,7 +295,8 @@ export function ContactForm({ previewSuccess = false }: ContactFormProps) {
             optional
             icon={Wallet}
             options={planOptions}
-            defaultValue=""
+            value={plan}
+            onChange={(event) => setPlan(event.target.value)}
           />
         </S.Row>
 

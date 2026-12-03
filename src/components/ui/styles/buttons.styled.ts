@@ -47,7 +47,7 @@ export const baseStyles = css`
   }
 `
 
-const primaryStyles = css`
+export const primaryStyles = css`
   ${baseStyles}
   border: 1px solid transparent;
   /* Theme-adaptive primary action: dark text on light teal in light mode,

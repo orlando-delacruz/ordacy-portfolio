@@ -5,6 +5,8 @@ export type SocialPlatformConfig = {
   label: string
 }
 
+export type ActiveSocialLink = SocialPlatformConfig & { href: string }
+
 /** Fixed display order for the sidebar row and the Settings fields. */
 export const socialPlatforms: readonly SocialPlatformConfig[] = [
   { id: 'facebook', label: 'Facebook' },
@@ -32,4 +34,15 @@ export function resolveSocialLinks(
   socials?: Partial<SocialLinks> | null,
 ): SocialLinks {
   return socials ? { ...defaultSocialLinks, ...socials } : defaultSocialLinks
+}
+
+/** The platforms with a non-blank saved URL, in display order. */
+export function activeSocialLinks(
+  socials?: Partial<SocialLinks> | null,
+): ActiveSocialLink[] {
+  const resolved = resolveSocialLinks(socials)
+  return socialPlatforms.flatMap(({ id, label }) => {
+    const href = resolved[id].trim()
+    return href ? [{ id, label, href }] : []
+  })
 }

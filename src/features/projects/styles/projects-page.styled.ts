@@ -182,7 +182,7 @@ export const HeroGhostButton = styled(Link)`
 /* ---------- Index filters ---------- */
 
 // Desktop filter panel: a labelled toolbar with the result summary and the
-// expand toggle on top, and wrapping category chips underneath.
+// expand toggle on top, and one horizontally scrollable category chip row.
 export const Filters = styled.div`
   display: grid;
   gap: ${({ theme }) => theme.spacing.md};
@@ -217,8 +217,35 @@ export const FilterLabel = styled.span`
 
 export const FilterChips = styled.div`
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: ${({ theme }) => theme.spacing.sm};
+  padding: 4px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: ${({ theme }) => theme.colors.border.default} transparent;
+  -webkit-overflow-scrolling: touch;
+
+  & > * {
+    flex: 0 0 auto;
+  }
+
+  &::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: ${({ theme }) => theme.radii.pill};
+    background: ${({ theme }) => theme.colors.border.default};
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: ${({ theme }) => theme.colors.text.accent};
+  }
 `
 
 // Theme-adaptive active chip: navy ink on brand teal in light mode, white on

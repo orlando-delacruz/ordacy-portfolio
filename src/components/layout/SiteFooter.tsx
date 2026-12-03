@@ -1,8 +1,9 @@
 import { ArrowUp } from 'lucide-react'
+import { SocialIcon } from '@/components/navigation/SocialIcon'
 import { BrandLogo, Wordmark } from '@/components/navigation/Wordmark'
 import { footerGroups } from '@/components/navigation/navigation'
 import { useRevealOnce } from '@/hooks/useRevealOnce'
-import { site } from '@/data'
+import { activeSocialLinks, site } from '@/data'
 import * as S from './styles/site-footer.styled'
 
 function scrollToTop() {
@@ -12,6 +13,7 @@ function scrollToTop() {
 
 export function SiteFooter() {
   const year = new Date().getFullYear()
+  const socialLinks = activeSocialLinks(site.socials)
   // Columns rise in one after another the first time the footer is seen.
   const [footerRef, revealed] = useRevealOnce<HTMLElement>(0.15)
 
@@ -26,6 +28,25 @@ export function SiteFooter() {
             <Wordmark />
           </S.BrandRow>
           <S.Tagline>{site.footerTagline}</S.Tagline>
+          {socialLinks.length > 0 && (
+            <S.SocialNav aria-label="Ordacy social profiles">
+              <S.SocialList>
+                {socialLinks.map(({ id, label, href }) => (
+                  <li key={id}>
+                    <S.SocialLink
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Ordacy on ${label}`}
+                      title={`Ordacy on ${label}`}
+                    >
+                      <SocialIcon platform={id} />
+                    </S.SocialLink>
+                  </li>
+                ))}
+              </S.SocialList>
+            </S.SocialNav>
+          )}
         </S.Brand>
         {footerGroups.map((group, groupIndex) => {
           const GroupIcon = group.icon

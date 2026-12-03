@@ -64,10 +64,12 @@ import type {
 export type * from './types'
 export { iconNames, resolveIcon } from './icons'
 export {
+  activeSocialLinks,
   defaultSocialLinks,
   resolveSocialLinks,
   socialPlatforms,
 } from './socials'
+export type { ActiveSocialLink } from './socials'
 
 type SeoKey = keyof typeof seoJson
 
