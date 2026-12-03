@@ -10,6 +10,8 @@
 
 **Spec:** No separate spec. The approved interpretations are in Global Constraints and Assumptions.
 
+**Status:** completed (`4becab0`, deployed `dpl_GwD75FtfghXARFuSW2f6kMUua9jv`) — all six changes verified on https://ordacy.vercel.app at desktop and mobile widths, in both themes, with 0 axe violations and a clean production console.
+
 ## Review comments mapped to work
 
 | # | Page | Comment | Task |
@@ -436,3 +438,12 @@ From `/pricing`:
 - A desktop pagination control for the full Projects grid.
 - Database, Supabase, API, seed-data, or admin-form changes.
 - Changing the actual social profile URLs; those remain owner-managed in Settings.
+
+## Execution record
+
+- **Commit:** `4becab0` (`feat: refine team, footer, projects, and pricing hand-off`).
+- **Deployment:** `dpl_GwD75FtfghXARFuSW2f6kMUua9jv`, aliased to https://ordacy.vercel.app.
+- **Checks:** typecheck, lint, `check:grid`, 65/65 tests, and production build passed.
+- **Browser:** team order and count removal at 1440/390/320; five footer social links with real `site.socials` URLs; "Reviews" in the rail, footer, Top Bar, and mobile nav; Projects filter one-line overflow at 1440/1024/768 with no page overflow; pricing hand-off for Starter, Growth, and Custom on desktop and mobile; direct and invalid contact URLs fall back to "Not sure yet".
+- **Accessibility:** axe WCAG 2A/2AA reported 0 violations on the team, Projects, Pricing, and Contact pages.
+- **Notes:** `ContactPage.tsx` and `ProjectsPage.tsx` needed no changes; the existing hash-scroll and filter handlers worked as planned.
