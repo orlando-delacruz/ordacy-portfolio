@@ -1,11 +1,11 @@
 # Ordacy
 
-Public website for **Ordacy**, a custom software development and digital solutions service provider serving startups and businesses in the Philippine and international markets.
+Personal portfolio and freelance brand for **Orlando Dela Cruz**. Ordacy combines the names Orlando and Darcy. Orlando is employed by AFHomes Group and freelances with his employer’s permission.
 
-The website's primary purpose is **client acquisition and lead generation**: communicating services, explaining how Ordacy helps businesses, presenting pricing, showcasing projects, establishing trust, and encouraging inquiries.
+The website's primary purpose is to showcase Orlando’s work and experience and present his freelance services, pricing, and contact options.
 
 - **Brand positioning:** "Better systems. Smarter business."
-- **Brand description:** Ordacy builds custom digital systems that help businesses manage their operations, serve customers, and grow with greater clarity and control.
+- **Brand description:** Ordacy is Orlando’s personal portfolio and freelance brand. The name combines Orlando and his partner Darcy.
 - **Language:** English.
 
 ## Technology stack

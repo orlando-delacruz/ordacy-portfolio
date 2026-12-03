@@ -45,7 +45,7 @@ export default async function handler(req, res) {
     const image = meta.image ? new URL(meta.image, origin).href : new URL('/images/ordacy-home-hero.png', origin).href
     const jsonLd = member
       ? { '@context': 'https://schema.org', '@type': 'Person', name: member.name, jobTitle: member.role, description: member.headline, url: canonical, image }
-      : { '@context': 'https://schema.org', '@type': 'Organization', name: content.site.name, url: origin, description: content.site.description, areaServed: content.site.markets }
+      : { '@context': 'https://schema.org', '@type': 'WebSite', name: content.site.name, url: origin, description: content.site.description, publisher: { '@type': 'Person', name: 'Orlando Dela Cruz' } }
     let html = await readFile(join(process.cwd(), 'dist/index.html'), 'utf8')
     html = html
       .replace(/\s*<meta\s+name="description"[\s\S]*?>/i, '')

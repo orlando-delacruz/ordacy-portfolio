@@ -12,7 +12,7 @@
     },
     "resumeUrl": "/documents/orlando-resume.pdf",
     "headline": "Digital solutions developer for growing businesses.",
-    "summary": "Orlando builds websites and digital solutions for growing businesses. He started Ordacy in 2025 and handles projects from requirements through deployment.",
+    "summary": "Orlando is a digital solutions developer at AFHomes Group and takes on freelance projects through Ordacy, his personal portfolio and freelance brand. He handles projects from requirements through deployment.",
     "facts": [
       { "label": "Focus", "value": "Automation" },
       { "label": "Since", "value": "2025" },
@@ -78,7 +78,7 @@
     "experience": [
       {
         "role": "Digital Solutions Developer",
-        "organization": "Ordacy",
+        "organization": "Ordacy (freelance)",
         "period": "Jan 2025 — Present",
         "summary": "Builds websites and digital solutions for growing businesses, from requirements through deployment."
       },
@@ -120,15 +120,15 @@
     "id": "darcy-tabafunda",
     "slug": "darcy-tabafunda",
     "name": "Darcy Tabafunda",
-    "role": "Client Outreach",
+    "role": "Freelance Outreach Collaborator",
     "initials": "DT",
     "avatar": {
       "src": "/images/team/darcy-tabafunda.jpg",
       "darkSrc": "/images/team/darcy-tabafunda-dark.jpg",
-      "alt": "Darcy Tabafunda, Client Outreach"
+      "alt": "Darcy Tabafunda, Freelance Outreach Collaborator"
     },
-    "headline": "Finding clients and briefing every project.",
-    "summary": "Darcy handles client outreach for Ordacy. She finds and talks with prospective clients, then briefs Orlando on what they need.",
+    "headline": "Freelance outreach collaborator for Orlando.",
+    "summary": "Darcy is Orlando’s partner and freelance outreach collaborator. She talks with prospective clients and briefs Orlando on their needs.",
     "facts": [
       { "label": "Focus", "value": "Outreach" },
       { "label": "Base", "value": "Philippines" }

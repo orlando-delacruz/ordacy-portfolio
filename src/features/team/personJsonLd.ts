@@ -1,4 +1,3 @@
-import { activeSiteUrl, site } from '@/data'
 import type { TeamMember } from '@/data'
 
 /** Person JSON-LD built only from confirmed member fields. */
@@ -9,11 +8,7 @@ export function personJsonLd(member: TeamMember) {
     name: member.name,
     jobTitle: member.role,
     description: member.headline,
-    worksFor: {
-      '@type': 'Organization',
-      name: site.name,
-      ...(!site.siteUrlPending ? { url: activeSiteUrl() } : {}),
-    },
+    ...(member.id === 'orlando-dela-cruz' ? { worksFor: { '@type': 'Organization', name: 'AFHomes Group of Companies' } } : {}),
     knowsAbout:
       member.skillGroups && member.skillGroups.length > 0
         ? member.skillGroups.flatMap((group) => [...group.items])

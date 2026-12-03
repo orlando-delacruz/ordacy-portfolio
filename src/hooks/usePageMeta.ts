@@ -28,12 +28,13 @@ const meta = (name: string, attr: 'name' | 'property'): TagSpec => ({
 })
 
 /** Sets title, description, Open Graph, canonical and robots for a page; restores on unmount. */
-/** Organization JSON-LD built only from confirmed site fields. */
+/** Person JSON-LD built only from confirmed site fields. */
 export function organizationJsonLd() {
   return {
     '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: site.name,
+    '@type': 'Person',
+    name: 'Orlando Dela Cruz',
+    alternateName: site.name,
     slogan: site.tagline,
     description: site.description,
     areaServed: site.markets,

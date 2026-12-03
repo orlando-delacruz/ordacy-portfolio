@@ -5,7 +5,7 @@
     "title": "AFHomes Platform",
     "icon": "LayoutDashboard",
     "category": "Business platform",
-    "summary": "A sales and member platform for AFHomes: contracts, payments, commissions, and Stay Points.",
+    "summary": "Built by Orlando as an AFHomes Group employee, this sales and member platform manages contracts, payments, commissions, and Stay Points.",
     "details": "A Next.js platform for the AFHomes sales network, covering customers, VIP contracts, payments, commissions, membership, and Stay Points. It uses Firebase Auth, Data Connect/PostgreSQL, and Storage, with TanStack Query and Table on the front end.",
     "challenge": "Sales agents, contracts, payments, and member benefits were managed in disconnected tools.",
     "solution": "A single role-based workspace connects the sales pipeline, customer records, payment tracking, and member rewards.",
