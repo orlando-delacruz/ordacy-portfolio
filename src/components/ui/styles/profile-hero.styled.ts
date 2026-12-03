@@ -231,8 +231,8 @@ export const Avatar = styled.img<{ $logo?: boolean }>`
   display: block;
   width: 100%;
   height: 100%;
-  /* Super-thin ring; on hover the button lights a soft teal halo. */
-  border: 2px solid ${({ theme }) => theme.colors.border.default};
+  /* Page-colored ring separates the portrait at rest; hover adds the teal halo. */
+  border: 4px solid ${({ theme }) => theme.colors.background.default};
   border-radius: ${({ theme }) => theme.radii.round};
   background: ${({ theme }) => theme.colors.surface.default};
   /* The brand mark must stay whole; member portraits fill the circle. */
@@ -266,7 +266,7 @@ export const AvatarFallback = styled.span`
   place-items: center;
   width: 100%;
   height: 100%;
-  border: 2px solid ${({ theme }) => theme.colors.border.default};
+  border: 4px solid ${({ theme }) => theme.colors.background.default};
   border-radius: ${({ theme }) => theme.radii.round};
   background: ${({ theme }) => theme.colors.background.subtle};
   color: ${({ theme }) => theme.colors.text.accent};
