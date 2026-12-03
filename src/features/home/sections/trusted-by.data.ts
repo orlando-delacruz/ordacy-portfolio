@@ -1,7 +1,7 @@
 import amara from '../assets/clients/amara.webp'
 import leidiMark from '../assets/clients/leidi-mark.webp'
 import melbourne from '../assets/clients/melbourne.webp'
-import momentsMark from '../assets/clients/moments-mark.webp'
+import momentsMark from '../assets/clients/moments-mark.png'
 import sydney from '../assets/clients/sydney.webp'
 import zeann from '../assets/clients/zeann.webp'
 
