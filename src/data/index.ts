@@ -142,6 +142,10 @@ const ordered = <T extends { displayOrder: number }>(items: readonly T[]) =>
   [...items].sort((a, b) => a.displayOrder - b.displayOrder)
 
 export let site: SiteRecord = seed.site
+export const activeSiteUrl = () =>
+  site.useCustomDomain && site.customDomain
+    ? `https://${site.customDomain}`
+    : site.siteUrl
 export let pages: readonly PageRecord[] = seed.pages
 export let services: readonly Service[] = []
 export let plans: readonly Plan[] = []

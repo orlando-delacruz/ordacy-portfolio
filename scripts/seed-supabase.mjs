@@ -251,6 +251,8 @@ const targets = [
           description: site.description,
           siteUrl: site.siteUrl,
           siteUrlPending: site.siteUrlPending,
+          customDomain: site.customDomain,
+          useCustomDomain: site.useCustomDomain,
           footerTagline: site.footerTagline,
           profileStats: site.profileStats,
           socials: site.socials,

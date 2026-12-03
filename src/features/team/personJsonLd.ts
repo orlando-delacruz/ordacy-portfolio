@@ -1,4 +1,4 @@
-import { site } from '@/data'
+import { activeSiteUrl, site } from '@/data'
 import type { TeamMember } from '@/data'
 
 /** Person JSON-LD built only from confirmed member fields. */
@@ -12,7 +12,7 @@ export function personJsonLd(member: TeamMember) {
     worksFor: {
       '@type': 'Organization',
       name: site.name,
-      ...(site.siteUrlPending ? {} : { url: site.siteUrl }),
+      ...(!site.siteUrlPending ? { url: activeSiteUrl() } : {}),
     },
     knowsAbout:
       member.skillGroups && member.skillGroups.length > 0

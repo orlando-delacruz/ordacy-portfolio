@@ -10,7 +10,7 @@ import {
 import { AppThemeProvider } from '@/app/ThemeProvider'
 import { RouteErrorPage } from '@/app/RouteErrorPage'
 import { RouteLoading } from '@/app/RouteLoading'
-import { loadPublicContent } from '@/data'
+import { activeSiteUrl, loadPublicContent, site } from '@/data'
 import { drainInquiryDrafts } from '@/services/inquiries'
 import { GlobalStyles } from '@/styles/GlobalStyles'
 
@@ -69,6 +69,17 @@ async function bootstrap() {
       // fails the page: failures stay in localStorage for the next load.
       void drainInquiryDrafts()
       await loadPublicContent()
+      if (
+        site.useCustomDomain &&
+        window.location.hostname === new URL(site.siteUrl).hostname
+      ) {
+        const destination = new URL(activeSiteUrl())
+        destination.pathname = window.location.pathname
+        destination.search = window.location.search
+        destination.hash = window.location.hash
+        window.location.replace(destination)
+        return
+      }
     }
     const { App } = await import('@/app/App')
     root.render(

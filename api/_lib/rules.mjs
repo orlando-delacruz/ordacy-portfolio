@@ -581,6 +581,19 @@ export function sanitizeSiteDocument(value) {
     throw new TypeError('site.socials must be an object')
   }
 
+  const customDomain = value.customDomain === undefined
+    ? ''
+    : requireString(value.customDomain, 'site.customDomain')
+  if (customDomain && !/^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i.test(customDomain)) {
+    throw new TypeError('site.customDomain must be a domain without a protocol or path')
+  }
+  const useCustomDomain = value.useCustomDomain === undefined
+    ? false
+    : requireBoolean(value.useCustomDomain, 'site.useCustomDomain')
+  if (useCustomDomain && !customDomain) {
+    throw new TypeError('site.customDomain is required when useCustomDomain is enabled')
+  }
+
   return {
     name: requireString(value.name, 'site.name'),
     tagline: requireString(value.tagline, 'site.tagline'),
@@ -590,6 +603,8 @@ export function sanitizeSiteDocument(value) {
       value.siteUrlPending,
       'site.siteUrlPending',
     ),
+    customDomain,
+    useCustomDomain,
     footerTagline: requireString(value.footerTagline, 'site.footerTagline'),
     profileStats: {
       views: requireString(value.profileStats.views, 'site.profileStats.views'),

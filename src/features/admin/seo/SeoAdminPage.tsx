@@ -9,7 +9,7 @@ import {
   Type,
 } from 'lucide-react'
 import { useState } from 'react'
-import { site } from '@/data'
+import { activeSiteUrl, site } from '@/data'
 import type { SeoRecord } from '@/data'
 import { seoService } from '@/services'
 import { AdminPage } from '../components/AdminPage'
@@ -32,7 +32,7 @@ const TITLE_LIMIT = 60
 const DESCRIPTION_LIMIT = 160
 
 const autoCanonical = (path: string) =>
-  path === '*' ? 'None (not indexed)' : new URL(path, site.siteUrl).toString()
+  path === '*' ? 'None (not indexed)' : new URL(path, activeSiteUrl()).toString()
 
 const PAGE_TITLES: Record<string, string> = {
   home: 'Home',
@@ -49,7 +49,7 @@ const PAGE_TITLES: Record<string, string> = {
 
 const pageTitle = (id: string) => PAGE_TITLES[id] ?? id
 
-const siteHost = site.siteUrl.replace(/^https?:\/\//, '').replace(/\/+$/, '')
+const siteHost = activeSiteUrl().replace(/^https?:\/\//, '').replace(/\/+$/, '')
 
 const previewUrl = (path: string) => {
   if (path === '*') return 'Not indexed'

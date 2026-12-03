@@ -220,6 +220,8 @@ test('site document is rebuilt field by field', () => {
     description: 'Description',
     siteUrl: 'https://ordacy.com',
     siteUrlPending: true,
+    customDomain: '',
+    useCustomDomain: false,
     footerTagline: 'Footer',
     profileStats: { views: '1', likes: '3' },
     socials: {

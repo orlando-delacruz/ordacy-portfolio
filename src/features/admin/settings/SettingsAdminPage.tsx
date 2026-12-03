@@ -145,6 +145,16 @@ function SiteForm({ site, onSave }: { site: SiteRecord; onSave: (next: SiteRecor
     const found: FieldErrors = {}
     if (!text(data, 'name')) found.name = 'Enter the business name.'
     if (!isHttpsUrl(text(data, 'siteUrl'))) found.siteUrl = 'Enter the full site address (https://…).'
+    const customDomain = text(data, 'customDomain').toLowerCase()
+    if (customDomain && !/^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(customDomain)) {
+      found.customDomain = 'Enter a domain such as example.com, without https:// or a path.'
+    }
+    if (data.get('useCustomDomain') === 'on' && !customDomain) {
+      found.customDomain = 'Enter your custom domain before turning it on.'
+    }
+    if (data.get('useCustomDomain') === 'on' && data.get('customDomainConfirmed') !== 'on') {
+      found.customDomainConfirmed = 'Confirm that this domain opens the Ordacy site.'
+    }
     setErrors(found)
     if (Object.keys(found).length > 0) return
     const saved = await onSave({
@@ -154,6 +164,8 @@ function SiteForm({ site, onSave }: { site: SiteRecord; onSave: (next: SiteRecor
       description: text(data, 'description'),
       siteUrl: text(data, 'siteUrl'),
       siteUrlPending: data.get('siteUrlConfirmed') !== 'on',
+      customDomain,
+      useCustomDomain: data.get('useCustomDomain') === 'on',
     })
     if (saved) setDirty(false)
   }
@@ -188,6 +200,19 @@ function SiteForm({ site, onSave }: { site: SiteRecord; onSave: (next: SiteRecor
             <F.Switch>
               <input type="checkbox" name="siteUrlConfirmed" defaultChecked={!site.siteUrlPending} />
               This domain is confirmed
+            </F.Switch>
+          </F.Field>
+          <TextField idPrefix="site" name="customDomain" label="Custom domain" hint="Enter the domain without https:// or a path." defaultValue={site.customDomain} error={errors.customDomain} />
+          <F.Field>
+            <F.Label as="span">Custom domain search addresses</F.Label>
+            <F.Switch>
+              <input type="checkbox" name="useCustomDomain" defaultChecked={site.useCustomDomain} />
+              Use custom domain
+            </F.Switch>
+            {errors.customDomainConfirmed && <F.ErrorText>{errors.customDomainConfirmed}</F.ErrorText>}
+            <F.Switch>
+              <input type="checkbox" name="customDomainConfirmed" defaultChecked={site.useCustomDomain} />
+              I connected this domain in Vercel and confirmed it opens this site
             </F.Switch>
           </F.Field>
         </F.Grid>

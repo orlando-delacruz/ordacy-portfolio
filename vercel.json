@@ -1,5 +1,11 @@
 {
-  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }],
+  "rewrites": [
+    { "source": "/", "destination": "/api/site?path=/" },
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
+    { "source": "/robots.txt", "destination": "/api/robots" },
+    { "source": "/((?!api/).*)", "destination": "/api/site?path=$1" }
+  ],
+  "functions": { "api/site.mjs": { "includeFiles": "dist/index.html" } },
   "crons": [
     { "path": "/api/keepalive", "schedule": "0 9 * * *" },
     { "path": "/api/backup", "schedule": "0 3 * * 1" }

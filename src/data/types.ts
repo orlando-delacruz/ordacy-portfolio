@@ -38,6 +38,8 @@ export type SiteRecord = {
   description: string
   siteUrl: string
   siteUrlPending: boolean
+  customDomain: string
+  useCustomDomain: boolean
   footerTagline: string
   /** Profile stats shown in the homepage hero; edited in Settings. */
   profileStats: ProfileStats

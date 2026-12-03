@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { services, site } from '@/data'
+import { activeSiteUrl, services, site } from '@/data'
 import type { PageSeo } from '@/data'
 
 type TagSpec = { selector: string; attrs: Record<string, string> }
@@ -38,7 +38,7 @@ export function organizationJsonLd() {
     description: site.description,
     areaServed: site.markets,
     knowsAbout: services.map((service) => service.title),
-    ...(site.siteUrlPending ? {} : { url: site.siteUrl }),
+    ...(!site.siteUrlPending ? { url: activeSiteUrl() } : {}),
     ...(site.contact.email.value ? { email: site.contact.email.value } : {}),
   }
 }
@@ -59,7 +59,7 @@ export function usePageMeta({
     const url =
       path === '*'
         ? null
-        : (canonical ?? new URL(path, site.siteUrl).toString())
+        : (canonical ?? new URL(path, activeSiteUrl()).toString())
     document.title = title
 
     const restore = [

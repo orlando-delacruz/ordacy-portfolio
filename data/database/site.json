@@ -3,8 +3,10 @@
   "name": "Ordacy",
   "tagline": "Build Better. Grow Further.",
   "description": "Ordacy builds custom systems that help businesses run operations, serve customers, and grow with clarity.",
-  "siteUrl": "https://ordacy.com",
-  "siteUrlPending": true,
+  "siteUrl": "https://ordacy.vercel.app",
+  "siteUrlPending": false,
+  "customDomain": "",
+  "useCustomDomain": false,
   "socials": {
     "facebook": "https://www.facebook.com/orlando.arcangel/",
     "instagram": "https://www.instagram.com/orlandzs",

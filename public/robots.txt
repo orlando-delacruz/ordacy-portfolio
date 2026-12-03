@@ -1,7 +1,0 @@
-User-agent: *
-Allow: /
-# Authenticated admin interface; no public content.
-Disallow: /admin
-
-# TODO before launch: replace with the confirmed production domain.
-Sitemap: https://ordacy.com/sitemap.xml
