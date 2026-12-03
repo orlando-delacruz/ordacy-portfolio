@@ -75,7 +75,7 @@ function VerifiedBadge() {
           d="M8 12.4l2.7 2.7 5.7-5.7"
           fill="none"
           stroke="var(--verified-check)"
-          strokeWidth="2.4"
+          strokeWidth="2.8"
           strokeLinecap="round"
           strokeLinejoin="round"
         />

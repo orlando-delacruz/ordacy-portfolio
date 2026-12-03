@@ -147,17 +147,25 @@ export const StatPlaceholder = styled.span`
 
 // Owner-requested verified seal beside the profile name.
 export const VerifiedBadge = styled.span`
-  --verified-check: ${({ theme }) => theme.colors.brand.navy};
+  --verified-check: ${({ theme }) => theme.colors.brand.white};
   display: inline-grid;
   flex: 0 0 auto;
   place-items: center;
-  width: 1em;
-  height: 1em;
-  color: ${({ theme }) => theme.colors.brand.primary};
+  width: 1.25em;
+  height: 1.25em;
+  /* Owner-requested Facebook blue; the check is the theme's white. */
+  color: #1877f2;
 
   svg {
     display: block;
     width: 100%;
     height: 100%;
+  }
+
+  /* A hairline of the same blue fattens the scallops without resizing them. */
+  svg path:first-of-type {
+    stroke: currentColor;
+    stroke-width: 1;
+    stroke-linejoin: round;
   }
 `
