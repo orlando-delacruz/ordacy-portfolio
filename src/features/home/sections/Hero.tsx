@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { FolderKanban, Phone, ThumbsUp } from 'lucide-react'
 import { useAppTheme } from '@/app/theme-context'
+import { useIntroDone } from '@/app/useIntroDone'
 import darkAvatar from '@/assets/images/ordacy-avatar-dark-mode.png'
 import lightAvatar from '@/assets/images/ordacy-avatar.png'
 import { VisuallyHidden } from '@/components/state/VisuallyHidden'
@@ -13,6 +14,7 @@ import * as S from './styles/hero.styled'
 import { getSection, projects, site } from '@/data'
 
 const LIKED_KEY = 'ordacy-hero-liked'
+const STATS_WAIT_MS = 5000
 
 function readLiked(): boolean {
   try {
@@ -36,13 +38,28 @@ function parseCount(value: string): number | null {
   return /^\d+$/.test(normalized) ? Number(normalized) : null
 }
 
-function statText(
-  live: number | null,
-  fallback: string,
-  animated: number | null,
-): string {
-  if (live !== null) return (animated ?? live).toLocaleString()
-  return animated === null ? fallback : animated.toLocaleString()
+type HeroStat = {
+  label: string
+  total: number | null
+  fallback: string
+}
+
+/** Mounted with the other stats, so every counter starts in the same frame. */
+function StatValue({ stat }: { stat: HeroStat }) {
+  const animated = useCountUp(stat.total)
+  const display =
+    stat.total === null
+      ? stat.fallback
+      : (animated ?? stat.total).toLocaleString()
+  const total =
+    stat.total === null ? stat.fallback : stat.total.toLocaleString()
+
+  return (
+    <S.StatCount aria-live={stat.label === 'Likes' ? 'polite' : undefined}>
+      <span aria-hidden="true">{display}</span>
+      <VisuallyHidden>{total}</VisuallyHidden>
+    </S.StatCount>
+  )
 }
 
 type LightboxContent = 'cover' | 'avatar' | null
@@ -56,22 +73,61 @@ export function Hero() {
   const [viewCount, setViewCount] = useState<number | null>(null)
   const [likeBusy, setLikeBusy] = useState(false)
   const [likeError, setLikeError] = useState('')
+  const [statsReady, setStatsReady] = useState(false)
   const interacted = useRef(false)
   // Remounts the icon so the pop animation restarts on every click.
   const [likePulse, setLikePulse] = useState(0)
+  const introDone = useIntroDone()
 
   const avatar = theme === 'dark' ? darkAvatar : lightAvatar
   const viewFallback = site.profileStats.views.trim()
   const likeFallback = site.profileStats.likes.trim()
-  const animatedViews = useCountUp(viewCount ?? parseCount(viewFallback))
-  const animatedProjects = useCountUp(projects.length)
-  const animatedLikes = useCountUp(likeCount ?? parseCount(likeFallback))
+  const statsRevealed = statsReady && introDone
+  const stats: HeroStat[] = [
+    ...(viewFallback
+      ? [
+          {
+            label: 'Views',
+            total: viewCount ?? parseCount(viewFallback),
+            fallback: viewFallback,
+          },
+        ]
+      : []),
+    {
+      label: 'Projects',
+      total: projects.length,
+      fallback: projects.length.toLocaleString(),
+    },
+    ...(likeFallback
+      ? [
+          {
+            label: 'Likes',
+            total: likeCount ?? parseCount(likeFallback),
+            fallback: likeFallback,
+          },
+        ]
+      : []),
+  ]
 
   useEffect(() => {
     let active = true
-    getLikes()
+    let finished = false
+
+    const finish = () => {
+      if (!active || finished) return
+      finished = true
+      window.clearTimeout(timer)
+      setStatsReady(true)
+    }
+
+    // Cap the wait so a stuck counter can never hold the skeleton. Once the
+    // cap passes, keep the fallback: a late response must not move one stat
+    // after the row has already been revealed.
+    const timer = window.setTimeout(finish, STATS_WAIT_MS)
+
+    const likes = getLikes()
       .then((state) => {
-        if (!active || interacted.current) return
+        if (!active || finished || interacted.current) return
         setLikeCount(state.count)
         setLiked(state.liked)
         writeLiked(state.liked)
@@ -79,22 +135,20 @@ export function Hero() {
       .catch(() => {
         // Keep the Settings fallback when the counter is unreachable.
       })
-    return () => {
-      active = false
-    }
-  }, [])
 
-  useEffect(() => {
-    let active = true
-    recordView()
+    const views = recordView()
       .then((count) => {
-        if (active) setViewCount(count)
+        if (active && !finished) setViewCount(count)
       })
       .catch(() => {
         // Keep the Settings fallback when the counter is unreachable.
       })
+
+    void Promise.allSettled([likes, views]).then(finish)
+
     return () => {
       active = false
+      window.clearTimeout(timer)
     }
   }, [])
 
@@ -128,36 +182,6 @@ export function Hero() {
       setLikeBusy(false)
     }
   }
-
-  const stats = [
-    ...(viewFallback
-      ? [
-          {
-            label: 'Views',
-            value:
-              viewCount === null
-                ? viewFallback
-                : viewCount.toLocaleString(),
-            display: statText(viewCount, viewFallback, animatedViews),
-          },
-        ]
-      : []),
-    {
-      label: 'Projects',
-      value: projects.length.toLocaleString(),
-      display: (animatedProjects ?? projects.length).toLocaleString(),
-    },
-    ...(likeFallback
-      ? [
-          {
-            label: 'Likes',
-            value:
-              likeCount === null ? likeFallback : likeCount.toLocaleString(),
-            display: statText(likeCount, likeFallback, animatedLikes),
-          },
-        ]
-      : []),
-  ]
 
   const openLightbox =
     (content: Exclude<LightboxContent, null>) =>
@@ -198,16 +222,17 @@ export function Hero() {
             <S.Bio>{getSection('home', 'hero').title}</S.Bio>
           </S.Intro>
           {stats.length > 0 && (
-            <S.Stats $row>
+            <S.Stats $row aria-busy={statsRevealed ? undefined : true}>
               {stats.map((stat) => (
                 <S.Stat key={stat.label}>
                   <S.StatLabel>{stat.label}</S.StatLabel>
-                  <S.StatCount
-                    aria-live={stat.label === 'Likes' ? 'polite' : undefined}
-                  >
-                    <span aria-hidden="true">{stat.display}</span>
-                    <VisuallyHidden>{stat.value}</VisuallyHidden>
-                  </S.StatCount>
+                  {statsRevealed ? (
+                    <StatValue stat={stat} />
+                  ) : (
+                    <S.StatCount aria-hidden="true">
+                      <S.StatPlaceholder />
+                    </S.StatCount>
+                  )}
                 </S.Stat>
               ))}
             </S.Stats>

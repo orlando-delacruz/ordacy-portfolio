@@ -4,6 +4,7 @@ import { BootIntro } from '@/app/BootIntro'
 import {
   hideBootVeil,
   markAppReady,
+  markIntroDone,
   shouldPlayIntro,
 } from '@/app/boot'
 import { AppThemeProvider } from '@/app/ThemeProvider'
@@ -35,11 +36,17 @@ const bootRoot =
 if (bootRoot) {
   bootRoot.render(
     <AppThemeProvider>
-      <BootIntro onDone={() => bootRoot.render(null)} />
+      <BootIntro
+        onDone={() => {
+          markIntroDone()
+          bootRoot.render(null)
+        }}
+      />
     </AppThemeProvider>,
   )
 } else {
   hideBootVeil()
+  markIntroDone()
 }
 
 /**

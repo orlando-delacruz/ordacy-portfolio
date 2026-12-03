@@ -12,6 +12,8 @@ const easeOutCubic = (value: number) => 1 - (1 - value) ** 3
 /**
  * Eases a displayed number toward `target`. Returns null when there is
  * nothing to show; reduced-motion visitors jump straight to the target.
+ * Only the first mount animates: later target changes (a like, a late
+ * response) land immediately instead of replaying the count-up.
  */
 export function useCountUp(target: number | null): number | null {
   const [display, setDisplay] = useState<number | null>(
@@ -19,6 +21,7 @@ export function useCountUp(target: number | null): number | null {
   )
   const current = useRef(display)
   const frame = useRef<number | null>(null)
+  const finished = useRef(false)
 
   useEffect(() => {
     // Even immediate jumps go through a frame: React forbids synchronous
@@ -35,12 +38,17 @@ export function useCountUp(target: number | null): number | null {
       jump(null)
     } else {
       const from = current.current ?? 0
-      if (from === target || prefersReducedMotion()) {
+      if (finished.current || from === target || prefersReducedMotion()) {
+        finished.current = true
         jump(target)
       } else {
         const started = performance.now()
         const tick = (now: number) => {
-          const progress = Math.min(1, (now - started) / COUNT_UP_MS)
+          // The first frame timestamp can precede the effect's start clock.
+          const progress = Math.min(
+            1,
+            Math.max(0, (now - started) / COUNT_UP_MS),
+          )
           const next = Math.round(
             from + (target - from) * easeOutCubic(progress),
           )
@@ -49,6 +57,7 @@ export function useCountUp(target: number | null): number | null {
           if (progress < 1) {
             frame.current = requestAnimationFrame(tick)
           } else {
+            finished.current = true
             current.current = target
             setDisplay(target)
             frame.current = null

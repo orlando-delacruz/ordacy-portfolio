@@ -18,6 +18,28 @@ export function whenAppReady(): Promise<void> {
   })
 }
 
+let introDone = false
+const introDoneListeners = new Set<() => void>()
+
+/** Released when the entry intro finishes or is skipped for this load. */
+export function markIntroDone() {
+  if (introDone) return
+  introDone = true
+  introDoneListeners.forEach((listener) => listener())
+  introDoneListeners.clear()
+}
+
+export function isIntroDone() {
+  return introDone
+}
+
+export function subscribeIntroDone(listener: () => void) {
+  introDoneListeners.add(listener)
+  return () => {
+    introDoneListeners.delete(listener)
+  }
+}
+
 /**
  * The intro is a first-visit home experience: skip it for deep links, reduced
  * motion, background tabs, and repeat loads in the same tab. It runs at every

@@ -1,4 +1,5 @@
 import styled, { css, keyframes } from 'styled-components'
+import { pulsing } from '@/components/skeletons/styles/skeletons.styled'
 
 export * from '@/components/ui/styles/profile-hero.styled'
 
@@ -131,4 +132,15 @@ export const OnlinePulse = styled.span`
   @media (prefers-reduced-motion: reduce) {
     animation: none;
   }
+`
+
+// Reserves the stat value's line box while the live counters load.
+export const StatPlaceholder = styled.span`
+  display: inline-block;
+  width: 2.5rem;
+  height: 1rem;
+  border-radius: ${({ theme }) => theme.radii.sm};
+  background: ${({ theme }) => theme.colors.background.subtle};
+  vertical-align: middle;
+  ${pulsing}
 `
