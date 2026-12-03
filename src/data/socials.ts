@@ -14,8 +14,8 @@ export const socialPlatforms: readonly SocialPlatformConfig[] = [
   { id: 'tiktok', label: 'TikTok' },
 ]
 
-// Platform roots are deliberate placeholders until the owner saves a profile
-// URL in Settings. Keep these in step with data/database/site.json.
+// Platform roots are fallbacks for a site document that predates social
+// links. A saved URL in the site document replaces its fallback.
 export const defaultSocialLinks: SocialLinks = {
   facebook: 'https://www.facebook.com/',
   instagram: 'https://www.instagram.com/',

@@ -1,16 +1,16 @@
 {
-  "_note": "Static stand-in for a future backend. Fields marked pending are unconfirmed business facts: the UI must not render them until a real value is set. Blank Views/Likes fallbacks are hidden in the hero; Projects counts published projects. Social URLs are platform placeholders until the owner saves profile URLs in Settings.",
+  "_note": "Static stand-in for a future backend. Fields marked pending are unconfirmed business facts: the UI must not render them until a real value is set. Blank Views/Likes fallbacks are hidden in the hero; Projects counts published projects. Social URLs are the owner's real profile URLs; a blank value hides that icon.",
   "name": "Ordacy",
   "tagline": "Build Better. Grow Further.",
   "description": "Ordacy builds custom systems that help businesses run operations, serve customers, and grow with clarity.",
   "siteUrl": "https://ordacy.com",
   "siteUrlPending": true,
   "socials": {
-    "facebook": "https://www.facebook.com/",
-    "instagram": "https://www.instagram.com/",
-    "github": "https://github.com/",
-    "linkedin": "https://www.linkedin.com/",
-    "tiktok": "https://www.tiktok.com/"
+    "facebook": "https://www.facebook.com/orlando.arcangel/",
+    "instagram": "https://www.instagram.com/orlandzs",
+    "github": "https://github.com/orlando-delacruz",
+    "linkedin": "https://www.linkedin.com/in/orlando-delacruz/",
+    "tiktok": "https://www.tiktok.com/@orlandostack.dev"
   },
   "profileStats": {
     "views": "0",

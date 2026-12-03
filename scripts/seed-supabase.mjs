@@ -253,6 +253,7 @@ const targets = [
           siteUrlPending: site.siteUrlPending,
           footerTagline: site.footerTagline,
           profileStats: site.profileStats,
+          socials: site.socials,
           contact: site.contact,
           markets: site.markets,
         },
