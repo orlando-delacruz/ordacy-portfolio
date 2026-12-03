@@ -144,3 +144,20 @@ export const StatPlaceholder = styled.span`
   vertical-align: middle;
   ${pulsing}
 `
+
+// Owner-requested verified seal beside the profile name.
+export const VerifiedBadge = styled.span`
+  --verified-check: ${({ theme }) => theme.colors.brand.navy};
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 1em;
+  height: 1em;
+  color: ${({ theme }) => theme.colors.brand.primary};
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+`

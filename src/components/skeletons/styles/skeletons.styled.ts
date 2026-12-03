@@ -1,5 +1,6 @@
 import styled, { css, keyframes } from 'styled-components'
 import { contentColumn } from '@/components/ui/styles/layout.styled'
+import { photoCoverHeight } from '@/components/ui/styles/profile-hero.styled'
 
 /*
  * The public skeletons. One shared pulse owns the loading feel; reduced motion
@@ -187,7 +188,7 @@ export const HomeHero = styled.section`
 `
 
 export const HomeCover = styled.div`
-  min-height: 12rem;
+  ${({ theme }) => photoCoverHeight(theme)}
   margin-inline: calc(-1 * ${({ theme }) => theme.spacing.lg});
   background:
     radial-gradient(
@@ -198,7 +199,6 @@ export const HomeCover = styled.div`
     ${({ theme }) => theme.colors.brand.navy};
 
   @media (min-width: ${({ theme }) => theme.breakpoints.md}) {
-    min-height: clamp(17rem, 34vw, 30rem);
     border-bottom-left-radius: ${({ theme }) => theme.radii.md};
     border-bottom-right-radius: ${({ theme }) => theme.radii.md};
   }

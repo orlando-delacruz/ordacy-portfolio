@@ -1,4 +1,5 @@
 import styled, { css, keyframes } from 'styled-components'
+import type { AppTheme } from '@/styles/theme'
 import { PrimaryButton, SecondaryAnchor, SecondaryButton } from '@/components/ui/styles/buttons.styled'
 import { fluidFont } from '@/styles/typography'
 
@@ -71,12 +72,29 @@ export const CoverButton = styled.button`
   }
 `
 
+/**
+ * Height for the brand photo cover. Bounded by viewport height so short
+ * screens still show the profile instead of a full-screen cover. The home
+ * skeleton uses the same helper to avoid a layout jump while content loads.
+ */
+export const photoCoverHeight = (theme: AppTheme) => css`
+  min-height: clamp(9rem, 30vh, 12rem);
+  min-height: clamp(9rem, 30svh, 12rem);
+
+  @media (min-width: ${theme.breakpoints.md}) {
+    min-height: clamp(10rem, min(34vw, 40vh), 30rem);
+    min-height: clamp(10rem, min(34vw, 40svh), 30rem);
+  }
+`
+
 // `$compact` is for mastheads that need the brand cover as a band rather than
 // a full profile cover; profile heroes keep the default heights. `$photo`
 // swaps the generated dot grid for the brand cover photograph.
 export const Cover = styled.div<{ $compact?: boolean; $photo?: boolean }>`
   position: relative;
   min-height: ${({ $compact }) => ($compact ? '7rem' : '12rem')};
+  ${({ $compact, $photo, theme }) =>
+    $photo && !$compact ? photoCoverHeight(theme) : ''}
   overflow: hidden;
   background-color: #00243e;
   background-image: ${({ $photo }) =>
@@ -91,10 +109,16 @@ export const Cover = styled.div<{ $compact?: boolean; $photo?: boolean }>`
   background-position: ${({ $photo }) => ($photo ? 'center' : '0 0')};
 
   @media (min-width: ${({ theme }) => theme.breakpoints.md}) {
-    /* The photo is 2.25:1; let the cover grow with the viewport so the laptop
-       and pedestal are not cropped into a thin strip on wide screens. */
-    min-height: ${({ $compact, $photo }) =>
-      $compact ? '9.5rem' : $photo ? 'clamp(17rem, 34vw, 30rem)' : '17rem'};
+    ${({ $compact, $photo }) =>
+      $compact
+        ? css`
+            min-height: 9.5rem;
+          `
+        : !$photo
+          ? css`
+              min-height: 17rem;
+            `
+          : ''}
     border-bottom-left-radius: ${({ theme }) => theme.radii.md};
     border-bottom-right-radius: ${({ theme }) => theme.radii.md};
   }
