@@ -5,17 +5,13 @@ import { darkTheme, lightTheme } from '@/styles/theme'
 import type { ThemeName } from '@/styles/theme'
 import { ThemeContext } from './theme-context'
 import { ThemeTransitionOverlay } from './ThemeTransition'
-import {
-  getSavedTheme,
-  getSystemTheme,
-  persistThemeChoice,
-} from './themeStorage'
+import { getSavedTheme, persistThemeChoice } from './themeStorage'
 
-// Theme = saved manual choice, else the OS theme (followed live while no
-// manual choice exists). index.html applies the same rule before hydration.
+// Theme = saved manual choice, else light. index.html applies the same rule
+// before hydration.
 export function AppThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<ThemeName>(
-    () => getSavedTheme() ?? getSystemTheme(),
+    () => getSavedTheme() ?? 'light',
   )
   const [transitionTo, setTransitionTo] = useState<ThemeName | null>(null)
   const transitioningRef = useRef(false)
@@ -27,15 +23,6 @@ export function AppThemeProvider({ children }: { children: ReactNode }) {
     },
     [],
   )
-
-  useEffect(() => {
-    const query = window.matchMedia('(prefers-color-scheme: dark)')
-    const onChange = () => {
-      if (!getSavedTheme()) setTheme(query.matches ? 'dark' : 'light')
-    }
-    query.addEventListener('change', onChange)
-    return () => query.removeEventListener('change', onChange)
-  }, [])
 
   const toggleTheme = useCallback(() => {
     if (transitioningRef.current) return

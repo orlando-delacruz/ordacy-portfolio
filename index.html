@@ -23,15 +23,11 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#F1F7F4" />
     <script>
-      // Same rule as src/app/ThemeProvider.tsx: saved choice, else OS theme.
+      // Same rule as src/app/ThemeProvider.tsx: saved choice, else light.
       ;(() => {
         try {
           let theme = localStorage.getItem('ordacy-theme')
-          if (theme !== 'light' && theme !== 'dark') {
-            theme = matchMedia('(prefers-color-scheme: dark)').matches
-              ? 'dark'
-              : 'light'
-          }
+          if (theme !== 'light' && theme !== 'dark') theme = 'light'
           document.documentElement.dataset.theme = theme
           document.documentElement.style.colorScheme = theme
           if (theme === 'dark') {

@@ -158,8 +158,8 @@ Icon-only, five equal 68×48 buttons sharing one vertical centerline: Home, Proj
 Implemented in `src/app/ThemeProvider.tsx` + `src/styles/theme.ts`, exposed via `useAppTheme()`.
 
 - Light/dark toggle, persisted to `localStorage`.
-- Falls back to `prefers-color-scheme`, then light.
-- An inline `index.html` script applies the saved/system theme before React mounts to avoid a wrong-theme flash; `color-scheme` and `theme-color` stay in sync.
+- Defaults to light until the visitor picks a theme.
+- An inline `index.html` script applies the saved theme (or light) before React mounts to avoid a wrong-theme flash; `color-scheme` and `theme-color` stay in sync.
 - Components consume centralized tokens (backgrounds, surfaces, text, borders, brand, shadows) — no hardcoded theme colors in components.
 
 ### Theme transition animation (implemented)

@@ -71,7 +71,7 @@ npm test
 
 ## Theme
 
-- Theme = saved manual choice (`localStorage` key `ordacy-theme`), else the OS theme, followed live until the user picks one.
+- Theme = saved manual choice (`localStorage` key `ordacy-theme`), else light. It does not follow the OS theme.
 - `index.html` has a pre-hydration script (same rule), `theme-color`, and backgrounds (`#fefefe` / `#001a2c`). Update it if the default background tokens in `theme.ts` change.
 - Don't casually rewrite `ThemeProvider`/`ThemeTransition`: theme commits at 420ms, overlay removed at 980ms, timers are cleared on unmount, a ref guards re-toggle, and reduced motion switches instantly.
 

@@ -114,7 +114,7 @@ Verify changes with lint, typecheck, build, and a browser check; run `npm test` 
 
 ## Theme pre-hydration
 
-Theme is the saved manual choice, else the OS theme (followed live). `index.html` has the pre-hydration script and background colors. If you change the default background tokens in `theme.ts`, update `index.html` too to avoid a flash.
+Theme is the saved manual choice, else light. It does not follow the OS theme. `index.html` has the pre-hydration script and background colors. If you change the default background tokens in `theme.ts`, update `index.html` too to avoid a flash.
 
 ## Imports, TypeScript, and style
 

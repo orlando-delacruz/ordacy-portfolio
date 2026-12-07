@@ -19,9 +19,3 @@ export function persistThemeChoice(value: ThemeName) {
     // Storage can be unavailable in private browsing contexts.
   }
 }
-
-export function getSystemTheme(): ThemeName {
-  return window.matchMedia('(prefers-color-scheme: dark)').matches
-    ? 'dark'
-    : 'light'
-}
